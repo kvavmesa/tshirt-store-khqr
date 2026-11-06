@@ -48,3 +48,4 @@ class ContactMessageReply extends Model
         }
     }
 }
+
