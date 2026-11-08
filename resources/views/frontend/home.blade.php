@@ -1537,31 +1537,13 @@
         </div>
     </section>
 
-    <!-- 2. INFINITE LUXURY MARQUEE TICKER (Khmer & English Quality Highlights) -->
-    <div class="marquee-strip">
-        <div class="marquee-track">
-            <div class="marquee-item"><span class="star">✦</span> ដឹកជញ្ជូនរហ័សទូទាំង ២៥ ខេត្ត-ក្រុង (EXPRESS DELIVERY IN 24H)</div>
-            <div class="marquee-item"><span class="star">✦</span> សាច់ក្រណាត់ ORGANIC COTTON 240 GSM កម្រាស់ធ្ងន់ប្រណិត</div>
-            <div class="marquee-item"><span class="star">✦</span> ធានាគុណភាពបោកទឹកមិនយារ មិនបែកព្រីន (ZERO-CRACK SCREEN PRINT)</div>
-            <div class="marquee-item"><span class="star">✦</span> ម៉ូដ STREETWEAR ទាន់សម័យ RELAXED TAILORED DRAPE</div>
-            <div class="marquee-item"><span class="star">✦</span> សេវាប្តូរទំហំអាវងាយស្រួល (EASY SIZE EXCHANGE) រយៈពេល ៧ ថ្ងៃ</div>
-            <div class="marquee-item"><span class="star">✦</span> ស្កេនទូទាត់រហ័សតាម KHQR គ្រប់ធនាគារ (ABA, BAKONG, ACLEDA)</div>
-            <!-- Duplicate for seamless infinite loop -->
-            <div class="marquee-item"><span class="star">✦</span> ដឹកជញ្ជូនរហ័សទូទាំង ២៥ ខេត្ត-ក្រុង (EXPRESS DELIVERY IN 24H)</div>
-            <div class="marquee-item"><span class="star">✦</span> សាច់ក្រណាត់ ORGANIC COTTON 240 GSM កម្រាស់ធ្ងន់ប្រណិត</div>
-            <div class="marquee-item"><span class="star">✦</span> ធានាគុណភាពបោកទឹកមិនយារ មិនបែកព្រីន (ZERO-CRACK SCREEN PRINT)</div>
-            <div class="marquee-item"><span class="star">✦</span> ម៉ូដ STREETWEAR ទាន់សម័យ RELAXED TAILORED DRAPE</div>
-            <div class="marquee-item"><span class="star">✦</span> សេវាប្តូរទំហំអាវងាយស្រួល (EASY SIZE EXCHANGE) រយៈពេល ៧ ថ្ងៃ</div>
-            <div class="marquee-item"><span class="star">✦</span> ស្កេនទូទាត់រហ័សតាម KHQR គ្រប់ធនាគារ (ABA, BAKONG, ACLEDA)</div>
-        </div>
-    </div>
+
 
     <!-- 3. CURATED COLLECTIONS & CATEGORIES BENTO GRID -->
     <section class="section-wrap-premium">
         <div class="section-header-modern">
             <div>
                 <div class="header-tag">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                     <span>Curated Streetwear Silhouettes</span>
                 </div>
                 <h2 class="header-title-lg">Shop by Category</h2>
@@ -1652,7 +1634,6 @@
         <div class="section-header-modern">
             <div>
                 <div class="header-tag">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                     <span>Handpicked Releases</span>
                 </div>
                 <h2 class="header-title-lg">Featured Drops</h2>
@@ -1836,7 +1817,6 @@
         <div class="section-header-modern">
             <div>
                 <div class="header-tag">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                     <span>Community Favorites</span>
                 </div>
                 <h2 class="header-title-lg">Best Sellers</h2>
@@ -1910,7 +1890,6 @@
         <div class="section-header-modern">
             <div>
                 <div class="header-tag">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                     <span>Real Customer Feedback</span>
                 </div>
                 <h2 class="header-title-lg">Worn By Creators Worldwide</h2>
