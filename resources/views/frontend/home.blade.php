@@ -1423,11 +1423,6 @@
 
         <!-- Left Content -->
         <div class="hero-content">
-            <div class="hero-badge-live">
-                <span class="pulse-dot"></span>
-                <span>SPRING / SUMMER 2026 ARCHIVE • 240 GSM HEAVYWEIGHT</span>
-            </div>
-
             <h1 class="hero-headline">
                 Architectural Streetwear.<br>
                 <span class="gradient-text">Engineered for Life.</span>
