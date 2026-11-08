@@ -1733,10 +1733,6 @@
     <section class="section-wrap-premium" style="padding-top:0;">
         <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:28px; padding:45px 36px; box-shadow:0 4px 20px rgba(0,0,0,0.02);">
             <div style="text-align:center; max-width:640px; margin:0 auto 36px;">
-                <div class="header-tag" style="justify-content:center;">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path></svg>
-                    <span>The Threadcraft Standard</span>
-                </div>
                 <h2 class="header-title-lg" style="margin-bottom:10px;">Engineered With Precision</h2>
                 <p class="header-sub-text">Every fiber, cut, and print is designed to outlast fast fashion trends.</p>
             </div>
@@ -1964,10 +1960,6 @@
     @if ($homePromo)
         <section class="section-wrap-premium" style="padding-top:0;">
             <div class="promo-banner" style="background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.25), transparent 70%), linear-gradient(135deg, #090d16 0%, #111827 50%, #0f172a 100%); border: 1px solid #1e293b; border-radius: 28px; padding: 60px 36px; text-align: center; position: relative; overflow: hidden; box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.28);">
-                <span class="promo-badge" style="background: rgba(99, 102, 241, 0.18); border: 1px solid rgba(99, 102, 241, 0.45); color: #818cf8; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 16px; border-radius: 9999px; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px;">
-                    <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#818cf8; box-shadow:0 0 8px #818cf8;"></span>
-                    SPECIAL PROMOTIONAL DROP
-                </span>
                 <h2 style="font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 900; color: #ffffff; margin-bottom: 14px; line-height: 1.18; letter-spacing: -0.03em;">
                     Upgrade Your Daily Rotation.<br>
                     <span style="background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 60%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Enjoy {{ $homePromo->discount_percent }}% Off Your Order.</span>
