@@ -13,8 +13,15 @@ class Payment extends Model
         'payment_method',
         'payment_slip',
         'payment_reference',
+        'khqr_md5',
+        'bakong_hash',
+        'paid_at',
         'status',
         'refund_reason',
+    ];
+
+    protected $casts = [
+        'paid_at' => 'datetime',
     ];
 
     public function order()

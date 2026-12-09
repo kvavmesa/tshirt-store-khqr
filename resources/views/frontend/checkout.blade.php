@@ -1663,6 +1663,44 @@
                         <!-- Detail Panel 1: KHQR Bank Scan -->
                         @if (!empty($qrSettings['enabled']))
                             <div class="payment-detail-container" id="detailKHQR" style="display:block;">
+                                @if (!empty($bakongConfigured))
+                                    <div class="khqr-luxury-card" style="background:linear-gradient(145deg, #ffffff 0%, #fff1f2 100%); border:1.5px solid #fecdd3;">
+                                        <div class="khqr-card-header">
+                                            <div class="khqr-header-left">
+                                                <div class="khqr-logo-icon">KHQR</div>
+                                                <div>
+                                                    <div style="font-weight:850; font-size:1.12rem; color:#0f172a;">Bakong Dynamic KHQR</div>
+                                                    <div style="font-size:0.78rem; color:#059669; font-weight:750;">✓ Instant Auto-Verify • National Bank of Cambodia</div>
+                                                </div>
+                                            </div>
+                                            <div class="khqr-amount-box">
+                                                <div class="khqr-amount-label">Order Total</div>
+                                                <div class="khqr-amount-val">${{ number_format($total, 2) }} USD <span style="font-size:0.85rem; font-weight:700; color:#059669; display:block;">(~ @khr($total))</span></div>
+                                            </div>
+                                        </div>
+
+                                        <div style="padding:20px; background:#ffffff; border:1px solid #ffe4e6; border-radius:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+                                            <div style="flex:1; min-width:240px;">
+                                                <div style="display:inline-flex; align-items:center; gap:6px; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:0.74rem; font-weight:800; padding:4px 10px; border-radius:9999px; margin-bottom:10px;">
+                                                    <span>⚡</span>
+                                                    <span>REAL-TIME PAYMENT GATEWAY ACTIVE</span>
+                                                </div>
+                                                <div style="font-size:0.96rem; font-weight:800; color:#0f172a; margin-bottom:6px;">
+                                                    ចុច «Place Order» ដើម្បីបង្កើត KHQR Code បង់ប្រាក់ភ្លាមៗ
+                                                </div>
+                                                <div style="font-size:0.83rem; color:#475569; line-height:1.55;">
+                                                    ប្រព័ន្ធនឹងបង្កើត Dynamic KHQR ជាប់ចំនួនទឹកប្រាក់ពិតសម្រាប់ Order របស់អ្នក។ ពេលអ្នកស្កេនបង់តាម Bakong, ABA, ACLEDA, ឬ Wing ប្រព័ន្ធនឹងបញ្ជាក់ជោគជ័យដោយស្វ័យប្រវត្តិ (មិនបាច់ Upload វិក្កយបត្រទេ)។
+                                                </div>
+                                            </div>
+                                            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px 18px; min-width:210px;">
+                                                <div style="font-size:0.7rem; text-transform:uppercase; color:#64748b; font-weight:800;">Receiving Account</div>
+                                                <div style="font-size:0.95rem; font-weight:850; color:#0f172a; margin-top:2px;">{{ $bakongConfig['merchant_name'] }}</div>
+                                                <div style="font-size:0.8rem; color:#2563eb; font-weight:700; margin-top:2px;">{{ $bakongConfig['account_id'] }}</div>
+                                                <div style="font-size:0.74rem; color:#059669; font-weight:750; margin-top:6px;">Currency: {{ $bakongConfig['currency'] }}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @else
                                 <div class="khqr-luxury-card">
                                     <div class="khqr-card-header">
                                         <div class="khqr-header-left">
@@ -1768,6 +1806,7 @@
                                         </div>
                                     </div>
                                 </div>
+                                @endif
                             </div>
                         @endif
 

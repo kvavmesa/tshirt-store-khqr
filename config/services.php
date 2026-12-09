@@ -41,4 +41,18 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI', env('APP_URL', 'http://127.0.0.1:8000') . '/auth/google/callback'),
     ],
 
+    'bakong' => [
+        'api_url' => env('BAKONG_API_URL', 'https://api-bakong.nbc.gov.kh'),
+        'token' => env('BAKONG_TOKEN'),
+        'account_id' => env('BAKONG_ACCOUNT_ID'),
+        'account_type' => env('BAKONG_ACCOUNT_TYPE', 'individual'),
+        'merchant_name' => env('BAKONG_MERCHANT_NAME', 'T-SHIRT ONLINE'),
+        'merchant_city' => env('BAKONG_MERCHANT_CITY', 'PHNOM PENH'),
+        'merchant_id' => env('BAKONG_MERCHANT_ID'),
+        'acquiring_bank' => env('BAKONG_ACQUIRING_BANK'),
+        'currency' => env('BAKONG_CURRENCY', 'USD'),
+        'exchange_rate' => env('BAKONG_EXCHANGE_RATE', 4100),
+        'environment' => env('BAKONG_ENVIRONMENT', 'production'),
+    ],
+
 ];

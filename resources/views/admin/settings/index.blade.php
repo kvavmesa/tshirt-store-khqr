@@ -740,7 +740,126 @@
                     </a>
                 </div>
 
-                <!-- FEATURED KHQR / BANK QR SCAN CARD -->
+                <!-- REAL-TIME BAKONG KHQR (NBC OPEN API AUTO-VERIFY) -->
+                <div style="background:linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%); border:1.5px solid #bae6fd; border-radius:var(--radius-lg); padding:26px; margin-bottom:26px; box-shadow:0 4px 18px rgba(2,132,199,0.06);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:14px;">
+                        <div style="display:flex; align-items:center; gap:14px;">
+                            <div style="width:46px; height:46px; border-radius:12px; background:linear-gradient(135deg, #e11d48, #9f1239); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:0.85rem; letter-spacing:0.5px; box-shadow:0 4px 14px rgba(225,29,72,0.3); flex-shrink:0;">
+                                KHQR
+                            </div>
+                            <div>
+                                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                    <h4 style="font-size:1.15rem; font-weight:850; color:#0f172a; margin:0;">
+                                        Bakong Open API — Real-Time Auto-Verify KHQR
+                                    </h4>
+                                    <span style="background:#dcfce7; color:#15803d; font-size:0.72rem; font-weight:800; padding:3px 10px; border-radius:9999px; border:1px solid #bbf7d0;">
+                                        Dynamic QR + Instant Check
+                                    </span>
+                                </div>
+                                <span style="font-size:0.85rem; color:#475569; font-weight:500; margin-top:3px; display:block;">
+                                    បង្កើត Dynamic KHQR ជាប់ចំនួនទឹកប្រាក់ស្វ័យប្រវត្តិ និងផ្ទៀងផ្ទាត់ការបង់ប្រាក់ភ្លាមៗតាម Token ធនាគារជាតិ (NBC) — រក្សាទុកក្នុង Database (មិនបាច់ចូល Render ឬដាក់ក្នុង GitHub ទេ)។
+                                </span>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <label style="font-size:0.82rem; font-weight:800; color:#334155; text-transform:uppercase; letter-spacing:0.5px;">Bakong Auto-Verify:</label>
+                            <select name="bakong_enabled" id="bakongEnabledSelect" class="status-select-pill" style="min-width:160px;">
+                                <option value="1" {{ ($settings['bakong_enabled'] ?? '0') == '1' ? 'selected' : '' }}>Enabled (Live Dynamic QR)</option>
+                                <option value="0" {{ ($settings['bakong_enabled'] ?? '0') == '0' ? 'selected' : '' }}>Disabled (Use Static QR)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+                        <div>
+                            <label class="form-group-label" style="font-size:0.86rem; font-weight:800; color:#0f172a;">Bakong Account ID * <span style="color:#64748b; font-weight:600; font-size:0.78rem;">(e.g. yourname@aba, yourname@aclb)</span></label>
+                            <input type="text" name="bakong_account_id" id="bakongAccountIdInput" class="settings-input-control" style="padding-left:14px; font-weight:700;" value="{{ old('bakong_account_id', $settings['bakong_account_id'] ?? '') }}" placeholder="e.g. sokha_shop@aclb">
+                        </div>
+
+                        <div>
+                            <label class="form-group-label" style="font-size:0.86rem; font-weight:800; color:#0f172a;">Bakong Environment</label>
+                            <select name="bakong_environment" id="bakongEnvSelect" class="settings-input-control" style="padding-left:14px; font-weight:700;">
+                                <option value="production" {{ ($settings['bakong_environment'] ?? 'production') === 'production' ? 'selected' : '' }}>Production (api-bakong.nbc.gov.kh)</option>
+                                <option value="sit" {{ ($settings['bakong_environment'] ?? 'production') === 'sit' ? 'selected' : '' }}>Sandbox / SIT (sit-api-bakong.nbc.gov.kh)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:16px;">
+                        <div>
+                            <label class="form-group-label" style="font-size:0.86rem; font-weight:800; color:#0f172a;">Account Type</label>
+                            <select name="bakong_account_type" id="bakongAccountTypeSelect" class="settings-input-control" style="padding-left:14px; font-weight:700;" onchange="toggleBakongMerchantFields()">
+                                <option value="individual" {{ ($settings['bakong_account_type'] ?? 'individual') === 'individual' ? 'selected' : '' }}>Individual Account</option>
+                                <option value="merchant" {{ ($settings['bakong_account_type'] ?? 'individual') === 'merchant' ? 'selected' : '' }}>Merchant Account</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-group-label" style="font-size:0.86rem; font-weight:800; color:#0f172a;">Merchant / Store Name (English)</label>
+                            <input type="text" name="bakong_merchant_name" id="bakongMerchantNameInput" class="settings-input-control" style="padding-left:14px; font-weight:700;" value="{{ old('bakong_merchant_name', $settings['bakong_merchant_name'] ?? 'T-SHIRT ONLINE') }}" maxlength="25" placeholder="Max 25 chars (e.g. T-SHIRT ONLINE)">
+                        </div>
+
+                        <div>
+                            <label class="form-group-label" style="font-size:0.86rem; font-weight:800; color:#0f172a;">Merchant City</label>
+                            <input type="text" name="bakong_merchant_city" id="bakongMerchantCityInput" class="settings-input-control" style="padding-left:14px; font-weight:700;" value="{{ old('bakong_merchant_city', $settings['bakong_merchant_city'] ?? 'PHNOM PENH') }}" maxlength="15" placeholder="PHNOM PENH">
+                        </div>
+                    </div>
+
+                    <div id="bakongMerchantOnlyFields" style="display:{{ ($settings['bakong_account_type'] ?? 'individual') === 'merchant' ? 'grid' : 'none' }}; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; padding:14px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px;">
+                        <div>
+                            <label class="form-group-label" style="font-size:0.84rem; font-weight:800; color:#0f172a;">Merchant ID (ពីធនាគារ)</label>
+                            <input type="text" name="bakong_merchant_id" id="bakongMerchantIdInput" class="settings-input-control" style="padding-left:14px; font-weight:700;" value="{{ old('bakong_merchant_id', $settings['bakong_merchant_id'] ?? '') }}" placeholder="e.g. 123456">
+                        </div>
+                        <div>
+                            <label class="form-group-label" style="font-size:0.84rem; font-weight:800; color:#0f172a;">Acquiring Bank (ឈ្មោះធនាគារ)</label>
+                            <input type="text" name="bakong_acquiring_bank" id="bakongAcquiringBankInput" class="settings-input-control" style="padding-left:14px; font-weight:700;" value="{{ old('bakong_acquiring_bank', $settings['bakong_acquiring_bank'] ?? '') }}" placeholder="e.g. ABA Bank / ACLEDA">
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+                        <div>
+                            <label class="form-group-label" style="font-size:0.86rem; font-weight:800; color:#0f172a;">QR Currency (រូបិយប័ណ្ណទទួលប្រាក់)</label>
+                            <select name="bakong_currency" id="bakongCurrencySelect" class="settings-input-control" style="padding-left:14px; font-weight:700;">
+                                <option value="USD" {{ ($settings['bakong_currency'] ?? 'USD') === 'USD' ? 'selected' : '' }}>USD ($) — ដុល្លារអាមេរិក</option>
+                                <option value="KHR" {{ ($settings['bakong_currency'] ?? 'USD') === 'KHR' ? 'selected' : '' }}>KHR (៛) — ប្រាក់រៀលខ្មែរ</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-group-label" style="font-size:0.86rem; font-weight:800; color:#0f172a;">USD → KHR Exchange Rate</label>
+                            <input type="number" step="1" name="bakong_exchange_rate" id="bakongRateInput" class="settings-input-control" style="padding-left:14px; font-weight:700;" value="{{ old('bakong_exchange_rate', $settings['bakong_exchange_rate'] ?? '4100') }}" placeholder="4100">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:18px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                            <label class="form-group-label" style="font-size:0.86rem; font-weight:800; color:#0f172a; margin:0;">
+                                Bakong Open API Token (Bearer JWT) *
+                            </label>
+                            <span style="font-size:0.74rem; color:#0369a1; font-weight:700;">🔒 Stored securely in DB (site_settings)</span>
+                        </div>
+                        <div style="display:flex; gap:10px; align-items:center;">
+                            <input type="password" name="bakong_token" id="bakongTokenInput" class="settings-input-control" style="padding-left:14px; font-family:'JetBrains Mono', monospace; font-size:0.85rem; flex:1;" value="{{ old('bakong_token', $settings['bakong_token'] ?? '') }}" placeholder="Paste your real Bakong Token here (eyJhbGciOi...)">
+                            <button type="button" onclick="toggleBakongTokenVisibility()" id="toggleTokenBtn" style="padding:10px 16px; border-radius:10px; border:1.5px solid #cbd5e1; background:#ffffff; color:#334155; font-weight:750; font-size:0.82rem; cursor:pointer; white-space:nowrap;">
+                                👁 Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:14px 16px; background:#ffffff; border:1px solid #bae6fd; border-radius:12px;">
+                        <div style="font-size:0.82rem; color:#334155; font-weight:600;">
+                            💡 បន្ទាប់ពីបំពេញ Token និង Account ID សូមចុចតេស្តខាងស្តាំ ឬចុច Save Settings ខាងក្រោម។
+                        </div>
+                        <button type="button" onclick="testBakongConnection()" id="testBakongBtn" style="padding:9px 18px; border-radius:9999px; border:none; background:linear-gradient(135deg, #0284c7, #2563eb); color:#ffffff; font-weight:800; font-size:0.84rem; cursor:pointer; box-shadow:0 4px 12px rgba(37,99,235,0.25);">
+                            ⚡ Test Bakong Connection & Preview QR
+                        </button>
+                    </div>
+
+                    <div id="bakongTestResult" style="display:none; margin-top:14px; padding:14px 16px; border-radius:12px; font-size:0.86rem; font-weight:650;"></div>
+                </div>
+
+                <!-- FEATURED KHQR / BANK QR SCAN CARD (Fallback / Static Mode) -->
                 <div style="background:linear-gradient(145deg, #ffffff 0%, #fff5f7 100%); border:1.5px solid #fecdd3; border-radius:var(--radius-lg); padding:26px; margin-bottom:28px; box-shadow:0 4px 16px rgba(225,29,72,0.05);">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; flex-wrap:wrap; gap:16px;">
                         <div style="display:flex; align-items:center; gap:14px;">
@@ -1142,6 +1261,97 @@
                 document.getElementById('adminQrPreview').src = e.target.result;
             }
             reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    // Toggle Merchant-only Bakong fields
+    function toggleBakongMerchantFields() {
+        const typeSelect = document.getElementById('bakongAccountTypeSelect');
+        const box = document.getElementById('bakongMerchantOnlyFields');
+        if (!typeSelect || !box) return;
+        box.style.display = typeSelect.value === 'merchant' ? 'grid' : 'none';
+    }
+
+    // Show/Hide Bakong Bearer Token
+    function toggleBakongTokenVisibility() {
+        const inp = document.getElementById('bakongTokenInput');
+        const btn = document.getElementById('toggleTokenBtn');
+        if (!inp || !btn) return;
+        if (inp.type === 'password') {
+            inp.type = 'text';
+            btn.textContent = '🙈 Hide';
+        } else {
+            inp.type = 'password';
+            btn.textContent = '👁 Show';
+        }
+    }
+
+    // Live AJAX Test of Bakong Token + KHQR Generator
+    async function testBakongConnection() {
+        const btn = document.getElementById('testBakongBtn');
+        const resBox = document.getElementById('bakongTestResult');
+        if (!btn || !resBox) return;
+
+        const payload = {
+            bakong_enabled: document.getElementById('bakongEnabledSelect')?.value || '1',
+            bakong_environment: document.getElementById('bakongEnvSelect')?.value || 'production',
+            bakong_account_id: document.getElementById('bakongAccountIdInput')?.value || '',
+            bakong_account_type: document.getElementById('bakongAccountTypeSelect')?.value || 'individual',
+            bakong_merchant_name: document.getElementById('bakongMerchantNameInput')?.value || 'T-SHIRT ONLINE',
+            bakong_merchant_city: document.getElementById('bakongMerchantCityInput')?.value || 'PHNOM PENH',
+            bakong_merchant_id: document.getElementById('bakongMerchantIdInput')?.value || '',
+            bakong_acquiring_bank: document.getElementById('bakongAcquiringBankInput')?.value || '',
+            bakong_currency: document.getElementById('bakongCurrencySelect')?.value || 'USD',
+            bakong_exchange_rate: document.getElementById('bakongRateInput')?.value || '4100',
+            bakong_token: document.getElementById('bakongTokenInput')?.value || '',
+        };
+
+        btn.disabled = true;
+        btn.textContent = '⏳ Testing NBC Bakong API...';
+        resBox.style.display = 'none';
+
+        try {
+            const resp = await fetch("{{ route('admin.settings.bakong.test') }}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await resp.json();
+            resBox.style.display = 'block';
+
+            if (resp.ok && data.ok) {
+                resBox.style.background = '#ecfdf5';
+                resBox.style.border = '1.5px solid #6ee7b7';
+                resBox.style.color = '#065f46';
+                resBox.innerHTML = `
+                    <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+                        ${data.qr_data_uri ? `<img src="${data.qr_data_uri}" alt="Sample KHQR" style="width:92px; height:92px; background:#fff; padding:6px; border-radius:10px; border:1px solid #a7f3d0;">` : ''}
+                        <div style="flex:1; min-width:220px;">
+                            <div style="font-weight:850; margin-bottom:4px;">✅ ${data.message}</div>
+                            <div style="font-size:0.78rem; color:#047857; font-family:'JetBrains Mono', monospace;">Sample MD5: ${data.md5 || ''}</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                resBox.style.background = '#fef2f2';
+                resBox.style.border = '1.5px solid #fca5a5';
+                resBox.style.color = '#991b1b';
+                resBox.innerHTML = `❌ <strong>Test Failed:</strong> ${data.message || 'Unknown error'}`;
+            }
+        } catch (err) {
+            resBox.style.display = 'block';
+            resBox.style.background = '#fef2f2';
+            resBox.style.border = '1.5px solid #fca5a5';
+            resBox.style.color = '#991b1b';
+            resBox.innerHTML = `❌ <strong>Network Error:</strong> ${err.message}`;
+        } finally {
+            btn.disabled = false;
+            btn.textContent = '⚡ Test Bakong Connection & Preview QR';
         }
     }
 </script>

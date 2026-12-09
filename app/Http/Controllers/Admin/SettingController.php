@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
+use App\Services\BakongService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -39,6 +40,19 @@ class SettingController extends Controller
             'qr_instructions' => SiteSetting::get('qr_instructions', 'Scan this QR code using any banking app (ABA Mobile, Bakong, ACLEDA, Wing) to complete payment. Upload your payment slip / receipt screenshot below for prompt verification.'),
             'qr_code_image' => SiteSetting::get('qr_code_image', '/images/payments/default_khqr.svg'),
             'tax_rate' => SiteSetting::get('tax_rate', '0.00'),
+
+            // Real-Time Bakong KHQR Open API Settings
+            'bakong_enabled' => SiteSetting::get('bakong_enabled', '0'),
+            'bakong_environment' => SiteSetting::get('bakong_environment', config('services.bakong.environment', 'production')),
+            'bakong_token' => SiteSetting::get('bakong_token', config('services.bakong.token', '')),
+            'bakong_account_id' => SiteSetting::get('bakong_account_id', config('services.bakong.account_id', '')),
+            'bakong_account_type' => SiteSetting::get('bakong_account_type', config('services.bakong.account_type', 'individual')),
+            'bakong_merchant_name' => SiteSetting::get('bakong_merchant_name', SiteSetting::get('qr_account_name', config('services.bakong.merchant_name', 'T-SHIRT ONLINE'))),
+            'bakong_merchant_city' => SiteSetting::get('bakong_merchant_city', config('services.bakong.merchant_city', 'PHNOM PENH')),
+            'bakong_merchant_id' => SiteSetting::get('bakong_merchant_id', config('services.bakong.merchant_id', '')),
+            'bakong_acquiring_bank' => SiteSetting::get('bakong_acquiring_bank', config('services.bakong.acquiring_bank', '')),
+            'bakong_currency' => SiteSetting::get('bakong_currency', config('services.bakong.currency', 'USD')),
+            'bakong_exchange_rate' => SiteSetting::get('bakong_exchange_rate', config('services.bakong.exchange_rate', '4100')),
 
             // Shipping Settings
             'free_shipping_threshold' => SiteSetting::get('free_shipping_threshold', '50.00'),
@@ -89,6 +103,9 @@ class SettingController extends Controller
             }
 
             foreach ($request->except(['_token', 'group', 'qr_code_image_file', 'remove_qr_code']) as $key => $value) {
+                if (in_array($key, ['bakong_token', 'bakong_account_id', 'bakong_merchant_name', 'bakong_merchant_city', 'bakong_merchant_id', 'bakong_acquiring_bank'], true)) {
+                    $value = trim((string) $value);
+                }
                 SiteSetting::set($key, $value, $group);
             }
 
@@ -208,5 +225,40 @@ class SettingController extends Controller
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'Failed to detect Chat ID: ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Test NBC Bakong Open API token and Dynamic KHQR generation.
+     */
+    public function testBakong(Request $request, BakongService $bakongService)
+    {
+        // Temporarily persist any submitted fields so test validates live form inputs too
+        $bakongFields = [
+            'bakong_enabled',
+            'bakong_environment',
+            'bakong_token',
+            'bakong_account_id',
+            'bakong_account_type',
+            'bakong_merchant_name',
+            'bakong_merchant_city',
+            'bakong_merchant_id',
+            'bakong_acquiring_bank',
+            'bakong_currency',
+            'bakong_exchange_rate',
+        ];
+
+        foreach ($bakongFields as $field) {
+            if ($request->has($field)) {
+                SiteSetting::set($field, trim((string) $request->input($field)), 'payment');
+            }
+        }
+
+        $result = $bakongService->testConnection();
+
+        if ($request->expectsJson()) {
+            return response()->json($result, $result['ok'] ? 200 : 422);
+        }
+
+        return redirect()->back()->with($result['ok'] ? 'success' : 'error', $result['message']);
     }
 }

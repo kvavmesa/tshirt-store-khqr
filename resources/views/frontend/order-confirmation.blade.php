@@ -879,7 +879,7 @@
 
         @php
             $currentStatus = strtolower($order->status ?? 'processing');
-            $isPaid = in_array($currentStatus, ['processing', 'shipped', 'delivered']) || $order->payment_method === 'Credit Card';
+            $isPaid = in_array($currentStatus, ['processing', 'shipped', 'delivered']) || $order->payment_method === 'Credit Card' || !empty($order->paid_at);
 
             // Step 1: Placed
             $step1Class = 'is-done';
@@ -1196,14 +1196,27 @@
                                     <span>{{ $order->payment_method === 'QR Code' ? '📱 KHQR / Bank QR Scan' : $order->payment_method }}</span>
                                 </div>
                                 @if ($order->payment_reference)
-                                    <div style="font-size:0.8rem; color:#4f46e5; font-family:'JetBrains Mono', monospace; margin-top:4px;">
+                                    <div style="font-size:0.8rem; color:#4f46e5; font-family:'JetBrains Mono', monospace; margin-top:4px; word-break:break-all;">
                                         Transaction Ref: {{ $order->payment_reference }}
                                     </div>
                                 @endif
-                                <div class="payment-verified-badge">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Payment Confirmed & Verified</span>
-                                </div>
+                                @if ($isPaid)
+                                    <div class="payment-verified-badge">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                        <span>{{ !empty($order->paid_at) ? 'Bakong KHQR Auto-Verified' : 'Payment Confirmed & Verified' }}</span>
+                                    </div>
+                                @else
+                                    <div class="payment-verified-badge" style="background:#fef3c7; color:#92400e; border-color:#fde68a;">
+                                        <span>⏳ Payment Pending Verification</span>
+                                    </div>
+                                    @if (!empty($order->khqr_md5) && $order->payment_method === 'QR Code')
+                                        <div style="margin-top:10px;">
+                                            <a href="{{ route('checkout.khqr.pay', $order->order_number) }}" style="display:inline-flex; align-items:center; gap:6px; background:#e11d48; color:#ffffff; padding:7px 14px; border-radius:9999px; font-size:0.78rem; font-weight:800; text-decoration:none;">
+                                                <span>📱 Scan & Pay Bakong KHQR Now</span>
+                                            </a>
+                                        </div>
+                                    @endif
+                                @endif
                             </div>
                         </div>
                     </div>

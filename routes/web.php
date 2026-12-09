@@ -43,6 +43,8 @@ Route::get('/cart/coupon/remove', [CartController::class, 'removeCoupon'])->name
 Route::middleware('auth')->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::get('/checkout/khqr/{orderNumber}', [CheckoutController::class, 'showKhqrPayment'])->name('checkout.khqr.pay');
+    Route::post('/checkout/khqr/{orderNumber}/check', [CheckoutController::class, 'checkKhqrStatus'])->name('checkout.khqr.check');
 });
 
 // 6. ORDER
@@ -155,6 +157,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
     Route::post('/settings/telegram/test', [\App\Http\Controllers\Admin\SettingController::class, 'testTelegram'])->name('settings.telegram.test');
     Route::post('/settings/telegram/detect', [\App\Http\Controllers\Admin\SettingController::class, 'detectTelegramChat'])->name('settings.telegram.detect');
+    Route::post('/settings/bakong/test', [\App\Http\Controllers\Admin\SettingController::class, 'testBakong'])->name('settings.bakong.test');
 
     // 12. CUSTOMER INQUIRIES & MESSAGES
     Route::get('/messages', [\App\Http\Controllers\Admin\MessageController::class, 'index'])->name('messages.index');

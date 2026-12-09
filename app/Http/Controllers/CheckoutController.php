@@ -7,6 +7,7 @@ use App\Models\OrderItem;
 use App\Models\Payment;
 use App\Models\Product;
 use App\Models\SiteSetting;
+use App\Services\BakongService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -17,7 +18,7 @@ use Illuminate\Support\Str;
 
 class CheckoutController extends Controller
 {
-    public function index()
+    public function index(BakongService $bakongService)
     {
         if (!Auth::check()) {
             return redirect()->guest(route('login'))->with('info', 'សូមចូលគណនី (Login) របស់អ្នកដើម្បីបន្តការទិញទំនិញ (Please sign in to proceed with your checkout).');
@@ -70,13 +71,17 @@ class CheckoutController extends Controller
         $estStandardEnd = now()->addDays(4)->format('D, M d');
         $estExpress = now()->addDays(1)->format('D, M d');
 
+        $bakongConfigured = $bakongService->isConfigured();
+        $bakongConfig = $bakongService->getConfig();
+
         return view('frontend.checkout', compact(
             'cart', 'subtotal', 'discount', 'shipping', 'total', 'coupon', 'user', 'qrSettings',
-            'estStandardStart', 'estStandardEnd', 'estExpress', 'hasActivePromotions'
+            'estStandardStart', 'estStandardEnd', 'estExpress', 'hasActivePromotions',
+            'bakongConfigured', 'bakongConfig'
         ));
     }
 
-    public function store(Request $request)
+    public function store(Request $request, BakongService $bakongService)
     {
         if (!Auth::check()) {
             return redirect()->guest(route('login'))->with('error', 'សូមចូលគណនី (Login) របស់អ្នកដើម្បីបន្តការទិញទំនិញ (Please sign in to proceed with your checkout).');
@@ -162,6 +167,15 @@ class CheckoutController extends Controller
                 }
             }
 
+            $isQr = $validated['payment_method'] === 'QR Code';
+            $isCod = $validated['payment_method'] === 'Cash on Delivery';
+            $useDynamicBakong = $isQr && $bakongService->isConfigured() && !$paymentSlipPath;
+
+            $khqrData = null;
+            if ($useDynamicBakong) {
+                $khqrData = $bakongService->generateDynamicKhqr($total, $orderNumber);
+            }
+
             // 2. Create Order
             $order = Order::create([
                 'order_number' => $orderNumber,
@@ -176,11 +190,15 @@ class CheckoutController extends Controller
                 'payment_method' => $validated['payment_method'],
                 'payment_slip' => $paymentSlipPath,
                 'payment_reference' => $validated['payment_reference'] ?? null,
+                'khqr_md5' => $khqrData['md5'] ?? null,
+                'khqr_string' => $khqrData['qr_string'] ?? null,
+                'khqr_currency' => $khqrData['currency'] ?? null,
+                'khqr_amount' => $khqrData['amount'] ?? null,
                 'subtotal' => $subtotal,
                 'discount' => $discount,
                 'shipping_fee' => $shippingFee,
                 'total' => $total,
-                'status' => 'Processing',
+                'status' => $useDynamicBakong ? 'Pending' : 'Processing',
                 'tracking_code' => $trackingCode,
                 'notes' => $finalNotes ?: null,
             ]);
@@ -212,11 +230,13 @@ class CheckoutController extends Controller
             }
 
             // 4. Record transaction in Payment Management
-            $isQr = $validated['payment_method'] === 'QR Code';
-            $isCod = $validated['payment_method'] === 'Cash on Delivery';
-            $txnId = ($isQr && !empty($validated['payment_reference'])) 
-                ? 'REF-' . strtoupper(trim($validated['payment_reference'])) 
-                : 'TXN-' . rand(10000000, 99999999);
+            if ($useDynamicBakong && $khqrData) {
+                $txnId = 'KHQR-' . strtoupper(substr($khqrData['md5'], 0, 10));
+            } else {
+                $txnId = ($isQr && !empty($validated['payment_reference']))
+                    ? 'REF-' . strtoupper(trim($validated['payment_reference']))
+                    : 'TXN-' . rand(10000000, 99999999);
+            }
 
             Payment::create([
                 'order_id' => $order->id,
@@ -225,6 +245,7 @@ class CheckoutController extends Controller
                 'payment_method' => $validated['payment_method'],
                 'payment_slip' => $paymentSlipPath,
                 'payment_reference' => $validated['payment_reference'] ?? null,
+                'khqr_md5' => $khqrData['md5'] ?? null,
                 'status' => ($isCod || $isQr) ? 'Pending' : 'Successful',
             ]);
 
@@ -246,6 +267,10 @@ class CheckoutController extends Controller
             Session::forget('cart');
             Session::forget('coupon');
 
+            if ($useDynamicBakong) {
+                return redirect()->route('checkout.khqr.pay', $order->order_number);
+            }
+
             return redirect()->route('order.confirmation', $order->order_number)
                 ->with('success', 'Thank you! Your order has been placed successfully.');
 
@@ -255,6 +280,131 @@ class CheckoutController extends Controller
                 ->withInput()
                 ->with('error', 'Checkout error: ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Display the live Dynamic Bakong KHQR payment page with auto-verification polling.
+     */
+    public function showKhqrPayment(string $orderNumber, BakongService $bakongService)
+    {
+        $order = Order::with(['items', 'payment'])->where('order_number', $orderNumber)->firstOrFail();
+
+        if ($order->user_id !== Auth::id() && !(Auth::user()->is_admin ?? false)) {
+            abort(403);
+        }
+
+        if ($order->paid_at !== null || ($order->payment && $order->payment->status === 'Successful')) {
+            return redirect()->route('order.confirmation', $order->order_number)
+                ->with('success', 'Your Bakong KHQR payment has been verified!');
+        }
+
+        $bakongConfig = $bakongService->getConfig();
+
+        if (empty($order->khqr_string) && $bakongService->isConfigured()) {
+            $khqrData = $bakongService->generateDynamicKhqr((float) $order->total, $order->order_number);
+            $order->khqr_md5 = $khqrData['md5'];
+            $order->khqr_string = $khqrData['qr_string'];
+            $order->khqr_currency = $khqrData['currency'];
+            $order->khqr_amount = $khqrData['amount'];
+            $order->save();
+
+            if ($order->payment) {
+                $order->payment->khqr_md5 = $khqrData['md5'];
+                $order->payment->save();
+            }
+        }
+
+        if (empty($order->khqr_string)) {
+            return redirect()->route('order.confirmation', $order->order_number)
+                ->with('info', 'Dynamic KHQR is not active for this order.');
+        }
+
+        $qrSvg = $bakongService->renderQrSvg($order->khqr_string, 260);
+        $qrDataUri = 'data:image/svg+xml;base64,' . base64_encode($qrSvg);
+
+        return view('frontend.checkout-khqr', compact('order', 'bakongConfig', 'qrDataUri'));
+    }
+
+    /**
+     * AJAX polling endpoint to verify Dynamic Bakong KHQR payment via NBC Open API.
+     */
+    public function checkKhqrStatus(string $orderNumber, BakongService $bakongService)
+    {
+        $order = Order::with('payment')->where('order_number', $orderNumber)->firstOrFail();
+
+        if ($order->user_id !== Auth::id() && !(Auth::user()->is_admin ?? false)) {
+            return response()->json(['paid' => false, 'message' => 'Unauthorized'], 403);
+        }
+
+        if ($order->paid_at !== null || ($order->payment && $order->payment->status === 'Successful')) {
+            return response()->json([
+                'paid' => true,
+                'status' => 'paid',
+                'redirect' => route('order.confirmation', $order->order_number),
+                'message' => 'Payment already verified.',
+            ]);
+        }
+
+        if (empty($order->khqr_md5)) {
+            return response()->json([
+                'paid' => false,
+                'status' => 'error',
+                'message' => 'No KHQR MD5 hash attached to this order.',
+            ], 422);
+        }
+
+        $result = $bakongService->checkTransactionByMd5($order->khqr_md5);
+
+        if (!empty($result['paid'])) {
+            $justPaid = false;
+            $txData = $result['data'] ?? [];
+
+            DB::transaction(function () use ($order, $txData, &$justPaid) {
+                $lockedOrder = Order::where('id', $order->id)->lockForUpdate()->first();
+                if (!$lockedOrder || $lockedOrder->paid_at !== null) {
+                    return;
+                }
+
+                $bakongHash = $txData['hash'] ?? null;
+                $lockedOrder->paid_at = now();
+                $lockedOrder->status = 'Processing';
+                $lockedOrder->payment_reference = $bakongHash ?: ($txData['externalRef'] ?? $lockedOrder->khqr_md5);
+                $lockedOrder->save();
+
+                $payment = Payment::where('order_id', $lockedOrder->id)->first();
+                if ($payment) {
+                    $payment->status = 'Successful';
+                    $payment->bakong_hash = $bakongHash;
+                    if ($bakongHash) {
+                        $payment->transaction_id = 'BK-' . strtoupper(substr((string) $bakongHash, 0, 14));
+                    }
+                    $payment->payment_reference = $txData['fromAccountId'] ?? $payment->payment_reference;
+                    $payment->paid_at = now();
+                    $payment->save();
+                }
+
+                $justPaid = true;
+            });
+
+            if ($justPaid) {
+                $order->refresh();
+                $this->sendBakongPaidTelegramNotification($order, $txData);
+            }
+
+            return response()->json([
+                'paid' => true,
+                'status' => 'paid',
+                'redirect' => route('order.confirmation', $order->order_number),
+                'message' => 'Bakong KHQR payment verified!',
+            ]);
+        }
+
+        return response()->json([
+            'paid' => false,
+            'status' => $result['status'] ?? 'pending',
+            'auth_error' => $result['auth_error'] ?? false,
+            'message' => $result['message'] ?? 'Waiting for customer payment...',
+        ]);
     }
 
     /**
@@ -281,7 +431,11 @@ class CheckoutController extends Controller
 
             $prefChannels = !empty($channels) ? implode(', ', $channels) : 'Standard SMS';
             $refText = !empty($order->payment_reference) ? " (Ref: " . htmlspecialchars($order->payment_reference) . ")" : "";
-            $slipStatus = !empty($slipPath) ? " Attached & Ready to Verify" : "No receipt attached";
+            if (!empty($order->khqr_md5) && $order->paid_at === null) {
+                $slipStatus = "⏳ Awaiting Dynamic Bakong KHQR Scan";
+            } else {
+                $slipStatus = !empty($slipPath) ? " Attached & Ready to Verify" : "No receipt attached";
+            }
 
             $message = "🛍️ <b>NEW ORDER RECEIVED! #{$order->order_number}</b>\n";
             $message .= "━━━━━━━━━━━━━━━━━━━━\n";
@@ -333,6 +487,49 @@ class CheckoutController extends Controller
             Log::info("Telegram order notification processed for order #{$order->order_number}");
         } catch (\Exception $e) {
             Log::error("Telegram order notification failed: " . $e->getMessage());
+        }
+    }
+
+    /**
+     * Send Telegram alert immediately when Bakong Open API verifies a live KHQR payment.
+     */
+    protected function sendBakongPaidTelegramNotification(Order $order, array $txData = []): void
+    {
+        try {
+            if (SiteSetting::get('enable_telegram_notifications', '1') != '1') {
+                return;
+            }
+
+            $botToken = SiteSetting::get('telegram_bot_token', env('TELEGRAM_BOT_TOKEN'));
+            $chatId = SiteSetting::get('telegram_chat_id', env('TELEGRAM_CHAT_ID'));
+            if (empty($botToken) || empty($chatId)) {
+                return;
+            }
+
+            $fromAcc = htmlspecialchars((string) ($txData['fromAccountId'] ?? 'Bakong Wallet'));
+            $txCurrency = htmlspecialchars((string) ($txData['currency'] ?? $order->khqr_currency ?? 'USD'));
+            $txAmount = isset($txData['amount']) ? $txData['amount'] : ($order->khqr_amount ?? $order->total);
+            $txHash = htmlspecialchars((string) ($txData['hash'] ?? $order->khqr_md5));
+
+            $message = "✅ <b>BAKONG KHQR PAYMENT VERIFIED!</b>\n";
+            $message .= "━━━━━━━━━━━━━━━━━━━━\n";
+            $message .= "🧾 <b>Order:</b> #{$order->order_number}\n";
+            $message .= "👤 <b>Customer:</b> " . htmlspecialchars($order->customer_name) . "\n";
+            $message .= "💵 <b>Paid Amount:</b> <b>{$txAmount} {$txCurrency}</b>\n";
+            $message .= "🏦 <b>From Account:</b> {$fromAcc}\n";
+            $message .= "🔑 <b>Bakong Hash:</b> <code>{$txHash}</code>\n";
+            $message .= "⚡ <b>Status:</b> Auto-Verified → Processing\n";
+            $message .= "━━━━━━━━━━━━━━━━━━━━\n";
+            $message .= "🔗 <a href=\"" . url('/admin/orders') . "\">View Order in Admin</a>";
+
+            Http::timeout(10)->post("https://api.telegram.org/bot{$botToken}/sendMessage", [
+                'chat_id' => $chatId,
+                'text' => $message,
+                'parse_mode' => 'HTML',
+                'disable_web_page_preview' => true,
+            ]);
+        } catch (\Throwable $e) {
+            Log::error("Telegram Bakong paid alert failed: " . $e->getMessage());
         }
     }
 }
