@@ -1807,7 +1807,11 @@
 
                             <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:0.92rem;">
                                 <span style="color:#475569; font-weight:600;">Shipping</span>
-                                <span style="color:#0f172a; font-weight:750;">{{ $shipping == 0 ? 'FREE' : '$' . number_format($shipping, 2) }}</span>
+                                @if ($shipping == 0)
+                                    <span style="color:#059669; font-weight:850;">FREE</span>
+                                @else
+                                    <span style="color:#0f172a; font-weight:750;">${{ number_format($shipping, 2) }}</span>
+                                @endif
                             </div>
 
                             <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:16px; padding-top:16px; border-top:1.5px solid #e2e8f0;">

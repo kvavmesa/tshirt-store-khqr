@@ -1405,10 +1405,10 @@
                     }
                 }
             }
-            $freeShippingThreshold = 50.00;
-            $isFreeShipping = $subtotal >= $freeShippingThreshold;
-            $amountNeededForFree = max(0, $freeShippingThreshold - $subtotal);
-            $perkPercent = min(100, round(($subtotal / $freeShippingThreshold) * 100));
+            $freeShippingThreshold = 0.00;
+            $isFreeShipping = true;
+            $amountNeededForFree = 0;
+            $perkPercent = 100;
         @endphp
 
         <!-- 3. Free Express Shipping Progress Meter -->

@@ -44,7 +44,7 @@ class CheckoutController extends Controller
             }
         }
         $discount = $coupon ? ($subtotal * $coupon['percent']) / 100 : 0;
-        $shipping = $subtotal >= 50 ? 0 : 5.00;
+        $shipping = 0;
         $total = max(0, $subtotal - $discount + $shipping);
 
         $user = Auth::user();
@@ -145,7 +145,7 @@ class CheckoutController extends Controller
             }
         }
         $discount = $coupon ? ($subtotal * $coupon['percent']) / 100 : 0;
-        $shippingFee = $validated['delivery_method'] === 'Express' ? 9.99 : ($subtotal >= 50 ? 0 : 5.00);
+        $shippingFee = 0;
         $total = max(0, $subtotal - $discount + $shippingFee);
 
         $orderNumber = 'TC-' . strtoupper(Str::random(8));

@@ -41,7 +41,7 @@ class CartController extends Controller
 
         $hasActivePromotions = $activePromotions->isNotEmpty();
 
-        $shipping = $subtotal >= 50 || empty($cart) ? 0 : 5.00;
+        $shipping = 0;
         $total = max(0, $subtotal - $discount + $shipping);
 
         $cartProductIds = array_filter(array_column($cart, 'id'));
