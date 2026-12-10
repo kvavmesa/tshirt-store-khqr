@@ -1736,16 +1736,6 @@
                                                 </div>
                                             </div>
 
-                                            <div class="khqr-notice-card">
-                                                <span style="font-size:1.15rem; line-height:1;">💡</span>
-                                                <div>
-                                                    <div style="font-weight:750; color:#1e3a8a; margin-bottom:2px;">របៀបទូទាត់ប្រាក់ (Payment Guide)</div>
-                                                    <div style="font-size:0.80rem; color:#1e40af;">
-                                                        ស្កេន KHQR ឬផ្ទេរប្រាក់តាមកម្មវិធី Mobile Banking ទៅកាន់គណនីខាងលើ រួចភ្ជាប់រូបភាពវិក្កយបត្រខាងក្រោមដើម្បីផ្ទៀងផ្ទាត់ការបញ្ជាទិញ។
-                                                    </div>
-                                                </div>
-                                            </div>
-
                                             <!-- Full-Width Payment Receipt Slip Upload (Required when Static QR active) -->
                                             <div style="margin-top:6px;">
                                                 <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
