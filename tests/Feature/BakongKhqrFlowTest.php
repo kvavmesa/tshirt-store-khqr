@@ -249,4 +249,39 @@ class BakongKhqrFlowTest extends TestCase
         $response->assertSessionHasErrors('payment_slip');
         $this->assertSame(0, Order::count());
     }
+
+    public function test_admin_can_decode_khqr_string_into_bakong_fields(): void
+    {
+        $admin = User::create([
+            'name' => 'Admin',
+            'email' => 'decoder@bakongtest.com',
+            'password' => bcrypt('password123'),
+            'role' => 'admin',
+        ]);
+
+        $generated = \KHQR\BakongKHQR::generateIndividual(
+            new \KHQR\Models\IndividualInfo(
+                bakongAccountID: 'kvav_mesa@cadi',
+                merchantName: 'KVAV MESA',
+                merchantCity: 'PHNOM PENH',
+                currency: \KHQR\Helpers\KHQRData::CURRENCY_KHR,
+                amount: 0
+            )
+        );
+
+        $this->actingAs($admin)
+            ->postJson(route('admin.settings.bakong.decode'), [
+                'qr_string' => $generated->data['qr'],
+            ])
+            ->assertStatus(200)
+            ->assertJson([
+                'ok' => true,
+                'data' => [
+                    'bakong_account_id' => 'kvav_mesa@cadi',
+                    'bakong_account_type' => 'individual',
+                    'bakong_merchant_name' => 'KVAV MESA',
+                    'bakong_currency' => 'KHR',
+                ],
+            ]);
+    }
 }

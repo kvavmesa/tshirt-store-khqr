@@ -8,6 +8,7 @@ use App\Services\BakongService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use KHQR\BakongKHQR;
 
 class SettingController extends Controller
 {
@@ -266,5 +267,51 @@ class SettingController extends Controller
         }
 
         return redirect()->back()->with($result['ok'] ? 'success' : 'error', $result['message']);
+    }
+
+    /**
+     * Decode an EMVCo KHQR payload string (extracted from uploaded QR image) into Bakong fields.
+     */
+    public function decodeKhqr(Request $request)
+    {
+        $qrString = trim((string) $request->input('qr_string', ''));
+        if ($qrString === '') {
+            return response()->json(['ok' => false, 'message' => 'Empty QR content.'], 422);
+        }
+
+        try {
+            $decoded = BakongKHQR::decode($qrString);
+            $data = (array) ($decoded->data ?? []);
+
+            $accountId = strtolower(trim((string) ($data['bakongAccountID'] ?? '')));
+            if ($accountId === '') {
+                return response()->json([
+                    'ok' => false,
+                    'message' => 'QR code does not contain a valid Bakong Account ID.',
+                ], 422);
+            }
+
+            $currencyCode = (string) ($data['transactionCurrency'] ?? '116');
+            $currency = $currencyCode === '840' ? 'USD' : 'KHR';
+            $merchantType = ($data['merchantType'] ?? 'individual') === 'merchant' ? 'merchant' : 'individual';
+
+            return response()->json([
+                'ok' => true,
+                'data' => [
+                    'bakong_account_id' => $accountId,
+                    'bakong_account_type' => $merchantType,
+                    'bakong_merchant_name' => trim((string) ($data['merchantName'] ?? '')),
+                    'bakong_merchant_city' => trim((string) ($data['merchantCity'] ?? 'PHNOM PENH')),
+                    'bakong_merchant_id' => trim((string) ($data['merchantID'] ?? '')),
+                    'bakong_acquiring_bank' => trim((string) ($data['acquiringBank'] ?? '')),
+                    'bakong_currency' => $currency,
+                ],
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Invalid KHQR format: ' . $e->getMessage(),
+            ], 422);
+        }
     }
 }

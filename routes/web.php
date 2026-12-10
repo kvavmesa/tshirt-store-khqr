@@ -158,6 +158,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/settings/telegram/test', [\App\Http\Controllers\Admin\SettingController::class, 'testTelegram'])->name('settings.telegram.test');
     Route::post('/settings/telegram/detect', [\App\Http\Controllers\Admin\SettingController::class, 'detectTelegramChat'])->name('settings.telegram.detect');
     Route::post('/settings/bakong/test', [\App\Http\Controllers\Admin\SettingController::class, 'testBakong'])->name('settings.bakong.test');
+    Route::post('/settings/bakong/decode-qr', [\App\Http\Controllers\Admin\SettingController::class, 'decodeKhqr'])->name('settings.bakong.decode');
 
     // 12. CUSTOMER INQUIRIES & MESSAGES
     Route::get('/messages', [\App\Http\Controllers\Admin\MessageController::class, 'index'])->name('messages.index');

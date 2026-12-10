@@ -308,9 +308,11 @@ class CheckoutController extends Controller
 
         $bakongConfig = $bakongService->getConfig();
 
+        $cleanMerchantName = substr(preg_replace('/[^A-Za-z0-9 \.\-&]/', '', $bakongConfig['merchant_name'] ?? 'T-SHIRT ONLINE') ?: 'T-SHIRT ONLINE', 0, 25);
         $needsRegenerate = empty($order->khqr_string)
             || ($order->khqr_currency !== ($bakongConfig['currency'] ?? 'USD'))
-            || (!empty($bakongConfig['account_id']) && !str_contains($order->khqr_string, $bakongConfig['account_id']));
+            || (!empty($bakongConfig['account_id']) && !str_contains($order->khqr_string, $bakongConfig['account_id']))
+            || ($cleanMerchantName !== '' && !str_contains($order->khqr_string, $cleanMerchantName));
 
         if ($needsRegenerate && $bakongService->isConfigured()) {
             $khqrData = $bakongService->generateDynamicKhqr((float) $order->total, $order->order_number);

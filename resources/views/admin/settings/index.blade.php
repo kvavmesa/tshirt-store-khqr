@@ -906,6 +906,13 @@
                                 </label>
                                 <input type="file" id="qrCodeInput" name="qr_code_image_file" accept="image/*" style="display:none;" onchange="previewAdminQR(this)">
                                 <div style="font-size:0.78rem; font-weight:600; color:#64748b; margin-top:8px;">Supported: JPG, PNG, WEBP, SVG (Max 5MB)</div>
+                                <div style="margin-top:10px;">
+                                    <button type="button" onclick="syncBakongFromPreviewQr()" id="syncQrBtn" style="cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:800; color:#ffffff; background:linear-gradient(135deg, #e11d48, #be123c); border:none; padding:7px 14px; border-radius:9999px; box-shadow:0 3px 10px rgba(225,29,72,0.25);">
+                                        <span>🔄</span>
+                                        <span>Sync QR Account to Bakong</span>
+                                    </button>
+                                    <div id="syncQrStatus" style="font-size:0.75rem; font-weight:700; margin-top:6px; display:none;"></div>
+                                </div>
                             </div>
 
                             @if (!empty($settings['qr_code_image']) && $settings['qr_code_image'] !== '/images/payments/default_khqr.svg')
@@ -1226,6 +1233,9 @@
 @endsection
 
 @section('scripts')
+@if ($group === 'payment')
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+@endif
 <script>
     // Live Brand Preview Sync
     function updateLivePreview() {
@@ -1253,14 +1263,134 @@
         }
     }
 
-    // QR Preview
+    // QR Preview + Auto-Sync KHQR details into Bakong Open API card
     function previewAdminQR(input) {
         if (input.files && input.files[0]) {
             const reader = new FileReader();
             reader.onload = function(e) {
-                document.getElementById('adminQrPreview').src = e.target.result;
+                const imgEl = document.getElementById('adminQrPreview');
+                if (imgEl) {
+                    imgEl.onload = function() {
+                        syncBakongFromPreviewQr(true);
+                    };
+                    imgEl.src = e.target.result;
+                }
             }
             reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function decodeQrFromImageElement(imgEl) {
+        if (typeof jsQR === 'undefined' || !imgEl || !imgEl.naturalWidth) {
+            return null;
+        }
+        const w = imgEl.naturalWidth;
+        const h = imgEl.naturalHeight;
+
+        const regions = [
+            { sx: 0, sy: 0, sw: w, sh: h, scale: 1 },
+            { sx: Math.floor(w * 0.12), sy: Math.floor(h * 0.15), sw: Math.floor(w * 0.76), sh: Math.floor(h * 0.70), scale: 1.5 },
+            { sx: Math.floor(w * 0.20), sy: Math.floor(h * 0.25), sw: Math.floor(w * 0.60), sh: Math.floor(h * 0.55), scale: 2 },
+        ];
+
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+        for (const r of regions) {
+            if (r.sw <= 20 || r.sh <= 20) continue;
+            canvas.width = Math.min(1400, Math.round(r.sw * r.scale));
+            canvas.height = Math.min(1400, Math.round(r.sh * r.scale));
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(imgEl, r.sx, r.sy, r.sw, r.sh, 0, 0, canvas.width, canvas.height);
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const code = jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: 'attemptBoth' });
+            if (code && code.data) {
+                return code.data;
+            }
+        }
+        return null;
+    }
+
+    async function syncBakongFromPreviewQr(isAuto = false) {
+        const imgEl = document.getElementById('adminQrPreview');
+        const statusEl = document.getElementById('syncQrStatus');
+        const btn = document.getElementById('syncQrBtn');
+        if (!imgEl || !statusEl) return;
+
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳</span><span>Reading QR...</span>';
+        }
+
+        try {
+            const rawQr = decodeQrFromImageElement(imgEl);
+            if (!rawQr) {
+                if (!isAuto) {
+                    statusEl.style.display = 'block';
+                    statusEl.style.color = '#b91c1c';
+                    statusEl.textContent = '⚠️ មិនអាចអាន QR ពីរូបនេះបានទេ — សូម Crop ឱ្យឃើញ QR ច្បាស់ ឬវាយ Bakong Account ID ដោយផ្ទាល់។';
+                }
+                return;
+            }
+
+            const resp = await fetch("{{ route('admin.settings.bakong.decode') }}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify({ qr_string: rawQr })
+            });
+
+            const json = await resp.json();
+            if (!resp.ok || !json.ok || !json.data) {
+                if (!isAuto) {
+                    statusEl.style.display = 'block';
+                    statusEl.style.color = '#b91c1c';
+                    statusEl.textContent = '⚠️ ' + (json.message || 'Not a valid KHQR image.');
+                }
+                return;
+            }
+
+            const d = json.data;
+            if (document.getElementById('bakongAccountIdInput') && d.bakong_account_id) {
+                document.getElementById('bakongAccountIdInput').value = d.bakong_account_id;
+            }
+            if (document.getElementById('bakongAccountTypeSelect') && d.bakong_account_type) {
+                document.getElementById('bakongAccountTypeSelect').value = d.bakong_account_type;
+                toggleBakongMerchantFields();
+            }
+            if (document.getElementById('bakongMerchantNameInput') && d.bakong_merchant_name) {
+                document.getElementById('bakongMerchantNameInput').value = d.bakong_merchant_name;
+            }
+            if (document.getElementById('bakongMerchantCityInput') && d.bakong_merchant_city) {
+                document.getElementById('bakongMerchantCityInput').value = d.bakong_merchant_city;
+            }
+            if (document.getElementById('bakongMerchantIdInput') && d.bakong_merchant_id) {
+                document.getElementById('bakongMerchantIdInput').value = d.bakong_merchant_id;
+            }
+            if (document.getElementById('bakongAcquiringBankInput') && d.bakong_acquiring_bank) {
+                document.getElementById('bakongAcquiringBankInput').value = d.bakong_acquiring_bank;
+            }
+            if (document.getElementById('bakongCurrencySelect') && d.bakong_currency) {
+                document.getElementById('bakongCurrencySelect').value = d.bakong_currency;
+            }
+
+            statusEl.style.display = 'block';
+            statusEl.style.color = '#059669';
+            statusEl.textContent = `✅ Synced: ${d.bakong_account_id} (${d.bakong_currency}) — សូមចុច Save Payment Settings!`;
+        } catch (err) {
+            if (!isAuto) {
+                statusEl.style.display = 'block';
+                statusEl.style.color = '#b91c1c';
+                statusEl.textContent = '⚠️ ' + err.message;
+            }
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<span>🔄</span><span>Sync QR Account to Bakong</span>';
+            }
         }
     }
 
