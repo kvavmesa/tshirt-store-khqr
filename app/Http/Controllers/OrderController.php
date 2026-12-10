@@ -10,7 +10,19 @@ class OrderController extends Controller
 {
     public function confirmation($orderNumber)
     {
-        $order = Order::with('items')->where('order_number', $orderNumber)->firstOrFail();
+        $order = Order::with(['items', 'payment'])->where('order_number', $orderNumber)->firstOrFail();
+
+        // Strictly prevent advancing to Order Confirmation for unpaid Dynamic Bakong KHQR orders
+        if (
+            $order->payment_method === 'QR Code'
+            && !empty($order->khqr_md5)
+            && $order->paid_at === null
+            && optional($order->payment)->status !== 'Successful'
+        ) {
+            return redirect()->route('checkout.khqr.pay', $order->order_number)
+                ->with('info', 'សូមស្កេន Bakong KHQR ដើម្បីទូទាត់ប្រាក់ជាមុនសិន! មិនទាន់បាញ់លុយមិនអាចបន្តទៅមុខបានទេ។');
+        }
+
         return view('frontend.order-confirmation', compact('order'));
     }
 

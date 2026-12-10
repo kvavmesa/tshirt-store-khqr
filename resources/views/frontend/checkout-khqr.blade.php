@@ -205,6 +205,10 @@
 
             <div id="khqrErrorNotice" style="display:none; max-width:480px; margin:0 auto 14px; padding:10px 14px; border-radius:12px; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:0.82rem; font-weight:650;"></div>
 
+            <div style="max-width:460px; margin:0 auto 16px; padding:10px 14px; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; color:#475569; font-size:0.81rem; font-weight:650;">
+                🔒 ទំព័រនេះនឹងបន្តទៅមុខដោយស្វ័យប្រវត្តិ បន្ទាប់ពីអ្នកស្កេនបាញ់ប្រាក់តាម Bakong រួចរាល់ (មិនទាន់បាញ់លុយមិនអាចបន្តបានទេ)។
+            </div>
+
             <div class="khqr-action-row">
                 <button type="button" onclick="checkBakongNow(true)" id="manualVerifyBtn" class="btn-khqr-primary">
                     <span>🔄</span>
@@ -214,8 +218,8 @@
                     <span>⬇️</span>
                     <span>Save QR Image</span>
                 </a>
-                <a href="{{ route('order.confirmation', $order->order_number) }}" class="btn-khqr-secondary">
-                    <span>View Order Details</span>
+                <a href="{{ route('shop.index') }}" class="btn-khqr-secondary">
+                    <span>← Back to Shop</span>
                 </a>
             </div>
 

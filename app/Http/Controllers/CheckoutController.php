@@ -109,6 +109,14 @@ class CheckoutController extends Controller
             'notify_whatsapp' => 'nullable',
         ]);
 
+        // Block advancing with QR Code if neither live Bakong API nor payment slip is provided
+        if ($validated['payment_method'] === 'QR Code' && !$bakongService->isConfigured() && !$request->hasFile('payment_slip')) {
+            return redirect()->back()
+                ->withInput()
+                ->withErrors(['payment_slip' => 'សូមបាញ់លុយតាម KHQR រួចភ្ជាប់រូបភាពវិក្កយបត្រផ្ទេរប្រាក់ (Payment Slip) ជាមុនសិន! មិនទាន់បាញ់លុយមិនអាចបន្តទៅមុខបានទេ។'])
+                ->with('error', 'សូមបាញ់លុយតាម KHQR រួចភ្ជាប់រូបភាពវិក្កយបត្រ (Payment Slip) ជាមុនសិន មុននឹងបន្តទៅមុខ!');
+        }
+
         // Process payment receipt slip upload if present
         $paymentSlipPath = null;
         if ($request->hasFile('payment_slip')) {

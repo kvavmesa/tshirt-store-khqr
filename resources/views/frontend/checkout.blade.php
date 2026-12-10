@@ -465,13 +465,15 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 8px;
         margin-bottom: 8px;
     }
 
     .tile-radio-wrap {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 9px;
+        min-width: 0;
     }
 
     .tile-radio-wrap input[type="radio"] {
@@ -479,6 +481,7 @@
         height: 18px;
         cursor: pointer;
         accent-color: #2563eb;
+        flex-shrink: 0;
     }
 
     .khqr-tile input[type="radio"] {
@@ -486,19 +489,22 @@
     }
 
     .tile-title {
-        font-size: 0.95rem;
+        font-size: 0.92rem;
         font-weight: 850;
         color: #0f172a;
         letter-spacing: -0.2px;
+        white-space: nowrap;
     }
 
     .tile-badge {
-        font-size: 0.68rem;
+        font-size: 0.66rem;
         font-weight: 850;
         padding: 3px 8px;
         border-radius: 6px;
         letter-spacing: 0.4px;
         text-transform: uppercase;
+        white-space: nowrap;
+        flex-shrink: 0;
     }
 
     .tile-badge.khqr {
@@ -1367,18 +1373,11 @@
             </div>
         </div>
 
-        <!-- Flash Alert if error or success from coupon -->
-        @if (session('success'))
-            <div style="background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; padding:12px 18px; border-radius:12px; margin-bottom:20px; font-weight:700; font-size:0.9rem; display:flex; align-items:center; gap:8px;">
-                <span>✓</span>
-                <span>{{ session('success') }}</span>
-            </div>
-        @endif
-
-        @if (session('error'))
-            <div style="background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; padding:12px 18px; border-radius:12px; margin-bottom:20px; font-weight:700; font-size:0.9rem; display:flex; align-items:center; gap:8px;">
-                <span>✕</span>
-                <span>{{ session('error') }}</span>
+        <!-- Validation Errors (Flash alerts handled cleanly by store layout) -->
+        @if ($errors->any())
+            <div style="background:#fef2f2; border:1.5px solid #fecaca; color:#b91c1c; padding:12px 18px; border-radius:12px; margin-bottom:20px; font-weight:700; font-size:0.9rem; display:flex; align-items:center; gap:8px;">
+                <span>⚠️</span>
+                <span>{{ $errors->first() }}</span>
             </div>
         @endif
 
@@ -1597,7 +1596,7 @@
                                             <input type="radio" name="payment_method" value="QR Code" id="payMethodQR" checked>
                                             <span class="tile-title">KHQR Scan & Pay</span>
                                         </div>
-                                        <span class="tile-badge khqr">Instant • Cambodia</span>
+                                        <span class="tile-badge khqr">Instant</span>
                                     </div>
                                     <div class="tile-desc">Scan & Pay with Bakong KHQR mobile banking</div>
                                     <div class="tile-logos-row" style="margin-top:10px; padding-left:28px;">
@@ -1706,7 +1705,9 @@
                                         <div class="khqr-header-left">
                                             <div class="khqr-logo-icon">KHQR</div>
                                             <div>
-                                                <div style="font-weight:850; font-size:1.12rem; color:#0f172a;">{{ $qrSettings['bank_name'] }}</div>
+                                                <div style="font-weight:850; font-size:1.12rem; color:#0f172a;">
+                                                    {{ !empty($bakongConfig['enabled']) ? 'Bakong KHQR Payment' : $qrSettings['bank_name'] }}
+                                                </div>
                                                 <div style="font-size:0.78rem; color:#64748b; font-weight:600;">Standard Bakong & National Bank of Cambodia</div>
                                             </div>
                                         </div>
@@ -1715,6 +1716,15 @@
                                             <div class="khqr-amount-val">${{ number_format($total, 2) }} USD <span style="font-size:0.85rem; font-weight:700; color:#059669; display:block;">(~ @khr($total))</span></div>
                                         </div>
                                     </div>
+
+                                    @if (!empty($bakongConfig['enabled']) && empty($bakongConfigured))
+                                        <div style="margin-bottom:16px; padding:11px 14px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; font-size:0.81rem; color:#1e40af; font-weight:650; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                                            <span>⏳ Bakong Auto-Verify កំពុងរង់ចាំការបំពេញ <strong>Bakong Account ID</strong> & <strong>Token</strong> — សូមផ្ទេរប្រាក់រួចភ្ជាប់វិក្កយបត្រខាងក្រោមជាមុនសិន។</span>
+                                            @if (auth()->check() && (auth()->user()->is_admin ?? false))
+                                                <a href="{{ route('admin.settings.index', ['group' => 'payment']) }}" style="background:#2563eb; color:#ffffff; padding:5px 12px; border-radius:9999px; font-size:0.75rem; font-weight:800; text-decoration:none; white-space:nowrap;">⚙ Setup Bakong Now</a>
+                                            @endif
+                                        </div>
+                                    @endif
 
                                     <div class="khqr-body-grid">
                                         <!-- Left: High-Res QR Visual Card -->
@@ -1766,11 +1776,17 @@
                                                 </div>
                                             </div>
 
-                                            <!-- Full-Width Payment Receipt Slip Upload (Transaction Ref removed) -->
+                                            <!-- Full-Width Payment Receipt Slip Upload (Required when Static QR active) -->
                                             <div style="margin-top:6px;">
-                                                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-                                                    <label class="form-label" style="margin-bottom:0; font-size:0.88rem;">រូបភាពវិក្កយបត្រផ្ទេរប្រាក់ / Payment Receipt Slip</label>
+                                                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+                                                    <label class="form-label" style="margin-bottom:0; font-size:0.88rem;">
+                                                        រូបភាពវិក្កយបត្រផ្ទេរប្រាក់ / Payment Receipt Slip <span style="color:#e11d48; font-weight:900;">* (Required)</span>
+                                                    </label>
                                                     <span style="font-size:0.72rem; color:#64748b; font-weight:700;">(PNG, JPG, WEBP • Max 6MB)</span>
+                                                </div>
+
+                                                <div id="slipRequiredError" style="display:none; margin-bottom:10px; padding:10px 13px; border-radius:10px; background:#fef2f2; border:1.5px solid #fca5a5; color:#991b1b; font-size:0.81rem; font-weight:750;">
+                                                    ⚠️ សូមបាញ់លុយតាម KHQR រួចភ្ជាប់រូបភាពវិក្កយបត្រ (Payment Slip) ជាមុនសិន! មិនទាន់បាញ់លុយមិនអាចបន្តទៅមុខបានទេ។
                                                 </div>
 
                                                 <label for="slipFileInput" class="slip-upload-dropzone" id="slipDropzone">
@@ -2186,15 +2202,27 @@
                 summaryCol.classList.remove('hide-on-mobile-step1');
             }
 
-            if (placeOrderBtn) {
-                placeOrderBtn.innerHTML = '<span>Place Order (${{ number_format($total, 2) }} / ≈ @khr($total))</span> <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
-            }
+            syncPlaceOrderButtonText();
         }
 
         // Smooth scroll to top of wizard
         const wizardBar = document.querySelector('.checkout-wizard-bar');
         if (wizardBar) {
             wizardBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    const isBakongDynamicConfigured = {{ !empty($bakongConfigured) ? 'true' : 'false' }};
+
+    function syncPlaceOrderButtonText() {
+        const placeOrderBtn = document.getElementById('placeOrderBtn');
+        if (!placeOrderBtn || typeof currentStep === 'undefined' || currentStep !== 2) return;
+        const checkedRadio = document.querySelector('input[name="payment_method"]:checked');
+        const isQr = checkedRadio && checkedRadio.value === 'QR Code';
+        if (isQr && isBakongDynamicConfigured) {
+            placeOrderBtn.innerHTML = '<span>Pay with Bakong KHQR (${{ number_format($total, 2) }} / ≈ @khr($total))</span> <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
+        } else {
+            placeOrderBtn.innerHTML = '<span>Place Order (${{ number_format($total, 2) }} / ≈ @khr($total))</span> <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
         }
     }
 
@@ -2235,6 +2263,8 @@
             if (tilePayPal) tilePayPal.classList.add('active');
             if (detailPayPal) detailPayPal.style.display = 'block';
         }
+
+        syncPlaceOrderButtonText();
     }
 
     // Copy Account Number
@@ -2263,6 +2293,10 @@
     // Receipt Slip upload preview & remove
     function handleSlipSelected(input) {
         if (input.files && input.files[0]) {
+            const errBox = document.getElementById('slipRequiredError');
+            if (errBox) errBox.style.display = 'none';
+            const dropzone = document.getElementById('slipDropzone');
+            if (dropzone) dropzone.style.borderColor = '';
             const file = input.files[0];
             const reader = new FileReader();
             reader.onload = function(e) {
@@ -2317,7 +2351,7 @@
         // Init review card
         updateReviewCard();
 
-        // Step 1: Prevent form submit, advance to Step 2
+        // Step 1: Prevent form submit, advance to Step 2; Step 2: Require slip when Static QR active
         const form = document.getElementById('checkoutForm');
         if (form) {
             form.addEventListener('submit', function(e) {
@@ -2325,6 +2359,24 @@
                     e.preventDefault();
                     validateAndGoToStep(2);
                     return false;
+                }
+
+                const checkedRadio = document.querySelector('input[name="payment_method"]:checked');
+                if (checkedRadio && checkedRadio.value === 'QR Code' && !isBakongDynamicConfigured) {
+                    const slipInput = document.getElementById('slipFileInput');
+                    if (slipInput && (!slipInput.files || slipInput.files.length === 0)) {
+                        e.preventDefault();
+                        const errBox = document.getElementById('slipRequiredError');
+                        const dropzone = document.getElementById('slipDropzone');
+                        if (errBox) {
+                            errBox.style.display = 'block';
+                            errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                        if (dropzone) {
+                            dropzone.style.borderColor = '#ef4444';
+                        }
+                        return false;
+                    }
                 }
             });
         }
@@ -2356,9 +2408,7 @@
                 }
             } else {
                 summaryCol.classList.remove('hide-on-mobile-step1');
-                if (placeOrderBtn) {
-                    placeOrderBtn.innerHTML = '<span>Place Order (${{ number_format($total, 2) }} / ≈ @khr($total))</span> <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
-                }
+                syncPlaceOrderButtonText();
             }
         });
     });

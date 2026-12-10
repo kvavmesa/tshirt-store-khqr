@@ -142,6 +142,11 @@ class BakongKhqrFlowTest extends TestCase
             ->assertSee($order->order_number)
             ->assertSee('data:image/svg+xml;base64,');
 
+        // Unpaid KHQR order CANNOT advance to Order Confirmation yet
+        $this->actingAs($customer)
+            ->get(route('order.confirmation', $order->order_number))
+            ->assertRedirect(route('checkout.khqr.pay', $order->order_number));
+
         // Poll #1: Still pending in Bakong API
         Http::fake([
             'https://api-bakong.nbc.gov.kh/v1/check_transaction_by_md5' => Http::sequence()
@@ -191,5 +196,57 @@ class BakongKhqrFlowTest extends TestCase
         $this->assertSame('9f8e7d6c5b4a3210fedcba9876543210', $order->payment_reference);
         $this->assertSame('Successful', $payment->status);
         $this->assertSame('9f8e7d6c5b4a3210fedcba9876543210', $payment->bakong_hash);
+    }
+
+    public function test_static_qr_checkout_without_payment_slip_cannot_proceed(): void
+    {
+        SiteSetting::set('bakong_enabled', '0', 'payment');
+
+        $customer = User::create([
+            'name' => 'Dara',
+            'email' => 'dara@example.com',
+            'password' => bcrypt('password123'),
+            'role' => 'customer',
+        ]);
+
+        $product = Product::create([
+            'name' => 'Essential Tee',
+            'slug' => 'essential-tee',
+            'description' => '240 GSM',
+            'price' => 20.00,
+            'category' => 'Plain T-Shirts',
+            'color' => 'White',
+            'sizes' => 'L',
+            'image' => '/images/products/tee-white.jpg',
+            'stock' => 5,
+            'in_stock' => true,
+        ]);
+
+        $cart = [
+            $product->id . '_L' => [
+                'id' => $product->id,
+                'name' => $product->name,
+                'price' => 20.00,
+                'quantity' => 1,
+                'size' => 'L',
+                'color' => 'White',
+                'image' => $product->image,
+            ],
+        ];
+
+        $response = $this->actingAs($customer)
+            ->withSession(['cart' => $cart])
+            ->post('/checkout', [
+                'customer_name' => 'Dara',
+                'customer_email' => 'dara@example.com',
+                'customer_phone' => '012999888',
+                'shipping_address' => 'St 271',
+                'city' => 'Phnom Penh',
+                'delivery_method' => 'Standard',
+                'payment_method' => 'QR Code',
+            ]);
+
+        $response->assertSessionHasErrors('payment_slip');
+        $this->assertSame(0, Order::count());
     }
 }
