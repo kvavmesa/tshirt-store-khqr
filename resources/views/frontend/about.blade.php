@@ -951,11 +951,6 @@
     <!-- 1. HERO SECTION -->
     <div class="about-hero">
         <div class="about-container">
-            <div class="atelier-pill-badge">
-                <span class="pulse-dot-indigo"></span>
-                <span>The Architectural Apparel Atelier • Est. 2024</span>
-            </div>
-
             <h1 class="hero-title">
                 Crafted for Comfort.<br>
                 <span class="gradient-text">Engineered to Last.</span>
