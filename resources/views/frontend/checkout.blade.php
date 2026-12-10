@@ -1202,19 +1202,25 @@
         font-weight: 750;
     }
 
-    /* Step Navigation Footers */
+    /* Step Navigation Footers (Mobile-only on Step 1 since desktop uses sidebar button) */
     .step-footer-actions {
-        background: #ffffff;
-        border: 1.5px solid #e2e8f0;
-        border-radius: 14px;
-        padding: 12px 18px;
-        margin-top: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-        flex-wrap: wrap;
+        display: none;
+    }
+
+    @media (max-width: 980px) {
+        .step-footer-actions {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+            flex-wrap: wrap;
+        }
     }
 
     .step-price-hint {
@@ -1476,57 +1482,10 @@
                         </div>
                     </div>
 
-                    <!-- 2. Delivery Method (WITH ESTIMATED DELIVERY DATES) -->
-                    <div class="card-panel">
-                        <h3 class="panel-heading">
-                            <span class="step-badge-num">2</span>
-                            Delivery Method
-                        </h3>
+                    <!-- Default Standard Delivery Method (Hidden) -->
+                    <input type="hidden" name="delivery_method" value="Standard">
 
-                        <div class="delivery-options-grid">
-                            <label class="delivery-card active" id="deliveryCardStandard" onclick="selectDeliveryCard('Standard')">
-                                <div>
-                                    <div class="delivery-top-row">
-                                        <div style="display:flex; align-items:center; gap:10px;">
-                                            <input type="radio" name="delivery_method" value="Standard" checked id="delivStandard">
-                                            <strong style="font-size:0.95rem; color:#0f172a;">Standard Ground</strong>
-                                        </div>
-                                        <span style="color:#059669; font-weight:850; background:#ecfdf5; border:1px solid #a7f3d0; padding:3px 10px; border-radius:9999px; font-size:0.78rem;">
-                                            {{ $subtotal >= 50 ? 'FREE' : '$5.00' }}
-                                        </span>
-                                    </div>
-                                    <div style="font-size:0.80rem; color:#64748b; padding-left:26px;">Safe standard postal dispatch</div>
-                                </div>
-
-                                <div class="delivery-edd-badge">
-                                    <span>📦 Est. Arrival:</span>
-                                    <strong>{{ $estStandardStart }} – {{ $estStandardEnd }}</strong>
-                                </div>
-                            </label>
-
-                            <label class="delivery-card" id="deliveryCardExpress" onclick="selectDeliveryCard('Express')">
-                                <div>
-                                    <div class="delivery-top-row">
-                                        <div style="display:flex; align-items:center; gap:10px;">
-                                            <input type="radio" name="delivery_method" value="Express" id="delivExpress">
-                                            <strong style="font-size:0.95rem; color:#0f172a;">Express Air Courier</strong>
-                                        </div>
-                                        <span style="font-weight:850; font-size:0.88rem; color:#0f172a; background:#f1f5f9; padding:3px 10px; border-radius:9999px; border:1px solid #e2e8f0;">
-                                            $9.99
-                                        </span>
-                                    </div>
-                                    <div style="font-size:0.80rem; color:#64748b; padding-left:26px;">Priority courier with VIP tracking</div>
-                                </div>
-
-                                <div class="delivery-edd-badge express">
-                                    <span>⚡ Est. Arrival:</span>
-                                    <strong>Tomorrow, {{ $estExpress }} by 6:00 PM</strong>
-                                </div>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Step 1 Continue Action Footer -->
+                    <!-- Step 1 Mobile Continue Action Footer -->
                     <div class="step-footer-actions">
                         <div class="step-price-hint">
                             <span class="hint-label">សរុបបណ្តោះអាសន្ន (Est. Total):</span>
@@ -1548,7 +1507,7 @@
                     <div class="card-panel" id="paymentSectionPanel">
                         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
                             <h3 class="panel-heading" style="margin-bottom:0;">
-                                <span class="step-badge-num">3</span>
+                                <span class="step-badge-num">2</span>
                                 <span>Select Payment Method</span>
                             </h3>
                             <span style="font-size:0.75rem; color:#64748b; font-weight:700;">
@@ -1880,9 +1839,9 @@
                             </div>
                         </div>
 
-                        <!-- Place Order Button -->
+                        <!-- Place Order / Continue Button -->
                         <button type="submit" class="place-order-btn" id="placeOrderBtn">
-                            <span>Place Order (${{ number_format($total, 2) }} / ≈ @khr($total))</span>
+                            <span>បន្តទៅការទូទាត់ប្រាក់ (Continue to Payment)</span>
                             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                         </button>
 
