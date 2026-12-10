@@ -1631,32 +1631,10 @@
                                             <div class="khqr-qr-frame">
                                                 <img src="{{ asset($qrSettings['image']) }}" alt="Scan KHQR to pay">
                                             </div>
-                                            <div>
-                                                <a href="{{ asset($qrSettings['image']) }}" download="Store_Payment_QR" class="khqr-save-btn">
-                                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                                                    <span>Save QR to Gallery</span>
-                                                </a>
-                                            </div>
                                         </div>
 
-                                        <!-- Right: Account Details & Upload Slip -->
+                                        <!-- Right: Upload Slip -->
                                         <div>
-                                            <div class="bank-info-card">
-                                                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-                                                    <div>
-                                                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                                                            <span style="font-size:0.9rem; font-weight:850; color:#0f172a;">{{ $qrSettings['account_name'] }}</span>
-                                                            <span class="bank-badge" style="padding:2px 7px; font-size:0.68rem;">✓ Official KHQR</span>
-                                                        </div>
-                                                        <div style="font-size:1.08rem; font-weight:900; color:#059669; letter-spacing:0.6px; margin-top:2px;" id="qrAccNum">{{ $qrSettings['account_number'] }}</div>
-                                                    </div>
-                                                    <button type="button" onclick="copyAccountNumber()" class="copy-acc-btn" id="copyBtn" style="padding:6px 12px; font-size:0.76rem;">
-                                                        <span>📋</span>
-                                                        <span id="copyBtnText">Copy Number</span>
-                                                    </button>
-                                                </div>
-                                            </div>
-
                                             <!-- Horizontal Payment Receipt Slip Upload (Required when Static QR active) -->
                                             <div>
                                                 <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
