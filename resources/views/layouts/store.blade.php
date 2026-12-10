@@ -2377,7 +2377,7 @@
     </main>
 
     <!-- Universal Footer -->
-    @if (!request()->routeIs('account.*'))
+    @if (!request()->routeIs('account.*') && !request()->routeIs('checkout.*'))
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-brand">

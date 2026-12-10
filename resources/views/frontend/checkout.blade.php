@@ -9,28 +9,26 @@
     ------------------------------------------------------------- */
     .checkout-wrap {
         max-width: 1240px;
-        margin: 20px auto 60px;
+        margin: 14px auto 24px;
         padding: 0 20px;
     }
 
-    /* Stepper Progress Bar */
+    /* Stepper Progress Bar (Compact inline breadcrumb) */
     .checkout-stepper {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        justify-content: center;
-        gap: 14px;
-        margin-bottom: 20px;
+        gap: 10px;
         flex-wrap: wrap;
     }
 
     .step-item {
         display: flex;
         align-items: center;
-        gap: 8px;
-        font-size: 0.84rem;
+        gap: 6px;
+        font-size: 0.78rem;
         font-weight: 750;
         color: #64748b;
-        letter-spacing: 0.2px;
+        letter-spacing: 0.1px;
         transition: color 0.2s;
     }
 
@@ -39,15 +37,15 @@
     }
 
     .step-number-circle {
-        width: 28px;
-        height: 28px;
+        width: 22px;
+        height: 22px;
         border-radius: 50%;
         background: #f1f5f9;
         border: 1.5px solid #cbd5e1;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 0.80rem;
+        font-size: 0.72rem;
         font-weight: 850;
         color: #475569;
         transition: all 0.2s;
@@ -57,11 +55,11 @@
         background: #0f172a;
         border-color: #0f172a;
         color: #ffffff;
-        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18);
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
     }
 
     .step-divider {
-        width: 30px;
+        width: 18px;
         height: 2px;
         background: #e2e8f0;
         border-radius: 2px;
@@ -71,13 +69,13 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 18px;
+        margin-bottom: 12px;
         flex-wrap: wrap;
         gap: 10px;
     }
 
     .checkout-page-title {
-        font-size: 1.8rem;
+        font-size: 1.45rem;
         font-weight: 900;
         color: #0f172a;
         letter-spacing: -0.5px;
@@ -86,30 +84,30 @@
     .checkout-secure-pill {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 5px;
         background: #eff6ff;
         border: 1px solid #bfdbfe;
         color: #1d4ed8;
-        padding: 5px 12px;
+        padding: 4px 10px;
         border-radius: 9999px;
-        font-size: 0.74rem;
+        font-size: 0.70rem;
         font-weight: 800;
-        letter-spacing: 0.4px;
+        letter-spacing: 0.35px;
         text-transform: uppercase;
     }
 
     /* Main Grid */
     .checkout-grid {
         display: grid;
-        grid-template-columns: 1.75fr 1.25fr;
-        gap: 24px;
+        grid-template-columns: 1.8fr 1.2fr;
+        gap: 20px;
         align-items: start;
     }
 
     @media (max-width: 980px) {
         .checkout-grid {
             grid-template-columns: 1fr;
-            gap: 20px;
+            gap: 16px;
         }
     }
 
@@ -117,10 +115,10 @@
     .card-panel {
         background: #ffffff;
         border: 1.5px solid #e2e8f0;
-        border-radius: 16px;
-        padding: 20px 22px;
-        margin-bottom: 16px;
-        box-shadow: 0 2px 12px -2px rgba(15, 23, 42, 0.03);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.03);
         transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
@@ -132,7 +130,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 14px;
+        margin-bottom: 10px;
         flex-wrap: wrap;
         gap: 8px;
     }
@@ -357,15 +355,15 @@
     .delivery-card {
         border: 1.5px solid #e2e8f0;
         background: #ffffff;
-        border-radius: 14px;
-        padding: 18px;
+        border-radius: 12px;
+        padding: 11px 14px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         cursor: pointer;
         transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
         position: relative;
-        min-height: 110px;
+        min-height: 78px;
     }
 
     .delivery-card:hover {
@@ -413,13 +411,13 @@
     }
 
     /* -------------------------------------------------------------
-       PAYMENT METHOD TILES (REVAMPED LUXURY DESIGN)
+       PAYMENT METHOD TILES (COMPACT PRO DESIGN)
     ------------------------------------------------------------- */
     .payment-tiles-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 14px;
-        margin-bottom: 22px;
+        gap: 12px;
+        margin-bottom: 12px;
     }
 
     @media (max-width: 620px) {
@@ -431,13 +429,13 @@
     .payment-tile {
         border: 2px solid #e2e8f0;
         background: #ffffff;
-        border-radius: 16px;
-        padding: 16px 18px;
+        border-radius: 13px;
+        padding: 11px 14px;
         cursor: pointer;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        min-height: 96px;
+        justify-content: center;
+        gap: 4px;
         position: relative;
         transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -555,54 +553,54 @@
     ------------------------------------------------------------- */
     .payment-detail-container {
         display: none;
-        animation: detailFade 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-        margin-top: 18px;
+        animation: detailFade 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        margin-top: 10px;
     }
 
     @keyframes detailFade {
-        from { opacity: 0; transform: translateY(8px); }
+        from { opacity: 0; transform: translateY(6px); }
         to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 1. KHQR Ultra-Luxury Container */
+    /* 1. KHQR Ultra-Luxury Container (Compact Single-Viewport) */
     .khqr-luxury-card {
         background: #ffffff;
         border: 1.5px solid #fecdd3;
-        border-radius: 18px;
-        padding: 24px;
-        box-shadow: 0 8px 30px rgba(225, 29, 72, 0.06);
+        border-radius: 14px;
+        padding: 14px 16px;
+        box-shadow: 0 6px 22px rgba(225, 29, 72, 0.05);
     }
 
     .khqr-card-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding-bottom: 16px;
-        border-bottom: 1.5px solid #ffe4e6;
-        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #ffe4e6;
+        margin-bottom: 12px;
         flex-wrap: wrap;
-        gap: 12px;
+        gap: 10px;
     }
 
     .khqr-header-left {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 10px;
     }
 
     .khqr-logo-icon {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
         background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
         color: #ffffff;
         font-weight: 900;
-        font-size: 0.95rem;
+        font-size: 0.82rem;
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
-        letter-spacing: -0.5px;
+        box-shadow: 0 3px 10px rgba(225, 29, 72, 0.3);
+        letter-spacing: -0.4px;
     }
 
     .khqr-amount-box {
@@ -610,7 +608,7 @@
     }
 
     .khqr-amount-label {
-        font-size: 0.72rem;
+        font-size: 0.66rem;
         color: #64748b;
         text-transform: uppercase;
         font-weight: 800;
@@ -618,17 +616,18 @@
     }
 
     .khqr-amount-val {
-        font-size: 1.55rem;
+        font-size: 1.28rem;
         font-weight: 900;
         color: #e11d48;
-        letter-spacing: -0.5px;
+        letter-spacing: -0.4px;
+        line-height: 1.15;
     }
 
     .khqr-body-grid {
         display: grid;
-        grid-template-columns: 220px 1fr;
-        gap: 26px;
-        align-items: start;
+        grid-template-columns: 148px 1fr;
+        gap: 16px;
+        align-items: center;
     }
 
     @media (max-width: 720px) {
@@ -639,52 +638,49 @@
 
     .khqr-qr-frame {
         background: #ffffff;
-        padding: 14px;
-        border-radius: 16px;
+        padding: 8px;
+        border-radius: 12px;
         border: 2px solid #e11d48;
-        box-shadow: 0 6px 24px rgba(225, 29, 72, 0.12);
+        box-shadow: 0 4px 16px rgba(225, 29, 72, 0.1);
         display: inline-block;
         position: relative;
     }
 
     .khqr-qr-frame img {
-        width: 190px;
-        height: auto;
-        max-height: 220px;
+        width: 124px;
+        height: 124px;
         object-fit: contain;
         display: block;
-        border-radius: 8px;
+        border-radius: 6px;
     }
 
     .khqr-save-btn {
-        margin-top: 10px;
+        margin-top: 6px;
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        font-size: 0.78rem;
+        gap: 5px;
+        font-size: 0.72rem;
         font-weight: 750;
-        padding: 7px 16px;
+        padding: 4px 12px;
         border-radius: 9999px;
-        border: 1.5px solid #cbd5e1;
+        border: 1px solid #cbd5e1;
         background: #ffffff;
         color: #0f172a;
         text-decoration: none;
         transition: all 0.2s;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
 
     .khqr-save-btn:hover {
         background: #f1f5f9;
         border-color: #94a3b8;
-        transform: translateY(-1px);
     }
 
     .bank-info-card {
         background: #f8fafc;
         border: 1.5px solid #e2e8f0;
-        border-radius: 16px;
-        padding: 16px 20px;
-        margin-bottom: 14px;
+        border-radius: 12px;
+        padding: 10px 14px;
+        margin-bottom: 10px;
         transition: all 0.2s ease;
     }
 
@@ -692,8 +688,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 10px;
+        gap: 8px;
+        margin-bottom: 6px;
         flex-wrap: wrap;
     }
 
@@ -758,14 +754,16 @@
         gap: 10px;
     }
 
-    /* Slip Upload Zone */
+    /* Slip Upload Zone (Sleek Horizontal Bar) */
     .slip-upload-dropzone {
-        display: block;
+        display: flex;
+        align-items: center;
+        gap: 12px;
         border: 2px dashed #93c5fd;
         background: #f8fafc;
-        border-radius: 16px;
-        padding: 22px 18px;
-        text-align: center;
+        border-radius: 12px;
+        padding: 10px 14px;
+        text-align: left;
         cursor: pointer;
         transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
         position: relative;
@@ -774,13 +772,12 @@
     .slip-upload-dropzone:hover, .slip-upload-dropzone.dragover {
         border-color: #2563eb;
         background: #eff6ff;
-        transform: translateY(-1px);
-        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
     }
 
     .slip-upload-icon-circle {
-        width: 46px;
-        height: 46px;
+        width: 36px;
+        height: 36px;
         border-radius: 50%;
         background: #eff6ff;
         border: 1px solid #bfdbfe;
@@ -788,7 +785,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        margin: 0 auto 8px;
+        margin: 0;
+        flex-shrink: 0;
         transition: transform 0.2s ease;
     }
 
@@ -898,10 +896,10 @@
     .order-summary-panel {
         background: #ffffff;
         border: 1.5px solid #e2e8f0;
-        border-radius: 20px;
-        padding: 28px;
+        border-radius: 16px;
+        padding: 18px 20px;
         position: sticky;
-        top: 86px;
+        top: 76px;
         box-shadow: 0 6px 25px -4px rgba(15, 23, 42, 0.06);
     }
 
@@ -909,8 +907,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 18px;
-        padding-bottom: 14px;
+        margin-bottom: 12px;
+        padding-bottom: 10px;
         border-bottom: 1.5px solid #e2e8f0;
     }
 
@@ -918,15 +916,15 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 16px;
-        padding-bottom: 14px;
+        margin-bottom: 10px;
+        padding-bottom: 10px;
         border-bottom: 1px dashed #e2e8f0;
-        gap: 12px;
+        gap: 10px;
     }
 
     .item-preview:last-of-type {
         border-bottom: none;
-        margin-bottom: 6px;
+        margin-bottom: 4px;
         padding-bottom: 0;
     }
 
@@ -935,18 +933,18 @@
         background: #0f172a;
         color: #ffffff;
         border: none;
-        padding: 16px 24px;
+        padding: 13px 20px;
         border-radius: 9999px;
-        font-size: 1.05rem;
+        font-size: 0.96rem;
         font-weight: 850;
         cursor: pointer;
-        margin-top: 24px;
-        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
+        margin-top: 14px;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
         transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 10px;
+        gap: 8px;
     }
 
     .place-order-btn:hover {
@@ -1022,20 +1020,20 @@
     .checkout-wizard-bar {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 12px;
+        gap: 8px;
         background: #f8fafc;
         border: 1.5px solid #e2e8f0;
-        border-radius: 16px;
-        padding: 8px;
-        margin-bottom: 24px;
+        border-radius: 13px;
+        padding: 5px;
+        margin-bottom: 12px;
     }
 
     .wizard-tab {
         display: flex;
         align-items: center;
-        gap: 12px;
-        padding: 12px 18px;
-        border-radius: 12px;
+        gap: 10px;
+        padding: 7px 14px;
+        border-radius: 9px;
         border: 1.5px solid transparent;
         background: transparent;
         cursor: pointer;
@@ -1136,75 +1134,71 @@
         }
     }
 
-    /* Address Review Card on Step 2 */
+    /* Address Review Card on Step 2 (Compact Single Strip) */
     .address-review-card {
         background: #f8fafc;
         border: 1.5px solid #cbd5e1;
-        border-radius: 16px;
-        padding: 16px 18px;
-        margin-bottom: 18px;
-        position: relative;
-    }
-
-    .review-card-head {
+        border-radius: 12px;
+        padding: 9px 14px;
+        margin-bottom: 12px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 10px;
-        border-bottom: 1px solid #e2e8f0;
-        padding-bottom: 8px;
+        gap: 12px;
+        flex-wrap: wrap;
     }
 
     .review-card-edit-btn {
         background: #ffffff;
         border: 1.5px solid #cbd5e1;
         color: #2563eb;
-        padding: 5px 12px;
+        padding: 5px 11px;
         border-radius: 8px;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 800;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         gap: 4px;
         transition: all 0.18s ease;
+        flex-shrink: 0;
     }
 
     .review-card-edit-btn:hover {
         background: #eff6ff;
         border-color: #93c5fd;
-        transform: translateY(-1px);
     }
 
     .review-user-line {
-        font-size: 0.95rem;
-        font-weight: 850;
+        font-size: 0.85rem;
+        font-weight: 800;
         color: #0f172a;
-        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
     }
 
     .review-separator {
         color: #94a3b8;
-        margin: 0 6px;
+        margin: 0 2px;
     }
 
     .review-address-line {
-        font-size: 0.88rem;
+        font-size: 0.81rem;
         color: #475569;
         font-weight: 600;
-        line-height: 1.45;
-        margin-bottom: 8px;
     }
 
     .review-delivery-line {
-        font-size: 0.82rem;
+        font-size: 0.75rem;
         color: #1e40af;
         background: #dbeafe;
-        padding: 6px 12px;
-        border-radius: 8px;
+        padding: 3px 9px;
+        border-radius: 6px;
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 5px;
         font-weight: 750;
     }
 
@@ -1212,14 +1206,14 @@
     .step-footer-actions {
         background: #ffffff;
         border: 1.5px solid #e2e8f0;
-        border-radius: 16px;
-        padding: 18px 22px;
-        margin-top: 18px;
+        border-radius: 14px;
+        padding: 12px 18px;
+        margin-top: 12px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
-        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+        gap: 14px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
         flex-wrap: wrap;
     }
 
@@ -1347,29 +1341,31 @@
 @section('content')
 
     <div class="checkout-wrap">
-        <!-- 1. Checkout Stepper -->
-        <div class="checkout-stepper">
-            <a href="{{ route('cart.index') }}" class="step-item" style="text-decoration:none;">
-                <span class="step-number-circle" style="background:#ecfdf5; border-color:#a7f3d0; color:#059669;">✓</span>
-                <span style="color:#059669;">1. Shopping Bag</span>
-            </a>
-            <div class="step-divider" style="background:#0f172a;"></div>
-            <div class="step-item active">
-                <span class="step-number-circle">2</span>
-                <span>2. Checkout & Delivery</span>
-            </div>
-            <div class="step-divider"></div>
-            <div class="step-item">
-                <span class="step-number-circle">3</span>
-                <span>3. Order Complete</span>
-            </div>
-        </div>
-
+        <!-- Combined Compact Header & Stepper -->
         <div class="page-header-row">
-            <h1 class="checkout-page-title">Checkout</h1>
-            <div class="checkout-secure-pill">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                <span>End-to-End SSL Encrypted</span>
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <h1 class="checkout-page-title">Checkout</h1>
+                <div class="checkout-secure-pill">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <span>SSL Encrypted</span>
+                </div>
+            </div>
+
+            <div class="checkout-stepper">
+                <a href="{{ route('cart.index') }}" class="step-item" style="text-decoration:none;">
+                    <span class="step-number-circle" style="background:#ecfdf5; border-color:#a7f3d0; color:#059669;">✓</span>
+                    <span style="color:#059669;">1. Bag</span>
+                </a>
+                <div class="step-divider" style="background:#0f172a;"></div>
+                <div class="step-item active">
+                    <span class="step-number-circle">2</span>
+                    <span>2. Delivery & Payment</span>
+                </div>
+                <div class="step-divider"></div>
+                <div class="step-item">
+                    <span class="step-number-circle">3</span>
+                    <span>3. Complete</span>
+                </div>
             </div>
         </div>
 
@@ -1548,29 +1544,25 @@
 
                 <!-- STEP 2 CONTAINER: Payment & Final Confirmation -->
                 <div id="checkoutStep2" class="checkout-step-panel" style="display:none;">
-                    <!-- Compact Address Review Card -->
+                    <!-- Compact Single-Line Address Review Strip -->
                     <div class="address-review-card">
-                        <div class="review-card-head">
-                            <div style="display:flex; align-items:center; gap:8px;">
-                                <span style="font-size:1.15rem;">📍</span>
-                                <strong style="font-size:0.92rem; color:#0f172a;">ផ្ញើទៅកាន់ (Shipping to):</strong>
+                        <div style="display:flex; flex-direction:column; gap:3px; min-width:0; flex:1;">
+                            <div class="review-user-line">
+                                <span>📍</span>
+                                <span id="revName">{{ $user->name ?? 'Customer' }}</span>
+                                <span class="review-separator">•</span>
+                                <span id="revPhone" style="font-weight:700; color:#475569;">{{ $user->phone ?? '' }}</span>
+                                <span class="review-separator">•</span>
+                                <span class="review-address-line" id="revAddress">{{ $user->address ?? 'Address not entered' }}{{ !empty($user->city) ? ', ' . $user->city : '' }}</span>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                            <div class="review-delivery-line" id="revDeliverySpeed">
+                                🚚 <strong>Standard Ground</strong> • {{ $estStandardStart }} – {{ $estStandardEnd }}
                             </div>
                             <button type="button" class="review-card-edit-btn" onclick="goToStep(1)">
-                                <span>✏️ កែប្រែ (Edit)</span>
+                                <span>✏️ Edit</span>
                             </button>
-                        </div>
-                        <div class="review-card-body">
-                            <div class="review-user-line">
-                                <span class="review-name" id="revName">{{ $user->name ?? 'Customer' }}</span>
-                                <span class="review-separator">•</span>
-                                <span class="review-phone" id="revPhone">{{ $user->phone ?? '' }}</span>
-                            </div>
-                            <div class="review-address-line" id="revAddress">
-                                {{ $user->address ?? 'Address not entered' }}{{ !empty($user->city) ? ', ' . $user->city : '' }}
-                            </div>
-                            <div class="review-delivery-line" id="revDeliverySpeed">
-                                🚚 <strong>Standard Ground</strong> • Est: {{ $estStandardStart }} – {{ $estStandardEnd }}
-                            </div>
                         </div>
                     </div>
 
@@ -1688,10 +1680,10 @@
                                     </div>
 
                                     @if (!empty($bakongConfig['enabled']) && empty($bakongConfigured))
-                                        <div style="margin-bottom:16px; padding:11px 14px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; font-size:0.81rem; color:#1e40af; font-weight:650; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-                                            <span>⏳ Bakong Auto-Verify កំពុងរង់ចាំការបំពេញ <strong>Bakong Account ID</strong> & <strong>Token</strong> — សូមផ្ទេរប្រាក់រួចភ្ជាប់វិក្កយបត្រខាងក្រោមជាមុនសិន។</span>
+                                        <div style="margin-bottom:10px; padding:7px 12px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; font-size:0.76rem; color:#1e40af; font-weight:650; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                                            <span>⏳ រង់ចាំ <strong>Bakong Account ID & Token</strong> — សូមស្កេន QR រួចភ្ជាប់វិក្កយបត្រខាងក្រោមជាមុនសិន។</span>
                                             @if (auth()->check() && (auth()->user()->is_admin ?? false))
-                                                <a href="{{ route('admin.settings.index', ['group' => 'payment']) }}" style="background:#2563eb; color:#ffffff; padding:5px 12px; border-radius:9999px; font-size:0.75rem; font-weight:800; text-decoration:none; white-space:nowrap;">⚙ Setup Bakong Now</a>
+                                                <a href="{{ route('admin.settings.index', ['group' => 'payment']) }}" style="background:#2563eb; color:#ffffff; padding:3px 10px; border-radius:9999px; font-size:0.72rem; font-weight:800; text-decoration:none; white-space:nowrap;">⚙ Setup Bakong</a>
                                             @endif
                                         </div>
                                     @endif
@@ -1713,52 +1705,46 @@
                                         <!-- Right: Account Details & Upload Slip -->
                                         <div>
                                             <div class="bank-info-card">
-                                                <div class="bank-info-header">
+                                                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
                                                     <div>
-                                                        <div style="font-size:0.72rem; text-transform:uppercase; color:#64748b; font-weight:800; letter-spacing:0.5px;">Account Name</div>
-                                                        <div style="font-size:1.05rem; font-weight:850; color:#0f172a; margin-top:2px;">{{ $qrSettings['account_name'] }}</div>
+                                                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                                            <span style="font-size:0.9rem; font-weight:850; color:#0f172a;">{{ $qrSettings['account_name'] }}</span>
+                                                            <span class="bank-badge" style="padding:2px 7px; font-size:0.68rem;">✓ Official KHQR</span>
+                                                        </div>
+                                                        <div style="font-size:1.08rem; font-weight:900; color:#059669; letter-spacing:0.6px; margin-top:2px;" id="qrAccNum">{{ $qrSettings['account_number'] }}</div>
                                                     </div>
-                                                    <span class="bank-badge">
-                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
-                                                        <span>Official KHQR</span>
-                                                    </span>
-                                                </div>
-
-                                                <div class="bank-acc-row">
-                                                    <div>
-                                                        <div style="font-size:0.72rem; text-transform:uppercase; color:#64748b; font-weight:800; letter-spacing:0.5px;">Account Number</div>
-                                                        <div style="font-size:1.35rem; font-weight:900; color:#059669; letter-spacing:0.8px; margin-top:2px;" id="qrAccNum">{{ $qrSettings['account_number'] }}</div>
-                                                    </div>
-                                                    <button type="button" onclick="copyAccountNumber()" class="copy-acc-btn" id="copyBtn">
+                                                    <button type="button" onclick="copyAccountNumber()" class="copy-acc-btn" id="copyBtn" style="padding:6px 12px; font-size:0.76rem;">
                                                         <span>📋</span>
                                                         <span id="copyBtnText">Copy Number</span>
                                                     </button>
                                                 </div>
                                             </div>
 
-                                            <!-- Full-Width Payment Receipt Slip Upload (Required when Static QR active) -->
-                                            <div style="margin-top:6px;">
-                                                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
-                                                    <label class="form-label" style="margin-bottom:0; font-size:0.88rem;">
-                                                        រូបភាពវិក្កយបត្រផ្ទេរប្រាក់ / Payment Receipt Slip <span style="color:#e11d48; font-weight:900;">* (Required)</span>
+                                            <!-- Horizontal Payment Receipt Slip Upload (Required when Static QR active) -->
+                                            <div>
+                                                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
+                                                    <label class="form-label" style="margin-bottom:0; font-size:0.8rem;">
+                                                        វិក្កយបត្រផ្ទេរប្រាក់ / Receipt Slip <span style="color:#e11d48; font-weight:900;">* (Required)</span>
                                                     </label>
-                                                    <span style="font-size:0.72rem; color:#64748b; font-weight:700;">(PNG, JPG, WEBP • Max 6MB)</span>
+                                                    <span style="font-size:0.69rem; color:#64748b; font-weight:700;">PNG, JPG, WEBP • Max 6MB</span>
                                                 </div>
 
-                                                <div id="slipRequiredError" style="display:none; margin-bottom:10px; padding:10px 13px; border-radius:10px; background:#fef2f2; border:1.5px solid #fca5a5; color:#991b1b; font-size:0.81rem; font-weight:750;">
-                                                    ⚠️ សូមបាញ់លុយតាម KHQR រួចភ្ជាប់រូបភាពវិក្កយបត្រ (Payment Slip) ជាមុនសិន! មិនទាន់បាញ់លុយមិនអាចបន្តទៅមុខបានទេ។
+                                                <div id="slipRequiredError" style="display:none; margin-bottom:8px; padding:8px 11px; border-radius:9px; background:#fef2f2; border:1.5px solid #fca5a5; color:#991b1b; font-size:0.78rem; font-weight:750;">
+                                                    ⚠️ សូមបាញ់លុយតាម KHQR រួចភ្ជាប់រូបភាពវិក្កយបត្រ (Payment Slip) ជាមុនសិន!
                                                 </div>
 
                                                 <label for="slipFileInput" class="slip-upload-dropzone" id="slipDropzone">
                                                     <div class="slip-upload-icon-circle">
-                                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                                             <polyline points="17 8 12 3 7 8"></polyline>
                                                             <line x1="12" y1="3" x2="12" y2="15"></line>
                                                         </svg>
                                                     </div>
-                                                    <span id="slipFileLabel" style="font-size:0.92rem; font-weight:750; color:#2563eb; display:block;">ចុចទីនេះដើម្បីភ្ជាប់រូបភាពវិក្កយបត្រ (Upload Slip)</span>
-                                                    <span style="font-size:0.76rem; color:#64748b; display:block; margin-top:4px;">Drag & drop receipt screenshot here or click to browse</span>
+                                                    <div style="min-width:0;">
+                                                        <span id="slipFileLabel" style="font-size:0.84rem; font-weight:750; color:#2563eb; display:block;">ចុចទីនេះដើម្បីភ្ជាប់រូបភាពវិក្កយបត្រ (Upload Slip)</span>
+                                                        <span style="font-size:0.72rem; color:#64748b; display:block; margin-top:1px;">Drag & drop receipt screenshot or click to browse</span>
+                                                    </div>
                                                 </label>
                                                 <input type="file" id="slipFileInput" name="payment_slip" accept="image/*" style="display:none;" onchange="handleSlipSelected(this)">
 
@@ -1818,23 +1804,18 @@
                             </div>
                         </div>
 
-                        <!-- Order Notes (Expandable Collapsible Toggle) -->
-                        <div style="margin-top:16px; padding-top:12px; border-top:1px dashed #e2e8f0;">
-                            <a href="javascript:void(0)" onclick="toggleOrderNotes()" id="toggleNotesLink" style="font-size:0.82rem; font-weight:750; color:#2563eb; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
-                                <span>📝 + Add Delivery Notes / Instructions (Optional)</span>
+                        <!-- Order Notes & Back to Delivery Row -->
+                        <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #e2e8f0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                            <a href="javascript:void(0)" onclick="toggleOrderNotes()" id="toggleNotesLink" style="font-size:0.80rem; font-weight:750; color:#2563eb; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                                <span>📝 + Add Delivery Notes (Optional)</span>
                             </a>
-                            <div id="orderNotesWrap" style="display:none; margin-top:8px;">
-                                <textarea name="notes" class="form-control" rows="2" placeholder="e.g. Please leave with security guard, or call upon arrival."></textarea>
-                            </div>
+                            <button type="button" class="btn-wizard-back" onclick="goToStep(1)" style="padding:6px 14px; font-size:0.80rem;">
+                                <span>⬅ Back to Delivery</span>
+                            </button>
                         </div>
-                    </div>
-
-                    <!-- Step 2 Navigation Footer -->
-                    <div class="step2-nav-footer">
-                        <button type="button" class="btn-wizard-back" onclick="goToStep(1)">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                            <span>⬅ ត្រឡប់ទៅព័ត៌មានដឹកជញ្ជូន (Back to Delivery)</span>
-                        </button>
+                        <div id="orderNotesWrap" style="display:none; margin-top:8px;">
+                            <textarea name="notes" class="form-control" rows="2" placeholder="e.g. Please leave with security guard, or call upon arrival."></textarea>
+                        </div>
                     </div>
                 </div> <!-- End checkoutStep2 -->
             </div> <!-- End checkout-left-col -->
@@ -2137,12 +2118,6 @@
             }
 
             syncPlaceOrderButtonText();
-        }
-
-        // Smooth scroll to top of wizard
-        const wizardBar = document.querySelector('.checkout-wizard-bar');
-        if (wizardBar) {
-            wizardBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     }
 
