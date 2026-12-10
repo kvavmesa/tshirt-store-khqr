@@ -526,12 +526,6 @@
 
     <!-- Hero Header -->
     <div class="contact-hero">
-        <span class="contact-eyebrow">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-            24/7 Concierge Support
-        </span>
         <h1 class="contact-title">Let’s Start a Conversation</h1>
         <p class="contact-subtitle">
             Have questions about custom screen prints, sizing recommendations, bulk orders, or tracking an existing delivery? Our dedicated apparel specialists are here for you.
