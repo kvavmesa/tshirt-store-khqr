@@ -1544,28 +1544,6 @@
 
                 <!-- STEP 2 CONTAINER: Payment & Final Confirmation -->
                 <div id="checkoutStep2" class="checkout-step-panel" style="display:none;">
-                    <!-- Compact Single-Line Address Review Strip -->
-                    <div class="address-review-card">
-                        <div style="display:flex; flex-direction:column; gap:3px; min-width:0; flex:1;">
-                            <div class="review-user-line">
-                                <span>📍</span>
-                                <span id="revName">{{ $user->name ?? 'Customer' }}</span>
-                                <span class="review-separator">•</span>
-                                <span id="revPhone" style="font-weight:700; color:#475569;">{{ $user->phone ?? '' }}</span>
-                                <span class="review-separator">•</span>
-                                <span class="review-address-line" id="revAddress">{{ $user->address ?? 'Address not entered' }}{{ !empty($user->city) ? ', ' . $user->city : '' }}</span>
-                            </div>
-                        </div>
-                        <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
-                            <div class="review-delivery-line" id="revDeliverySpeed">
-                                🚚 <strong>Standard Ground</strong> • {{ $estStandardStart }} – {{ $estStandardEnd }}
-                            </div>
-                            <button type="button" class="review-card-edit-btn" onclick="goToStep(1)">
-                                <span>✏️ Edit</span>
-                            </button>
-                        </div>
-                    </div>
-
                     <!-- 3. Payment Method -->
                     <div class="card-panel" id="paymentSectionPanel">
                         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
