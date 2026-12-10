@@ -103,7 +103,9 @@ class SettingController extends Controller
             }
 
             foreach ($request->except(['_token', 'group', 'qr_code_image_file', 'remove_qr_code']) as $key => $value) {
-                if (in_array($key, ['bakong_token', 'bakong_account_id', 'bakong_merchant_name', 'bakong_merchant_city', 'bakong_merchant_id', 'bakong_acquiring_bank'], true)) {
+                if ($key === 'bakong_account_id') {
+                    $value = strtolower(trim((string) $value));
+                } elseif (in_array($key, ['bakong_token', 'bakong_merchant_name', 'bakong_merchant_city', 'bakong_merchant_id', 'bakong_acquiring_bank'], true)) {
                     $value = trim((string) $value);
                 }
                 SiteSetting::set($key, $value, $group);
@@ -249,7 +251,11 @@ class SettingController extends Controller
 
         foreach ($bakongFields as $field) {
             if ($request->has($field)) {
-                SiteSetting::set($field, trim((string) $request->input($field)), 'payment');
+                $val = trim((string) $request->input($field));
+                if ($field === 'bakong_account_id') {
+                    $val = strtolower($val);
+                }
+                SiteSetting::set($field, $val, 'payment');
             }
         }
 

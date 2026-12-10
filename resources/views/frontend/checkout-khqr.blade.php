@@ -175,8 +175,8 @@
 
         <div class="khqr-pay-body">
             <div class="khqr-merchant-meta">
-                <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.8px; font-weight:800; color:#64748b;">
-                    {{ $bakongConfig['merchant_name'] ?? 'T-SHIRT ONLINE' }} • {{ $bakongConfig['account_id'] ?? '' }}
+                <div style="font-size:0.8rem; letter-spacing:0.5px; font-weight:800; color:#64748b;">
+                    <span style="text-transform:uppercase;">{{ $bakongConfig['merchant_name'] ?? 'T-SHIRT ONLINE' }}</span> • <span style="text-transform:none; color:#0f172a;">{{ $bakongConfig['account_id'] ?? '' }}</span>
                 </div>
                 <div class="khqr-amount-display">
                     @if (($order->khqr_currency ?? 'USD') === 'KHR')
@@ -301,9 +301,9 @@
                 return;
             }
 
-            if (data.status === 'error' && data.auth_error && errorBox) {
+            if (data.status === 'error' && errorBox) {
                 errorBox.style.display = 'block';
-                errorBox.textContent = '⚠️ ' + (data.message || 'Bakong Token error. Please check Admin Payment Settings.');
+                errorBox.textContent = '⚠️ ' + (data.message || 'Bakong API error. Please check Admin Payment Settings.');
             } else if (isManual && errorBox && data.status === 'pending') {
                 errorBox.style.display = 'none';
                 if (statusText) {

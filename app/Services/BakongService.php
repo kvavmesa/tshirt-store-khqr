@@ -24,7 +24,8 @@ class BakongService
     {
         $enabled = SiteSetting::get('bakong_enabled', '0') == '1';
         $token = trim((string) SiteSetting::get('bakong_token', config('services.bakong.token', '')));
-        $accountId = trim((string) SiteSetting::get('bakong_account_id', config('services.bakong.account_id', '')));
+        // NBC Bakong Account IDs are case-sensitive lowercase (e.g. mesa_kvav1@bkrt)
+        $accountId = strtolower(trim((string) SiteSetting::get('bakong_account_id', config('services.bakong.account_id', ''))));
         $accountType = strtolower(trim((string) SiteSetting::get('bakong_account_type', config('services.bakong.account_type', 'individual'))));
         if (!in_array($accountType, ['individual', 'merchant'], true)) {
             $accountType = 'individual';
@@ -305,6 +306,15 @@ class BakongService
         }
 
         try {
+            // 1. Verify Bakong Account ID actually exists & can receive payments on NBC
+            $accountCheck = BakongKHQR::checkBakongAccount($cfg['account_id'], $cfg['environment'] === 'sit');
+            if (empty($accountCheck->data['bakongAccountExists'])) {
+                return [
+                    'ok' => false,
+                    'message' => "Bakong Account ID '{$cfg['account_id']}' was NOT found on NBC Bakong ({$cfg['environment']}). Please check spelling and lowercase format (e.g. mesa_kvav1@bkrt).",
+                ];
+            }
+
             $sample = $this->generateDynamicKhqr(0.01, 'TEST-' . time());
             $apiResult = $this->checkTransactionByMd5($sample['md5']);
 

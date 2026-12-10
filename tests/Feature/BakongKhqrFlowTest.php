@@ -36,7 +36,7 @@ class BakongKhqrFlowTest extends TestCase
                 'group' => 'payment',
                 'bakong_enabled' => '1',
                 'bakong_environment' => 'production',
-                'bakong_account_id' => 'vibe_shop@aclb',
+                'bakong_account_id' => 'VIBE_SHOP@ACLB',
                 'bakong_account_type' => 'individual',
                 'bakong_merchant_name' => 'VIBE T-SHIRT',
                 'bakong_merchant_city' => 'PHNOM PENH',
