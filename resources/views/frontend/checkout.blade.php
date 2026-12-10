@@ -1616,15 +1616,6 @@
                                         </div>
                                     </div>
 
-                                    @if (!empty($bakongConfig['enabled']) && empty($bakongConfigured))
-                                        <div style="margin-bottom:10px; padding:7px 12px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; font-size:0.76rem; color:#1e40af; font-weight:650; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-                                            <span>⏳ រង់ចាំ <strong>Bakong Account ID & Token</strong> — សូមស្កេន QR រួចភ្ជាប់វិក្កយបត្រខាងក្រោមជាមុនសិន។</span>
-                                            @if (auth()->check() && (auth()->user()->is_admin ?? false))
-                                                <a href="{{ route('admin.settings.index', ['group' => 'payment']) }}" style="background:#2563eb; color:#ffffff; padding:3px 10px; border-radius:9999px; font-size:0.72rem; font-weight:800; text-decoration:none; white-space:nowrap;">⚙ Setup Bakong</a>
-                                            @endif
-                                        </div>
-                                    @endif
-
                                     <div class="khqr-body-grid">
                                         <!-- Left: High-Res QR Visual Card -->
                                         <div style="text-align:center;">
