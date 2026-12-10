@@ -308,7 +308,11 @@ class CheckoutController extends Controller
 
         $bakongConfig = $bakongService->getConfig();
 
-        if (empty($order->khqr_string) && $bakongService->isConfigured()) {
+        $needsRegenerate = empty($order->khqr_string)
+            || ($order->khqr_currency !== ($bakongConfig['currency'] ?? 'USD'))
+            || (!empty($bakongConfig['account_id']) && !str_contains($order->khqr_string, $bakongConfig['account_id']));
+
+        if ($needsRegenerate && $bakongService->isConfigured()) {
             $khqrData = $bakongService->generateDynamicKhqr((float) $order->total, $order->order_number);
             $order->khqr_md5 = $khqrData['md5'];
             $order->khqr_string = $khqrData['qr_string'];
