@@ -625,8 +625,8 @@
 
     .khqr-body-grid {
         display: grid;
-        grid-template-columns: 148px 1fr;
-        gap: 16px;
+        grid-template-columns: 205px 1fr;
+        gap: 18px;
         align-items: center;
     }
 
@@ -639,19 +639,27 @@
     .khqr-qr-frame {
         background: #ffffff;
         padding: 8px;
-        border-radius: 12px;
+        border-radius: 14px;
         border: 2px solid #e11d48;
         box-shadow: 0 4px 16px rgba(225, 29, 72, 0.1);
         display: inline-block;
         position: relative;
+        cursor: zoom-in;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .khqr-qr-frame:hover {
+        transform: scale(1.02);
+        box-shadow: 0 8px 24px rgba(225, 29, 72, 0.18);
     }
 
     .khqr-qr-frame img {
-        width: 124px;
-        height: 124px;
+        width: 185px;
+        height: auto;
+        max-height: 235px;
         object-fit: contain;
         display: block;
-        border-radius: 6px;
+        border-radius: 8px;
     }
 
     .khqr-save-btn {
@@ -1619,8 +1627,11 @@
                                     <div class="khqr-body-grid">
                                         <!-- Left: High-Res QR Visual Card -->
                                         <div style="text-align:center;">
-                                            <div class="khqr-qr-frame">
-                                                <img src="{{ asset($qrSettings['image']) }}" alt="Scan KHQR to pay">
+                                            <div class="khqr-qr-frame" onclick="openQrZoomModal()" title="ចុចដើម្បីពង្រីក QR Code (Click to zoom)">
+                                                <img src="{{ asset($qrSettings['image']) }}" alt="Scan KHQR to pay" id="checkoutStaticQrImg">
+                                            </div>
+                                            <div style="margin-top:5px; font-size:0.70rem; color:#64748b; font-weight:700;">
+                                                🔍 ចុចលើ QR ដើម្បីពង្រីកធំ
                                             </div>
                                         </div>
 
@@ -1828,6 +1839,17 @@
             <span id="stepNotifyIcon">⚠️</span>
             <span id="stepNotifyText"></span>
         </div>
+
+        <!-- Click-to-Zoom QR Lightbox Modal -->
+        <div id="qrZoomModal" onclick="closeQrZoomModal()" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.75); backdrop-filter:blur(4px); z-index:9999; align-items:center; justify-content:center; padding:20px;">
+            <div onclick="event.stopPropagation()" style="background:#ffffff; border-radius:20px; padding:20px; max-width:420px; width:100%; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,0.35);">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                    <strong style="font-size:1rem; color:#0f172a;">Scan KHQR • ${{ number_format($total, 2) }} USD</strong>
+                    <button type="button" onclick="closeQrZoomModal()" style="background:#f1f5f9; border:none; width:32px; height:32px; border-radius:50%; font-weight:800; cursor:pointer; color:#334155;">✕</button>
+                </div>
+                <img id="qrZoomModalImg" src="" alt="KHQR Enlarged" style="width:100%; max-height:68vh; object-fit:contain; border-radius:12px; border:2px solid #e11d48; padding:8px; background:#fff;">
+            </div>
+        </div>
     </div>
 
 <script>
@@ -1891,6 +1913,21 @@
         }
 
         updateReviewDeliverySpeed();
+    }
+
+    function openQrZoomModal() {
+        const src = document.getElementById('checkoutStaticQrImg')?.src;
+        const modal = document.getElementById('qrZoomModal');
+        const img = document.getElementById('qrZoomModalImg');
+        if (src && modal && img) {
+            img.src = src;
+            modal.style.display = 'flex';
+        }
+    }
+
+    function closeQrZoomModal() {
+        const modal = document.getElementById('qrZoomModal');
+        if (modal) modal.style.display = 'none';
     }
 
     // Floating Toast Notification
