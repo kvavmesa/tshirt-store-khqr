@@ -1623,36 +1623,6 @@
                                     <span class="brand-mini-pill">Apple Pay</span>
                                 </div>
                             </div>
-
-                            <!-- 3. Cash on Delivery (COD) Option -->
-                            <div class="payment-tile" id="tileCOD" onclick="selectPaymentMethod('Cash on Delivery')">
-                                <div class="tile-top-row">
-                                    <div class="tile-radio-wrap">
-                                        <input type="radio" name="payment_method" value="Cash on Delivery" id="payMethodCOD">
-                                        <span class="tile-title">Cash on Delivery</span>
-                                    </div>
-                                    <span class="tile-badge cod">COD</span>
-                                </div>
-                                <div class="tile-desc">Pay cash directly upon parcel delivery</div>
-                                <div class="tile-logos-row" style="margin-top:10px; padding-left:28px;">
-                                    <span class="brand-mini-pill" style="color:#15803d; border-color:#bbf7d0;">💵 Cash on Arrival</span>
-                                </div>
-                            </div>
-
-                            <!-- 4. PayPal Option -->
-                            <div class="payment-tile" id="tilePayPal" onclick="selectPaymentMethod('PayPal')">
-                                <div class="tile-top-row">
-                                    <div class="tile-radio-wrap">
-                                        <input type="radio" name="payment_method" value="PayPal" id="payMethodPayPal">
-                                        <span class="tile-title">PayPal Express</span>
-                                    </div>
-                                    <span class="tile-badge popular">Fast</span>
-                                </div>
-                                <div class="tile-desc">Checkout safely via your PayPal account</div>
-                                <div class="tile-logos-row" style="margin-top:10px; padding-left:28px;">
-                                    <span class="brand-mini-pill" style="color:#0284c7; font-weight:850;">PayPal</span>
-                                </div>
-                            </div>
                         </div>
 
                         <!-- ---------------------------------------------------------
@@ -1854,32 +1824,6 @@
                                 <div style="display:flex; align-items:center; gap:8px; margin-top:12px; font-size:0.78rem; color:#64748b;">
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                                     <span>Encrypted with standard SSL/TLS secure protocol.</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Detail Panel 3: Cash on Delivery (COD) -->
-                        <div class="payment-detail-container" id="detailCOD">
-                            <div class="cod-box">
-                                <span style="font-size:1.8rem; line-height:1;">💵</span>
-                                <div>
-                                    <div style="font-weight:850; font-size:1rem; color:#065f46; margin-bottom:4px;">Cash on Delivery Selected</div>
-                                    <div style="font-size:0.86rem; color:#166534; line-height:1.5;">
-                                        You do not need to pay anything online now. Please prepare <strong>${{ number_format($total, 2) }} USD</strong> in cash to hand to the delivery courier when your order arrives.
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Detail Panel 4: PayPal -->
-                        <div class="payment-detail-container" id="detailPayPal">
-                            <div class="paypal-box">
-                                <span style="font-size:1.8rem; line-height:1;">🅿️</span>
-                                <div>
-                                    <div style="font-weight:850; font-size:1rem; color:#0369a1; margin-bottom:4px;">PayPal Express Checkout</div>
-                                    <div style="font-size:0.86rem; color:#075985; line-height:1.5;">
-                                        After clicking <strong>Place Order</strong>, you will be redirected to PayPal's secure gateway to finalize your payment via PayPal Balance or linked bank accounts.
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -2230,21 +2174,15 @@
     function selectPaymentMethod(method) {
         const radioQR = document.getElementById('payMethodQR');
         const radioCard = document.getElementById('payMethodCard');
-        const radioCOD = document.getElementById('payMethodCOD');
-        const radioPayPal = document.getElementById('payMethodPayPal');
 
         const tileQR = document.getElementById('tileKHQR');
         const tileCard = document.getElementById('tileCard');
-        const tileCOD = document.getElementById('tileCOD');
-        const tilePayPal = document.getElementById('tilePayPal');
 
         const detailQR = document.getElementById('detailKHQR');
         const detailCard = document.getElementById('detailCard');
-        const detailCOD = document.getElementById('detailCOD');
-        const detailPayPal = document.getElementById('detailPayPal');
 
-        [tileQR, tileCard, tileCOD, tilePayPal].forEach(t => t && t.classList.remove('active'));
-        [detailQR, detailCard, detailCOD, detailPayPal].forEach(d => d && (d.style.display = 'none'));
+        [tileQR, tileCard].forEach(t => t && t.classList.remove('active'));
+        [detailQR, detailCard].forEach(d => d && (d.style.display = 'none'));
 
         if (method === 'QR Code' && radioQR) {
             radioQR.checked = true;
@@ -2254,14 +2192,6 @@
             if (radioCard) radioCard.checked = true;
             if (tileCard) tileCard.classList.add('active');
             if (detailCard) detailCard.style.display = 'block';
-        } else if (method === 'Cash on Delivery') {
-            if (radioCOD) radioCOD.checked = true;
-            if (tileCOD) tileCOD.classList.add('active');
-            if (detailCOD) detailCOD.style.display = 'block';
-        } else if (method === 'PayPal') {
-            if (radioPayPal) radioPayPal.checked = true;
-            if (tilePayPal) tilePayPal.classList.add('active');
-            if (detailPayPal) detailPayPal.style.display = 'block';
         }
 
         syncPlaceOrderButtonText();
