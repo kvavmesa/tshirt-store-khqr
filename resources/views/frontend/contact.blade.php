@@ -747,56 +747,6 @@
                 </form>
             </div>
         </div>
-
-        <!-- FAQ Section -->
-        <div class="faq-section">
-            <div class="faq-header">
-                <h3 class="faq-title">Frequently Asked Questions</h3>
-                <p class="faq-subtitle">Get immediate answers to the questions our customers ask most frequently.</p>
-            </div>
-
-            <div class="faq-grid">
-                <div class="faq-card">
-                    <h4 class="faq-q">
-                        <span class="faq-q-icon">✦</span>
-                        How long does worldwide shipping take?
-                    </h4>
-                    <p class="faq-a">
-                        Orders are carefully processed within 24 hours. Domestic shipments arrive within 2–3 business days. Worldwide express delivery via DHL Express takes approximately 3–5 business days with full real-time tracking.
-                    </p>
-                </div>
-
-                <div class="faq-card">
-                    <h4 class="faq-q">
-                        <span class="faq-q-icon">✦</span>
-                        Can I order bespoke custom prints or embroidery?
-                    </h4>
-                    <p class="faq-a">
-                        Absolutely! We engineer bespoke luxury heavyweight tees with high-density screen printing and embroidery for brands, studios, and corporate teams (minimum order starts from 10 pieces).
-                    </p>
-                </div>
-
-                <div class="faq-card">
-                    <h4 class="faq-q">
-                        <span class="faq-q-icon">✦</span>
-                        What is your return & exchange policy?
-                    </h4>
-                    <p class="faq-a">
-                        We offer a 30-day return and exchange window on all unworn items with original tags intact. If the size doesn't fit exactly right, we’ll happily exchange it with prepaid return postage.
-                    </p>
-                </div>
-
-                <div class="faq-card">
-                    <h4 class="faq-q">
-                        <span class="faq-q-icon">✦</span>
-                        How do I choose the right oversize fit?
-                    </h4>
-                    <p class="faq-a">
-                        Our oversized tees feature a tailored streetwear drop-shoulder cut. We recommend selecting your standard true-to-size for the intended relaxed streetwear drape, or sizing down one size for a fitted look.
-                    </p>
-                </div>
-            </div>
-        </div>
     </div>
 
 @endsection
