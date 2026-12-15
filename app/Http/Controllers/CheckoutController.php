@@ -310,6 +310,7 @@ class CheckoutController extends Controller
 
         $cleanMerchantName = substr(preg_replace('/[^A-Za-z0-9 \.\-&]/', '', $bakongConfig['merchant_name'] ?? 'T-SHIRT ONLINE') ?: 'T-SHIRT ONLINE', 0, 25);
         $needsRegenerate = empty($order->khqr_string)
+            || $bakongService->isKhqrExpiredOrLegacy($order->khqr_string)
             || ($order->khqr_currency !== ($bakongConfig['currency'] ?? 'USD'))
             || (!empty($bakongConfig['account_id']) && !str_contains($order->khqr_string, $bakongConfig['account_id']))
             || ($cleanMerchantName !== '' && !str_contains($order->khqr_string, $cleanMerchantName));

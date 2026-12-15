@@ -68,6 +68,10 @@ class BakongKhqrFlowTest extends TestCase
 
         $this->assertNotEmpty($khqr['qr_string']);
         $this->assertSame(32, strlen($khqr['md5']));
+        $this->assertSame(md5($khqr['qr_string']), $khqr['md5']);
+        $this->assertTrue(\KHQR\BakongKHQR::verify($khqr['qr_string'])->isValid);
+        $this->assertMatchesRegularExpression('/99340013\d{13}0113\d{13}6304[0-9A-Fa-f]{4}$/', $khqr['qr_string']);
+        $this->assertFalse($service->isKhqrExpiredOrLegacy($khqr['qr_string']));
         $this->assertStringContainsString('<svg', $khqr['qr_svg']);
         $this->assertSame('USD', $khqr['currency']);
         $this->assertEquals(24.50, $khqr['amount']);

@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Log;
 use KHQR\BakongKHQR;
 use KHQR\Config\Constants;
 use KHQR\Helpers\KHQRData;
+use KHQR\Helpers\Utils;
 use KHQR\Models\IndividualInfo;
 use KHQR\Models\MerchantInfo;
 
@@ -156,8 +157,12 @@ class BakongService
             throw new \RuntimeException('KHQR generation failed: ' . $msg);
         }
 
-        $qrString = (string) $response->data['qr'];
-        $md5 = (string) $response->data['md5'];
+        $qrString = $this->withDynamicExpiration((string) $response->data['qr'], 15);
+        if (!BakongKHQR::verify($qrString)->isValid) {
+            throw new \RuntimeException('Generated KHQR failed CRC/EMVCo validation.');
+        }
+
+        $md5 = md5($qrString);
         $qrSvg = $this->renderQrSvg($qrString, 260);
 
         return [
@@ -184,6 +189,46 @@ class BakongService
         $writer = new Writer($renderer);
 
         return $writer->writeString($content);
+    }
+
+    /**
+     * Ensure Tag 99 contains both creationTimestamp (00) and expirationTimestamp (01)
+     * as required by NBC Bakong Dynamic KHQR & ABA Mobile scanner, then recompute CRC16.
+     */
+    public function withDynamicExpiration(string $qrString, int $ttlMinutes = 15): string
+    {
+        $nowMs = (int) floor(microtime(true) * 1000);
+        $expMs = $nowMs + ($ttlMinutes * 60 * 1000);
+        $sub99 = '0013' . $nowMs . '0113' . $expMs;
+        $tag99 = '99' . str_pad((string) strlen($sub99), 2, '0', STR_PAD_LEFT) . $sub99;
+
+        // Replace trailing Tag 99 + Tag 63 (CRC) produced by SDK v1.0.0
+        if (preg_match('/^(.*?)99\d{2}(?:0013\d{13})(?:0113\d{13})?6304[0-9A-Fa-f]{4}$/', $qrString, $m)) {
+            $noCrc = $m[1] . $tag99 . '6304';
+            return $noCrc . Utils::crc16($noCrc);
+        }
+
+        return $qrString;
+    }
+
+    /**
+     * Check whether a stored Dynamic KHQR string is missing expirationTimestamp or has expired.
+     */
+    public function isKhqrExpiredOrLegacy(?string $qrString): bool
+    {
+        if (empty($qrString)) {
+            return true;
+        }
+
+        if (!preg_match('/99340013\d{13}0113(\d{13})6304[0-9A-Fa-f]{4}$/', $qrString, $m)) {
+            return true;
+        }
+
+        $expMs = (float) $m[1];
+        $nowMs = floor(microtime(true) * 1000);
+
+        // Regenerate if expired or less than 60 seconds remaining
+        return $expMs <= ($nowMs + 60000);
     }
 
     /**

@@ -243,7 +243,8 @@
         const el = document.getElementById('khqrCountdown');
         if (!el || isPaid) return;
         if (secondsRemaining <= 0) {
-            el.textContent = 'Expired';
+            el.textContent = 'Refreshing...';
+            window.location.reload();
             return;
         }
         secondsRemaining--;
