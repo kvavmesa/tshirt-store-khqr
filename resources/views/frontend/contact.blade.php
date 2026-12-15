@@ -530,10 +530,6 @@
         <p class="contact-subtitle">
             Have questions about custom screen prints, sizing recommendations, bulk orders, or tracking an existing delivery? Our dedicated apparel specialists are here for you.
         </p>
-        <div class="status-pill-wrap">
-            <span class="status-dot-pulse"></span>
-            <span>Concierge Online • Mon–Sat 9AM–6PM PST • Avg Response &lt; 15 mins</span>
-        </div>
     </div>
 
     <div class="contact-wrapper">
