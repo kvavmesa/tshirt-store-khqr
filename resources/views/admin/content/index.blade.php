@@ -3,177 +3,548 @@
 @section('title', 'Content Management')
 @section('page-title', 'Storefront Content Management')
 
+@section('styles')
+<style>
+    .content-studio-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 18px 24px;
+        margin-bottom: 20px;
+    }
+
+    .studio-title {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -0.3px;
+        margin: 0;
+    }
+
+    .studio-sub {
+        font-size: 0.82rem;
+        color: #64748b;
+        margin-top: 2px;
+    }
+
+    .studio-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn-studio-ghost {
+        height: 38px;
+        padding: 0 14px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 0.82rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-studio-ghost:hover {
+        background: #f8fafc;
+        border-color: #94a3b8;
+    }
+
+    .btn-studio-primary {
+        height: 38px;
+        padding: 0 18px;
+        border-radius: 8px;
+        border: 1px solid #0f172a;
+        background: #0f172a;
+        color: #ffffff;
+        font-size: 0.83rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-studio-primary:hover {
+        background: #1e293b;
+        transform: translateY(-1px);
+    }
+
+    .studio-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 20px;
+        align-items: start;
+    }
+
+    @media (max-width: 1120px) {
+        .studio-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .studio-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .studio-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .studio-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 20px;
+        background: #f8fafc;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .studio-card-title {
+        font-size: 0.94rem;
+        font-weight: 750;
+        color: #0f172a;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .studio-step-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        background: #0f172a;
+        color: #ffffff;
+        font-size: 0.72rem;
+        font-weight: 750;
+    }
+
+    .studio-card-meta {
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: #64748b;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        padding: 3px 9px;
+        border-radius: 9999px;
+    }
+
+    .studio-card-body {
+        padding: 20px;
+    }
+
+    .studio-label {
+        display: block;
+        font-size: 0.76rem;
+        font-weight: 650;
+        color: #334155;
+        margin-bottom: 6px;
+    }
+
+    .studio-input,
+    .studio-textarea {
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        color: #0f172a;
+        font-size: 0.86rem;
+        font-weight: 500;
+        border-radius: 8px;
+        padding: 9px 12px;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .studio-input {
+        height: 40px;
+    }
+
+    .studio-textarea {
+        resize: vertical;
+        line-height: 1.5;
+    }
+
+    .studio-input:focus,
+    .studio-textarea:focus {
+        border-color: #0f172a;
+        box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .studio-field-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+        .studio-field-grid-2 {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Live Banner Preview */
+    .lookbook-preview-stage {
+        position: relative;
+        width: 100%;
+        height: 245px;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+        margin-bottom: 16px;
+        background: #0f172a;
+    }
+
+    .lookbook-preview-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity 0.2s ease;
+    }
+
+    .lookbook-preview-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(95deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.7) 52%, rgba(15, 23, 42, 0.24) 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 24px 28px;
+    }
+
+    .lookbook-upload-row {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: 14px;
+        margin-bottom: 16px;
+    }
+
+    @media (max-width: 768px) {
+        .lookbook-upload-row {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .lookbook-dropzone {
+        border: 1px dashed #cbd5e1;
+        background: #f8fafc;
+        border-radius: 10px;
+        padding: 16px;
+        text-align: center;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .lookbook-dropzone:hover {
+        border-color: #0f172a;
+        background: #f1f5f9;
+    }
+
+    .lookbook-url-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .preset-chip {
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #334155;
+        font-size: 0.74rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .preset-chip:hover {
+        background: #f1f5f9;
+        border-color: #0f172a;
+        color: #0f172a;
+    }
+
+    /* Featured Drops Checklist */
+    .featured-scroll-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        max-height: 265px;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+    .featured-scroll-list::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .featured-scroll-list::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 9999px;
+    }
+
+    .featured-product-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 8px 12px;
+        border-radius: 9px;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .featured-product-item:hover {
+        background: #ffffff;
+        border-color: #94a3b8;
+    }
+
+    .featured-product-item.is-selected {
+        background: #ffffff;
+        border-color: #0f172a;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+</style>
+@endsection
+
 @section('content')
-    <div style="max-width:900px; margin:0 auto;">
-        <div style="margin-bottom:20px;">
-            <h2 style="font-size:1.35rem; font-weight:800; color:#0f172a; margin:0;">Storefront Content</h2>
+    <form action="{{ route('admin.content.update') }}" method="POST" enctype="multipart/form-data" id="contentStudioForm">
+        @csrf
+
+        <!-- Top Studio Bar -->
+        <div class="content-studio-header">
+            <div>
+                <h2 class="studio-title">Storefront Content Studio</h2>
+                <div class="studio-sub">Customize your homepage banner, announcements, featured drops, and brand details.</div>
+            </div>
+
+            <div class="studio-actions">
+                <a href="{{ route('home') }}" target="_blank" class="btn-studio-ghost">
+                    <span>Preview Storefront</span>
+                    <span>↗</span>
+                </a>
+                <button type="submit" class="btn-studio-primary">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                    <span>Save All Changes</span>
+                </button>
+            </div>
         </div>
 
-        <form action="{{ route('admin.content.update') }}" method="POST" enctype="multipart/form-data">
-            @csrf
-
-            <!-- 1. Home Banner / Announcement -->
-            <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:28px; margin-bottom:24px;">
-                <h3 style="font-size:1.1rem; font-weight:750; color:#0f172a; margin-bottom:16px;">1. Announcement Bar & Hero Headline</h3>
-
-                <div style="margin-bottom:16px;">
-                    <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Top Announcement Bar Text</label>
-                    <input type="text" name="announcement_text" class="form-control" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px 12px; border-radius:8px;" value="{{ $settings['announcement_text'] }}">
-                </div>
-
-                <div>
-                    <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Hero Headline / Tagline</label>
-                    <input type="text" name="hero_tagline" class="form-control" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px 12px; border-radius:8px;" value="{{ $settings['hero_tagline'] }}">
-                </div>
-            </div>
-
-            <!-- 2. Lookbook Editorial Campaign Banner (The Concrete Canvas) -->
-            <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:28px; margin-bottom:24px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                    <h3 style="font-size:1.1rem; font-weight:750; color:#0f172a; margin:0;">2. Lookbook Campaign Banner</h3>
-                </div>
-
-                <!-- Current Banner Preview with Live Overlay -->
-                <div style="position:relative; width:100%; height:230px; border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--border-subtle); margin-bottom:18px; background:#000;">
-                    <img id="bannerLivePreview" src="{{ asset($settings['lookbook_banner_image']) }}" alt="Banner Preview" style="width:100%; height:100%; object-fit:cover; transition:opacity 0.2s;">
-                    <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(10,14,23,0.9) 0%, rgba(10,14,23,0.45) 50%, rgba(10,14,23,0.7) 100%); display:flex; flex-direction:column; justify-content:center; padding:24px 30px;">
-                        <span id="previewBadge" style="display:inline-block; align-self:flex-start; background:rgba(99,102,241,0.4); border:1px solid #6366f1; color:#ffffff; font-size:0.68rem; font-weight:800; padding:2px 10px; border-radius:9999px; margin-bottom:8px; letter-spacing:0.5px;">
-                            {{ $settings['lookbook_badge'] }}
-                        </span>
-                        <h4 id="previewTitle" style="font-size:1.35rem; font-weight:800; color:#ffffff; margin:0 0 6px 0; line-height:1.2;">
-                            {{ $settings['lookbook_title'] }} <span style="background:linear-gradient(135deg, #a5b4fc 0%, #ec4899 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent;" id="previewSubtitle">{{ $settings['lookbook_subtitle'] }}</span>
-                        </h4>
-                        <p id="previewDesc" style="color:#cbd5e1; font-size:0.82rem; margin:0 0 12px 0; max-width:500px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
-                            {{ $settings['lookbook_desc'] }}
-                        </p>
-                        <span style="display:inline-block; align-self:flex-start; background:var(--accent-gradient); color:#fff; font-size:0.75rem; font-weight:700; padding:6px 16px; border-radius:9999px; box-shadow:0 4px 12px rgba(99,102,241,0.4);">
-                            {{ $settings['lookbook_btn_text'] }}
-                        </span>
-                    </div>
-                    <div id="newBadgeNotice" style="position:absolute; top:12px; right:12px; background:rgba(16,185,129,0.92); backdrop-filter:blur(4px); color:#fff; font-size:0.72rem; font-weight:800; padding:4px 10px; border-radius:9999px; display:none;">
-                        ✓ NEW PHOTO READY TO SAVE
-                    </div>
-                </div>
-
-                <!-- Picture Upload Controls -->
-                <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:16px; margin-bottom:18px;">
-                    <!-- Upload From Device -->
-                    <div onclick="document.getElementById('lookbook_image_file').click()" 
-                         style="border:1.5px dashed #cbd5e1; background:#f8fafc; border-radius:var(--radius-md); padding:16px; text-align:center; cursor:pointer; transition:all 0.2s;"
-                         onmouseover="this.style.borderColor='#0f172a'; this.style.background='#f1f5f9';"
-                         onmouseout="this.style.borderColor='#cbd5e1'; this.style.background='#f8fafc';">
-                        <input type="file" id="lookbook_image_file" name="lookbook_image_file" accept="image/*" style="display:none;" onchange="previewBannerFile(this)">
-                        <div style="font-size:0.86rem; font-weight:700; color:#0f172a; margin-bottom:3px;">Upload Banner Image</div>
-                        <div style="font-size:0.72rem; color:var(--text-muted); margin-bottom:8px;">PNG, JPG, WEBP</div>
-                        <span class="btn-outline" style="font-size:0.74rem; padding:4px 12px; pointer-events:none;">Browse File</span>
+        <div class="studio-grid">
+            <!-- LEFT COLUMN: Lookbook Campaign Editor -->
+            <div class="studio-stack">
+                <div class="studio-card">
+                    <div class="studio-card-head">
+                        <h3 class="studio-card-title">
+                            <span class="studio-step-pill">1</span>
+                            <span>Lookbook Campaign Banner</span>
+                        </h3>
+                        <span class="studio-card-meta">Live Preview</span>
                     </div>
 
-                    <!-- Presets or Image Path URL -->
-                    <div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:14px; display:flex; flex-direction:column; justify-content:space-between;">
-                        <div>
-                            <label style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Image URL / Path</label>
-                            <input type="text" id="lookbook_banner_image_input" name="lookbook_banner_image" class="form-control" style="width:100%; padding:8px 10px; border-radius:var(--radius-md); font-size:0.82rem; margin-bottom:8px;" value="{{ $settings['lookbook_banner_image'] }}" oninput="previewBannerUrl(this.value)">
-                        </div>
-                        
-                        <div>
-                            <div style="font-size:0.68rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">Quick Presets:</div>
-                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                <button type="button" onclick="selectPresetBanner('/images/hero-editorial.jpg')" class="btn-outline" style="padding:4px 8px; font-size:0.72rem;">Urban Streetwear</button>
-                                <button type="button" onclick="selectPresetBanner('/images/lookbook-portrait.jpg')" class="btn-outline" style="padding:4px 8px; font-size:0.72rem;">Studio Model</button>
+                    <div class="studio-card-body">
+                        <!-- Live Interactive Preview -->
+                        <div class="lookbook-preview-stage">
+                            <img id="bannerLivePreview" src="{{ asset($settings['lookbook_banner_image']) }}" alt="Banner Preview" class="lookbook-preview-img">
+                            <div class="lookbook-preview-scrim">
+                                <span id="previewBadge" style="display:inline-block; align-self:flex-start; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.28); color:#ffffff; font-size:0.66rem; font-weight:700; padding:3px 10px; border-radius:9999px; margin-bottom:10px; letter-spacing:0.6px;">
+                                    {{ $settings['lookbook_badge'] }}
+                                </span>
+                                <h4 style="font-size:1.4rem; font-weight:800; color:#ffffff; margin:0 0 8px 0; line-height:1.18;">
+                                    <span id="previewTitleText">{{ $settings['lookbook_title'] }}</span>
+                                    <span id="previewSubtitle" style="color:#a5b4fc;">{{ $settings['lookbook_subtitle'] }}</span>
+                                </h4>
+                                <p id="previewDesc" style="color:#cbd5e1; font-size:0.81rem; line-height:1.45; margin:0 0 14px 0; max-width:460px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
+                                    {{ $settings['lookbook_desc'] }}
+                                </p>
+                                <span id="previewBtnText" style="display:inline-block; align-self:flex-start; background:#ffffff; color:#0f172a; font-size:0.74rem; font-weight:700; padding:7px 16px; border-radius:9999px;">
+                                    {{ $settings['lookbook_btn_text'] }}
+                                </span>
+                            </div>
+                            <div id="newBadgeNotice" style="position:absolute; top:12px; right:12px; background:rgba(16,185,129,0.94); color:#fff; font-size:0.7rem; font-weight:750; padding:4px 10px; border-radius:9999px; display:none;">
+                                ✓ New Photo Ready
                             </div>
                         </div>
-                    </div>
-                </div>
 
-                <!-- Text Customization -->
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
-                    <div>
-                        <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">Badge Text</label>
-                        <input type="text" name="lookbook_badge" value="{{ $settings['lookbook_badge'] }}" class="form-control" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px; border-radius:8px; font-size:0.85rem;" oninput="document.getElementById('previewBadge').textContent = this.value">
-                    </div>
-                    <div>
-                        <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">Button Action Text</label>
-                        <input type="text" name="lookbook_btn_text" value="{{ $settings['lookbook_btn_text'] }}" class="form-control" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px; border-radius:8px; font-size:0.85rem;">
-                    </div>
-                </div>
+                        <!-- Upload & Image Source -->
+                        <div class="lookbook-upload-row">
+                            <div class="lookbook-dropzone" onclick="document.getElementById('lookbook_image_file').click()">
+                                <input type="file" id="lookbook_image_file" name="lookbook_image_file" accept="image/*" style="display:none;" onchange="previewBannerFile(this)">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                <div style="font-size:0.84rem; font-weight:700; color:#0f172a;">Upload Banner Image</div>
+                                <div style="font-size:0.72rem; color:#64748b;">PNG, JPG, WEBP</div>
+                            </div>
 
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
-                    <div>
-                        <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">Main Headline (Line 1)</label>
-                        <input type="text" name="lookbook_title" value="{{ $settings['lookbook_title'] }}" class="form-control" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px; border-radius:8px; font-size:0.85rem;">
+                            <div class="lookbook-url-box">
+                                <div>
+                                    <label class="studio-label">Image URL / Path</label>
+                                    <input type="text" id="lookbook_banner_image_input" name="lookbook_banner_image" class="studio-input" style="height:36px; font-size:0.8rem;" value="{{ $settings['lookbook_banner_image'] }}" oninput="previewBannerUrl(this.value)">
+                                </div>
+
+                                <div>
+                                    <div style="font-size:0.68rem; font-weight:700; color:#64748b; text-transform:uppercase; margin-bottom:5px;">Quick Presets</div>
+                                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                        <button type="button" onclick="selectPresetBanner('/images/hero-editorial.jpg')" class="preset-chip">Urban Streetwear</button>
+                                        <button type="button" onclick="selectPresetBanner('/images/lookbook-portrait.jpg')" class="preset-chip">Studio Model</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Banner Copy Fields -->
+                        <div class="studio-field-grid-2">
+                            <div>
+                                <label class="studio-label">Badge Text</label>
+                                <input type="text" name="lookbook_badge" value="{{ $settings['lookbook_badge'] }}" class="studio-input" oninput="document.getElementById('previewBadge').textContent = this.value">
+                            </div>
+                            <div>
+                                <label class="studio-label">Button Text</label>
+                                <input type="text" name="lookbook_btn_text" value="{{ $settings['lookbook_btn_text'] }}" class="studio-input" oninput="document.getElementById('previewBtnText').textContent = this.value">
+                            </div>
+                        </div>
+
+                        <div class="studio-field-grid-2">
+                            <div>
+                                <label class="studio-label">Main Headline (Line 1)</label>
+                                <input type="text" name="lookbook_title" value="{{ $settings['lookbook_title'] }}" class="studio-input" oninput="document.getElementById('previewTitleText').textContent = this.value">
+                            </div>
+                            <div>
+                                <label class="studio-label">Accent Subtitle (Line 2)</label>
+                                <input type="text" name="lookbook_subtitle" value="{{ $settings['lookbook_subtitle'] }}" class="studio-input" oninput="document.getElementById('previewSubtitle').textContent = this.value">
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom:14px;">
+                            <label class="studio-label">Banner Description</label>
+                            <textarea name="lookbook_desc" rows="2" class="studio-textarea" oninput="document.getElementById('previewDesc').textContent = this.value">{{ $settings['lookbook_desc'] }}</textarea>
+                        </div>
+
+                        <div>
+                            <label class="studio-label">Button Target URL</label>
+                            <input type="text" name="lookbook_btn_url" value="{{ $settings['lookbook_btn_url'] }}" class="studio-input" placeholder="/shop">
+                        </div>
                     </div>
-                    <div>
-                        <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">Accent Subtitle (Line 2)</label>
-                        <input type="text" name="lookbook_subtitle" value="{{ $settings['lookbook_subtitle'] }}" class="form-control" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px; border-radius:8px; font-size:0.85rem;" oninput="document.getElementById('previewSubtitle').textContent = this.value">
-                    </div>
-                </div>
-
-                <div style="margin-bottom:14px;">
-                    <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">Banner Description</label>
-                    <textarea name="lookbook_desc" rows="2" class="form-control" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px; border-radius:8px; font-size:0.85rem; resize:none;" oninput="document.getElementById('previewDesc').textContent = this.value">{{ $settings['lookbook_desc'] }}</textarea>
-                </div>
-
-                <div style="margin-bottom:16px;">
-                    <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">Button Target URL</label>
-                    <input type="text" name="lookbook_btn_url" value="{{ $settings['lookbook_btn_url'] }}" class="form-control" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px; border-radius:8px; font-size:0.85rem;" placeholder="/shop">
-                </div>
-
-                <div style="display:flex; justify-content:flex-end; padding-top:14px; border-top:1px solid var(--border-subtle);">
-                    <button type="submit" class="btn-primary" style="padding:10px 22px; font-size:0.88rem;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-                        Save Lookbook Banner Changes
-                    </button>
                 </div>
             </div>
 
-            <!-- 3. Featured Products Selector -->
-            <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:28px; margin-bottom:24px;">
-                <h3 style="font-size:1.1rem; font-weight:750; color:#0f172a; margin-bottom:10px;">3. Featured Products on Homepage</h3>
-                <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:18px;">Select products to display in the homepage 'Featured Drops' grid.</p>
-
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
-                    @foreach ($allProducts as $product)
-                        <label style="display:flex; align-items:center; gap:10px; background:#f8fafc; border:1px solid var(--border-subtle); padding:10px 14px; border-radius:8px; cursor:pointer;">
-                            <input type="checkbox" name="featured_ids[]" value="{{ $product->id }}" {{ $product->is_featured ? 'checked' : '' }}>
-                            <img src="{{ asset($product->image) }}" alt="" style="width:32px; height:32px; border-radius:4px; object-fit:cover;">
-                            <span style="font-size:0.86rem; font-weight:600; color:#0f172a;">{{ $product->name }}</span>
-                        </label>
-                    @endforeach
-                </div>
-            </div>
-
-            <!-- 4. About Us & Contact Information -->
-            <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:28px; margin-bottom:28px;">
-                <h3 style="font-size:1.1rem; font-weight:750; color:#0f172a; margin-bottom:16px;">4. About Us & Contact Information</h3>
-
-                <div style="margin-bottom:16px;">
-                    <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Our Brand Story</label>
-                    <textarea name="about_story" rows="3" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px 12px; border-radius:8px;">{{ $settings['about_story'] }}</textarea>
-                </div>
-
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
-                    <div>
-                        <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Support Email</label>
-                        <input type="email" name="support_email" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px 12px; border-radius:8px;" value="{{ $settings['support_email'] }}">
+            <!-- RIGHT COLUMN: Announcement, Featured Products & Brand Story -->
+            <div class="studio-stack">
+                <!-- 2. Announcement & Hero -->
+                <div class="studio-card">
+                    <div class="studio-card-head">
+                        <h3 class="studio-card-title">
+                            <span class="studio-step-pill">2</span>
+                            <span>Announcement &amp; Hero Copy</span>
+                        </h3>
                     </div>
 
-                    <div>
-                        <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Customer Service Phone</label>
-                        <input type="text" name="phone" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px 12px; border-radius:8px;" value="{{ $settings['phone'] }}">
+                    <div class="studio-card-body">
+                        <div style="margin-bottom:14px;">
+                            <label class="studio-label">Top Announcement Bar Text</label>
+                            <input type="text" name="announcement_text" class="studio-input" value="{{ $settings['announcement_text'] }}" placeholder="e.g. Free delivery on orders over $50">
+                        </div>
+
+                        <div>
+                            <label class="studio-label">Hero Headline / Tagline</label>
+                            <input type="text" name="hero_tagline" class="studio-input" value="{{ $settings['hero_tagline'] }}">
+                        </div>
                     </div>
                 </div>
 
-                <div>
-                    <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Studio Location & Address</label>
-                    <input type="text" name="address" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px 12px; border-radius:8px;" value="{{ $settings['address'] }}">
+                <!-- 3. Featured Products -->
+                <div class="studio-card">
+                    <div class="studio-card-head">
+                        <h3 class="studio-card-title">
+                            <span class="studio-step-pill">3</span>
+                            <span>Featured Drops</span>
+                        </h3>
+                        <span class="studio-card-meta" id="featuredCountBadge">{{ $allProducts->where('is_featured', true)->count() }} Selected</span>
+                    </div>
+
+                    <div class="studio-card-body">
+                        <div class="featured-scroll-list">
+                            @foreach ($allProducts as $product)
+                                <label class="featured-product-item {{ $product->is_featured ? 'is-selected' : '' }}">
+                                    <input type="checkbox" name="featured_ids[]" value="{{ $product->id }}" {{ $product->is_featured ? 'checked' : '' }} onchange="syncFeaturedItem(this)" style="accent-color:#0f172a; width:15px; height:15px; flex-shrink:0;">
+                                    <img src="{{ asset($product->image) }}" alt="" style="width:34px; height:34px; border-radius:6px; object-fit:cover; border:1px solid #e2e8f0; flex-shrink:0;">
+                                    <span style="font-size:0.83rem; font-weight:600; color:#0f172a; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ $product->name }}</span>
+                                    <span style="font-size:0.76rem; font-weight:650; color:#64748b;">${{ number_format($product->price, 2) }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. About Us & Contact -->
+                <div class="studio-card">
+                    <div class="studio-card-head">
+                        <h3 class="studio-card-title">
+                            <span class="studio-step-pill">4</span>
+                            <span>Brand Story &amp; Contact</span>
+                        </h3>
+                    </div>
+
+                    <div class="studio-card-body">
+                        <div style="margin-bottom:14px;">
+                            <label class="studio-label">Our Brand Story</label>
+                            <textarea name="about_story" rows="3" class="studio-textarea">{{ $settings['about_story'] }}</textarea>
+                        </div>
+
+                        <div class="studio-field-grid-2">
+                            <div>
+                                <label class="studio-label">Support Email</label>
+                                <input type="email" name="support_email" class="studio-input" value="{{ $settings['support_email'] }}">
+                            </div>
+
+                            <div>
+                                <label class="studio-label">Service Phone</label>
+                                <input type="text" name="phone" class="studio-input" value="{{ $settings['phone'] }}">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="studio-label">Studio Location &amp; Address</label>
+                            <input type="text" name="address" class="studio-input" value="{{ $settings['address'] }}">
+                        </div>
+                    </div>
                 </div>
             </div>
-
-            <button type="submit" class="btn-primary" style="padding:14px 30px; font-size:1rem; width:100%; justify-content:center;">
-                Save All Content Changes →
-            </button>
-        </form>
-    </div>
+        </div>
+    </form>
 
     <script>
         function previewBannerFile(input) {
@@ -204,6 +575,18 @@
             if (url && url.trim()) {
                 const img = document.getElementById('bannerLivePreview');
                 if (img) img.src = url.trim();
+            }
+        }
+
+        function syncFeaturedItem(checkbox) {
+            const label = checkbox.closest('.featured-product-item');
+            if (label) {
+                label.classList.toggle('is-selected', checkbox.checked);
+            }
+            const count = document.querySelectorAll('input[name="featured_ids[]"]:checked').length;
+            const badge = document.getElementById('featuredCountBadge');
+            if (badge) {
+                badge.textContent = count + ' Selected';
             }
         }
     </script>
