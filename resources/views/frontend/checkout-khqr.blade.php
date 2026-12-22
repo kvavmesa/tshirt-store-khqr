@@ -5,55 +5,87 @@
 @section('styles')
 <style>
     .khqr-pay-shell {
-        max-width: 680px;
-        margin: 40px auto 70px;
+        max-width: 500px;
+        margin: 28px auto 56px;
         padding: 0 20px;
     }
 
     .khqr-pay-card {
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-radius: 26px;
+        border-radius: 18px;
         overflow: hidden;
-        box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.12);
+        box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.1);
     }
 
     .khqr-red-banner {
-        background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+        background: #d91b42;
         color: #ffffff;
-        padding: 20px 28px;
+        padding: 15px 22px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 14px;
-        flex-wrap: wrap;
+        gap: 12px;
     }
 
     .khqr-brand-pill {
         background: #ffffff;
-        color: #e11d48;
+        color: #d91b42;
         font-weight: 900;
-        font-size: 0.95rem;
-        padding: 5px 14px;
-        border-radius: 9999px;
-        letter-spacing: 0.8px;
+        font-size: 0.82rem;
+        padding: 4px 11px;
+        border-radius: 7px;
+        letter-spacing: 0.6px;
+        flex-shrink: 0;
+    }
+
+    .khqr-timer-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        background: rgba(15, 23, 42, 0.22);
+        color: #ffffff;
+        padding: 5px 11px;
+        border-radius: 8px;
+        flex-shrink: 0;
     }
 
     .khqr-pay-body {
-        padding: 30px 28px;
+        padding: 24px 24px 20px;
         text-align: center;
     }
 
     .khqr-merchant-meta {
-        margin-bottom: 18px;
+        margin-bottom: 14px;
+    }
+
+    .khqr-merchant-line {
+        font-size: 0.78rem;
+        font-weight: 650;
+        color: #64748b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        flex-wrap: wrap;
     }
 
     .khqr-amount-display {
-        font-size: 2.15rem;
-        font-weight: 900;
+        font-size: 1.95rem;
+        font-weight: 850;
         color: #0f172a;
-        letter-spacing: -0.6px;
-        margin: 6px 0 4px;
+        letter-spacing: -0.03em;
+        margin: 4px 0 2px;
+        line-height: 1.15;
+    }
+
+    .khqr-amount-sub {
+        font-size: 0.82rem;
+        color: #64748b;
+        font-weight: 600;
     }
 
     .khqr-svg-wrap {
@@ -61,98 +93,128 @@
         flex-direction: column;
         align-items: center;
         background: #ffffff;
-        border: 2px solid #fecdd3;
-        border-radius: 22px;
-        padding: 18px;
-        margin: 14px auto 18px;
-        box-shadow: 0 10px 28px rgba(225, 29, 72, 0.08);
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 16px;
+        margin: 12px auto 14px;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
     .khqr-svg-wrap img {
-        width: 240px;
-        height: 240px;
+        width: 215px;
+        height: 215px;
         display: block;
     }
 
+    .khqr-md5-caption {
+        font-size: 0.7rem;
+        color: #94a3b8;
+        font-weight: 600;
+        margin-top: 8px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
     .khqr-live-status {
-        display: inline-flex;
+        display: flex;
         align-items: center;
-        gap: 10px;
-        background: #eff6ff;
-        color: #1d4ed8;
-        border: 1px solid #bfdbfe;
-        padding: 10px 18px;
-        border-radius: 9999px;
-        font-size: 0.86rem;
-        font-weight: 750;
-        margin: 6px auto 18px;
+        justify-content: center;
+        gap: 9px;
+        background: #f8fafc;
+        color: #334155;
+        border: 1px solid #e2e8f0;
+        padding: 9px 14px;
+        border-radius: 10px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin: 0 auto 14px;
     }
 
     .khqr-pulse-dot {
-        width: 10px;
-        height: 10px;
+        width: 8px;
+        height: 8px;
         border-radius: 50%;
         background: #2563eb;
-        animation: khqrPulse 1.4s infinite;
+        flex-shrink: 0;
+        animation: khqrPulse 1.5s infinite;
     }
 
     @keyframes khqrPulse {
-        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
-        70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.65); }
+        70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(37, 99, 235, 0); }
         100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
     }
 
     .khqr-action-row {
         display: flex;
         justify-content: center;
-        gap: 12px;
+        gap: 8px;
         flex-wrap: wrap;
-        margin-top: 12px;
     }
 
     .btn-khqr-primary {
+        flex: 1.3;
+        min-width: 170px;
+        height: 40px;
         background: #0f172a;
         color: #ffffff;
-        border: none;
-        padding: 11px 22px;
-        border-radius: 9999px;
-        font-weight: 800;
-        font-size: 0.88rem;
+        border: 1px solid #0f172a;
+        padding: 0 16px;
+        border-radius: 9px;
+        font-weight: 650;
+        font-size: 0.83rem;
         cursor: pointer;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        transition: all 0.2s ease;
+        justify-content: center;
+        gap: 7px;
+        transition: background 0.15s ease;
     }
 
     .btn-khqr-primary:hover {
         background: #1e293b;
-        transform: translateY(-1px);
+        color: #ffffff;
     }
 
     .btn-khqr-secondary {
-        background: #f8fafc;
+        flex: 1;
+        min-width: 115px;
+        height: 40px;
+        background: #ffffff;
         color: #334155;
-        border: 1.5px solid #cbd5e1;
-        padding: 10px 20px;
-        border-radius: 9999px;
-        font-weight: 750;
-        font-size: 0.86rem;
+        border: 1px solid #cbd5e1;
+        padding: 0 14px;
+        border-radius: 9px;
+        font-weight: 600;
+        font-size: 0.82rem;
         cursor: pointer;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
-        gap: 7px;
+        justify-content: center;
+        gap: 6px;
+        transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-khqr-secondary:hover {
+        background: #f8fafc;
+        border-color: #94a3b8;
+        color: #0f172a;
     }
 
     .khqr-banks-strip {
-        margin-top: 22px;
-        padding-top: 18px;
-        border-top: 1px dashed #e2e8f0;
-        font-size: 0.8rem;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid #f1f5f9;
+        font-size: 0.74rem;
         color: #64748b;
-        font-weight: 600;
+        font-weight: 500;
+        line-height: 1.5;
+    }
+
+    .khqr-banks-strip strong {
+        color: #334155;
+        font-weight: 650;
     }
 </style>
 @endsection
@@ -161,70 +223,68 @@
 <div class="khqr-pay-shell">
     <div class="khqr-pay-card">
         <div class="khqr-red-banner">
-            <div style="display:flex; align-items:center; gap:12px;">
+            <div style="display:flex; align-items:center; gap:10px;">
                 <span class="khqr-brand-pill">KHQR</span>
                 <div style="text-align:left;">
-                    <div style="font-weight:850; font-size:1rem;">Scan to Pay with Bakong</div>
-                    <div style="font-size:0.78rem; opacity:0.9;">Order #{{ $order->order_number }}</div>
+                    <div style="font-weight:750; font-size:0.94rem; line-height:1.2;">Scan to Pay with Bakong</div>
+                    <div style="font-size:0.74rem; opacity:0.88;">Order #{{ $order->order_number }}</div>
                 </div>
             </div>
-            <div style="font-size:0.85rem; font-weight:800; background:rgba(0,0,0,0.2); padding:6px 14px; border-radius:9999px;">
-                ⏳ <span id="khqrCountdown">15:00</span>
+            <div class="khqr-timer-pill" title="QR Expiration Countdown">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span id="khqrCountdown">15:00</span>
             </div>
         </div>
 
         <div class="khqr-pay-body">
             <div class="khqr-merchant-meta">
-                <div style="font-size:0.8rem; letter-spacing:0.5px; font-weight:800; color:#64748b;">
-                    <span style="text-transform:uppercase;">{{ $bakongConfig['merchant_name'] ?? 'T-SHIRT ONLINE' }}</span> • <span style="text-transform:none; color:#0f172a;">{{ $bakongConfig['account_id'] ?? '' }}</span>
+                <div class="khqr-merchant-line">
+                    <span style="text-transform:uppercase;">{{ $bakongConfig['merchant_name'] ?? 'T-SHIRT ONLINE' }}</span>
+                    <span>•</span>
+                    <span style="color:#0f172a; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">{{ $bakongConfig['account_id'] ?? '' }}</span>
                 </div>
+
                 <div class="khqr-amount-display">
                     @if (($order->khqr_currency ?? 'USD') === 'KHR')
                         {{ number_format((float) $order->khqr_amount) }} ៛
-                        <div style="font-size:0.88rem; color:#64748b; font-weight:700;">(${{ number_format($order->total, 2) }} USD)</div>
+                        <div class="khqr-amount-sub">${{ number_format($order->total, 2) }} USD</div>
                     @else
                         ${{ number_format((float) ($order->khqr_amount ?? $order->total), 2) }} USD
-                        <div style="font-size:0.88rem; color:#059669; font-weight:700;">≈ @khr($order->total)</div>
+                        <div class="khqr-amount-sub">≈ @khr($order->total)</div>
                     @endif
                 </div>
             </div>
 
             <div class="khqr-svg-wrap">
                 <img src="{{ $qrDataUri }}" alt="Dynamic Bakong KHQR">
-                <div style="font-size:0.72rem; color:#64748b; font-weight:700; margin-top:10px; font-family:'JetBrains Mono', monospace;">
-                    MD5: {{ substr((string) $order->khqr_md5, 0, 12) }}...
+                <div class="khqr-md5-caption">
+                    Ref: {{ substr((string) $order->khqr_md5, 0, 12) }}...
                 </div>
             </div>
 
-            <div>
-                <div class="khqr-live-status" id="khqrStatusPill">
-                    <span class="khqr-pulse-dot" id="khqrPulseDot"></span>
-                    <span id="khqrStatusText">កំពុងរង់ចាំការស្កេនទូទាត់... (Auto-checking Bakong)</span>
-                </div>
+            <div class="khqr-live-status" id="khqrStatusPill">
+                <span class="khqr-pulse-dot" id="khqrPulseDot"></span>
+                <span id="khqrStatusText">Waiting for payment — auto-verifies once scanned</span>
             </div>
 
-            <div id="khqrErrorNotice" style="display:none; max-width:480px; margin:0 auto 14px; padding:10px 14px; border-radius:12px; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:0.82rem; font-weight:650;"></div>
-
-            <div style="max-width:460px; margin:0 auto 16px; padding:10px 14px; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; color:#475569; font-size:0.81rem; font-weight:650;">
-                🔒 ទំព័រនេះនឹងបន្តទៅមុខដោយស្វ័យប្រវត្តិ បន្ទាប់ពីអ្នកស្កេនបាញ់ប្រាក់តាម Bakong រួចរាល់ (មិនទាន់បាញ់លុយមិនអាចបន្តបានទេ)។
-            </div>
+            <div id="khqrErrorNotice" style="display:none; margin:0 auto 12px; padding:9px 12px; border-radius:8px; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:0.78rem; font-weight:600;"></div>
 
             <div class="khqr-action-row">
                 <button type="button" onclick="checkBakongNow(true)" id="manualVerifyBtn" class="btn-khqr-primary">
-                    <span>🔄</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
                     <span>Verify Payment Now</span>
                 </button>
                 <a href="{{ $qrDataUri }}" download="KHQR_{{ $order->order_number }}.svg" class="btn-khqr-secondary">
-                    <span>⬇️</span>
-                    <span>Save QR Image</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    <span>Save QR</span>
                 </a>
                 <a href="{{ route('shop.index') }}" class="btn-khqr-secondary">
-                    <span>← Back to Shop</span>
+                    <span>Back to Shop</span>
                 </a>
             </div>
 
             <div class="khqr-banks-strip">
-                គាំទ្រគ្រប់ធនាគារ KHQR: <strong>Bakong • ABA Mobile • ACLEDA • Wing • Canadia • Sathapana • Prince</strong>
+                Supported apps: <strong>Bakong • ABA • ACLEDA • Wing • Canadia • Sathapana • Prince</strong>
             </div>
         </div>
     </div>
@@ -238,6 +298,8 @@
     let isPaid = false;
     let isChecking = false;
     let secondsRemaining = 15 * 60;
+
+    const verifyBtnDefaultHtml = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg><span>Verify Payment Now</span>`;
 
     function updateCountdown() {
         const el = document.getElementById('khqrCountdown');
@@ -265,7 +327,7 @@
 
         if (isManual && btn) {
             btn.disabled = true;
-            btn.innerHTML = '<span>⏳</span><span>Checking Bakong...</span>';
+            btn.textContent = 'Checking Bakong...';
         }
 
         try {
@@ -286,15 +348,15 @@
                 if (errorBox) errorBox.style.display = 'none';
                 if (statusPill) {
                     statusPill.style.background = '#ecfdf5';
-                    statusPill.style.color = '#065f46';
-                    statusPill.style.borderColor = '#6ee7b7';
+                    statusPill.style.color = '#15803d';
+                    statusPill.style.borderColor = '#bbf7d0';
                 }
                 if (pulseDot) {
-                    pulseDot.style.background = '#10b981';
+                    pulseDot.style.background = '#16a34a';
                     pulseDot.style.animation = 'none';
                 }
                 if (statusText) {
-                    statusText.textContent = '✅ ទូទាត់ជោគជ័យ! កំពុងបញ្ជូនទៅទំព័រវិក្កយបត្រ...';
+                    statusText.textContent = 'Payment received! Redirecting to your receipt...';
                 }
                 setTimeout(() => {
                     window.location.href = data.redirect;
@@ -304,11 +366,11 @@
 
             if (data.status === 'error' && errorBox) {
                 errorBox.style.display = 'block';
-                errorBox.textContent = '⚠️ ' + (data.message || 'Bakong API error. Please check Admin Payment Settings.');
+                errorBox.textContent = data.message || 'Bakong API error. Please check Admin Payment Settings.';
             } else if (isManual && errorBox && data.status === 'pending') {
                 errorBox.style.display = 'none';
                 if (statusText) {
-                    statusText.textContent = 'មិនទាន់ឃើញទឹកប្រាក់ចូលនៅឡើយទេ — សូមស្កេនហើយរង់ចាំបន្តិច...';
+                    statusText.textContent = 'Not yet received — please scan QR and wait a moment...';
                 }
             }
         } catch (err) {
@@ -317,16 +379,14 @@
             isChecking = false;
             if (isManual && btn && !isPaid) {
                 btn.disabled = false;
-                btn.innerHTML = '<span>🔄</span><span>Verify Payment Now</span>';
+                btn.innerHTML = verifyBtnDefaultHtml;
             }
         }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
         setInterval(updateCountdown, 1000);
-        // Poll NBC Bakong API every 3.5 seconds
         setInterval(() => checkBakongNow(false), 3500);
-        // Immediate check after 2 seconds
         setTimeout(() => checkBakongNow(false), 2000);
     });
 </script>
