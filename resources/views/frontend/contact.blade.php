@@ -4,56 +4,6 @@
 
 @section('styles')
 <style>
-    /* ==========================================================================
-       CLEAN CONTACT PAGE UI
-       ========================================================================== */
-    .contact-hero {
-        background: #ffffff;
-        padding: 36px 24px 28px;
-        text-align: center;
-        border-bottom: 1px solid #e2e8f0;
-    }
-
-    .contact-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        color: #334155;
-        font-size: 0.72rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        padding: 4px 12px;
-        border-radius: 9999px;
-        margin-bottom: 12px;
-    }
-
-    .contact-eyebrow-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #16a34a;
-    }
-
-    .contact-title {
-        font-size: clamp(1.9rem, 3.8vw, 2.5rem);
-        font-weight: 850;
-        color: #0f172a;
-        letter-spacing: -0.03em;
-        line-height: 1.15;
-        margin: 0 0 10px 0;
-    }
-
-    .contact-subtitle {
-        color: #64748b;
-        font-size: 0.96rem;
-        max-width: 560px;
-        margin: 0 auto;
-        line-height: 1.55;
-    }
-
     .contact-wrapper {
         max-width: 1120px;
         margin: 0 auto;
@@ -410,18 +360,6 @@
         $supportPhone = \App\Models\SiteSetting::get('phone', '+1 (800) 555-TEES');
         $storeAddress = \App\Models\SiteSetting::get('address', 'Studio 4A, Street 123, BKK1, Phnom Penh, Cambodia');
     @endphp
-
-    <!-- Hero Header -->
-    <div class="contact-hero">
-        <div class="contact-eyebrow">
-            <span class="contact-eyebrow-dot"></span>
-            <span>Customer Support</span>
-        </div>
-        <h1 class="contact-title">Let’s Start a Conversation</h1>
-        <p class="contact-subtitle">
-            Questions about sizing, custom screen prints, bulk orders, or delivery tracking? Our support team is ready to help.
-        </p>
-    </div>
 
     <div class="contact-wrapper">
         <!-- 3 Direct Channel Cards -->
