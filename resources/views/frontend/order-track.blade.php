@@ -5,86 +5,94 @@
 @section('styles')
 <style>
     /* -------------------------------------------------------------
-       TRACKING PAGE - MODERN LUXURY THEME
+       TRACKING PAGE — CLEAN MINIMAL SAAS UI
     ------------------------------------------------------------- */
     .track-wrap {
-        max-width: 960px;
-        margin: 36px auto 80px;
+        max-width: 920px;
+        margin: 40px auto 84px;
         padding: 0 20px;
     }
 
-    /* Page Header */
+    /* Hero Header */
     .track-hero-header {
         text-align: center;
-        margin-bottom: 30px;
+        margin-bottom: 28px;
     }
 
     .track-hero-badge {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        background: #eff6ff;
-        border: 1px solid #bfdbfe;
-        color: #1d4ed8;
-        padding: 5px 14px;
+        gap: 7px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        color: #475569;
+        padding: 5px 13px;
         border-radius: 9999px;
-        font-size: 0.78rem;
-        font-weight: 800;
-        letter-spacing: 0.4px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
-        margin-bottom: 12px;
+        margin-bottom: 14px;
+    }
+
+    .track-badge-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
     }
 
     .track-hero-title {
-        font-size: 2.2rem;
-        font-weight: 900;
+        font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+        font-weight: 800;
         color: #0f172a;
-        letter-spacing: -0.6px;
+        letter-spacing: -0.03em;
         margin-bottom: 8px;
+        line-height: 1.15;
     }
 
     .track-hero-sub {
-        font-size: 0.96rem;
+        font-size: 0.94rem;
         color: #64748b;
-        max-width: 580px;
+        max-width: 540px;
         margin: 0 auto;
-        line-height: 1.5;
+        line-height: 1.55;
     }
 
-    /* Search Box Card */
+    /* Clean Search Command Card */
     .track-search-card {
         background: #ffffff;
-        border: 1.5px solid #e2e8f0;
-        border-radius: 20px;
-        padding: 24px 28px;
-        box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
-        margin-bottom: 30px;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 18px 20px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        margin-bottom: 24px;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .track-search-card:hover {
+    .track-search-card:focus-within {
         border-color: #cbd5e1;
-        box-shadow: 0 8px 28px -4px rgba(15, 23, 42, 0.07);
+        box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.08);
     }
 
     .search-track-form {
         display: flex;
-        gap: 12px;
+        gap: 10px;
         align-items: center;
-        flex-wrap: wrap;
     }
 
     .search-input-wrap {
         position: relative;
         flex: 1;
-        min-width: 260px;
+        min-width: 0;
         display: flex;
         align-items: center;
     }
 
     .search-input-icon {
         position: absolute;
-        left: 18px;
+        left: 15px;
         color: #94a3b8;
         display: flex;
         align-items: center;
@@ -93,16 +101,16 @@
 
     .track-input {
         width: 100%;
+        height: 46px;
         background: #f8fafc;
-        border: 1.5px solid #cbd5e1;
-        color: #0f172a !important; /* Fixed: dark high contrast text */
-        padding: 13px 18px 13px 48px;
-        border-radius: 14px;
-        font-size: 0.98rem;
+        border: 1px solid #cbd5e1;
+        color: #0f172a !important;
+        padding: 0 16px 0 42px;
+        border-radius: 10px;
+        font-size: 0.92rem;
         font-weight: 600;
         outline: none;
-        transition: all 0.2s ease;
-        letter-spacing: 0.3px;
+        transition: all 0.16s ease;
     }
 
     .track-input::placeholder {
@@ -112,8 +120,8 @@
 
     .track-input:focus {
         background: #ffffff;
-        border-color: #2563eb;
-        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        border-color: #0f172a;
+        box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.07);
     }
 
     .track-btn-submit {
@@ -121,32 +129,105 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
+        height: 46px;
         background: #0f172a;
         color: #ffffff;
-        border: none;
-        padding: 14px 28px;
-        border-radius: 14px;
-        font-size: 0.95rem;
-        font-weight: 800;
+        border: 1px solid #0f172a;
+        padding: 0 22px;
+        border-radius: 10px;
+        font-size: 0.88rem;
+        font-weight: 650;
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: background 0.16s ease, transform 0.16s ease;
         white-space: nowrap;
+        flex-shrink: 0;
     }
 
     .track-btn-submit:hover {
         background: #1e293b;
         transform: translateY(-1px);
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+    }
+
+    .track-hint-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #f1f5f9;
+        font-size: 0.78rem;
+        color: #64748b;
+        flex-wrap: wrap;
+    }
+
+    .track-hint-text {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .track-hint-link {
+        color: #0f172a;
+        font-weight: 650;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .track-hint-link:hover {
+        text-decoration: underline;
+    }
+
+    /* Empty Pre-Search Minimal Steps Strip */
+    .track-guide-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 18px;
+    }
+
+    .track-guide-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 18px;
+    }
+
+    .track-guide-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+    }
+
+    .track-guide-title {
+        font-size: 0.86rem;
+        font-weight: 750;
+        color: #0f172a;
+        margin-bottom: 4px;
+    }
+
+    .track-guide-desc {
+        font-size: 0.78rem;
+        color: #64748b;
+        line-height: 1.45;
     }
 
     /* Result Card */
     .timeline-card {
         background: #ffffff;
-        border: 1.5px solid #e2e8f0;
-        border-radius: 20px;
-        padding: 32px;
-        box-shadow: 0 4px 24px -2px rgba(15, 23, 42, 0.05);
-        margin-bottom: 24px;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
 
     /* Header Bar within Result */
@@ -156,59 +237,61 @@
         align-items: flex-start;
         flex-wrap: wrap;
         gap: 16px;
-        padding-bottom: 24px;
-        border-bottom: 1.5px solid #f1f5f9;
-        margin-bottom: 28px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid #f1f5f9;
+        margin-bottom: 24px;
     }
 
     .tracking-code-pill-wrap {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
         flex-wrap: wrap;
     }
 
     .tracking-code-title {
-        font-size: 0.74rem;
-        font-weight: 800;
+        font-size: 0.72rem;
+        font-weight: 700;
         text-transform: uppercase;
         color: #64748b;
-        letter-spacing: 0.6px;
-        margin-bottom: 4px;
+        letter-spacing: 0.05em;
+        margin-bottom: 6px;
     }
 
     .tracking-code-badge {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: #eff6ff;
-        border: 1.5px solid #bfdbfe;
-        color: #1d4ed8;
-        font-size: 1.15rem;
-        font-weight: 900;
-        padding: 6px 14px;
-        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        color: #0f172a;
+        font-size: 1rem;
+        font-weight: 750;
+        padding: 6px 12px;
+        border-radius: 9px;
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.02em;
     }
 
     .copy-btn-mini {
-        background: #f1f5f9;
+        background: #ffffff;
         border: 1px solid #cbd5e1;
         color: #475569;
         border-radius: 8px;
-        padding: 6px 10px;
-        font-size: 0.75rem;
-        font-weight: 750;
+        height: 34px;
+        padding: 0 11px;
+        font-size: 0.76rem;
+        font-weight: 650;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
-        gap: 4px;
+        gap: 5px;
         transition: all 0.15s ease;
     }
 
     .copy-btn-mini:hover {
-        background: #e2e8f0;
+        background: #f8fafc;
+        border-color: #94a3b8;
         color: #0f172a;
     }
 
@@ -216,80 +299,77 @@
     .status-badge-lg {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        padding: 8px 16px;
+        gap: 7px;
+        padding: 6px 13px;
         border-radius: 9999px;
-        font-size: 0.85rem;
-        font-weight: 850;
-        letter-spacing: 0.3px;
+        font-size: 0.80rem;
+        font-weight: 700;
     }
 
     .status-badge-processing {
         background: #fffbeb;
         color: #b45309;
-        border: 1.5px solid #fde68a;
+        border: 1px solid #fde68a;
     }
 
     .status-badge-shipped {
         background: #eff6ff;
         color: #1d4ed8;
-        border: 1.5px solid #bfdbfe;
+        border: 1px solid #bfdbfe;
     }
 
     .status-badge-delivered {
         background: #ecfdf5;
-        color: #047857;
-        border: 1.5px solid #a7f3d0;
+        color: #15803d;
+        border: 1px solid #bbf7d0;
     }
 
     .status-badge-cancelled {
         background: #fef2f2;
         color: #b91c1c;
-        border: 1.5px solid #fecaca;
+        border: 1px solid #fecaca;
     }
 
     .pulse-dot {
-        width: 8px;
-        height: 8px;
+        width: 7px;
+        height: 7px;
         border-radius: 50%;
         display: inline-block;
     }
 
     .pulse-dot.amber {
         background: #f59e0b;
-        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
         animation: pulseAmber 1.8s infinite;
     }
 
     .pulse-dot.blue {
-        background: #3b82f6;
-        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+        background: #2563eb;
         animation: pulseBlue 1.8s infinite;
     }
 
     .pulse-dot.green {
-        background: #10b981;
+        background: #16a34a;
     }
 
     @keyframes pulseAmber {
-        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
-        70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
-        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65); }
+        70% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
     }
 
     @keyframes pulseBlue {
-        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
-        70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(59, 130, 246, 0); }
-        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.65); }
+        70% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
     }
 
     /* ETA Banner */
     .eta-banner {
-        background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
-        border: 1.5px solid #bbf7d0;
-        border-radius: 14px;
-        padding: 16px 20px;
-        margin-bottom: 32px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-bottom: 28px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -304,44 +384,56 @@
     }
 
     .eta-icon-box {
-        width: 40px;
-        height: 40px;
+        width: 38px;
+        height: 38px;
         border-radius: 10px;
-        background: #dcfce7;
+        background: #ecfdf5;
+        border: 1px solid #bbf7d0;
         color: #15803d;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.25rem;
+        flex-shrink: 0;
     }
 
     .eta-title {
-        font-size: 0.78rem;
-        font-weight: 750;
-        color: #166534;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #64748b;
         text-transform: uppercase;
-        letter-spacing: 0.4px;
+        letter-spacing: 0.05em;
     }
 
     .eta-val {
-        font-size: 1.05rem;
-        font-weight: 850;
-        color: #065f46;
+        font-size: 0.98rem;
+        font-weight: 750;
+        color: #0f172a;
+        margin-top: 2px;
+    }
+
+    .eta-method-pill {
+        font-size: 0.75rem;
+        font-weight: 650;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        color: #334155;
+        padding: 5px 12px;
+        border-radius: 9999px;
     }
 
     /* Modern 4-Step Stepper */
     .stepper-container {
-        margin: 36px 0 40px;
-        padding: 0 10px;
+        margin: 28px 0 34px;
+        padding: 0 8px;
         position: relative;
     }
 
     .stepper-track-bg {
         position: absolute;
-        top: 24px;
-        left: 50px;
-        right: 50px;
-        height: 5px;
+        top: 21px;
+        left: 54px;
+        right: 54px;
+        height: 3px;
         background: #e2e8f0;
         border-radius: 9999px;
         z-index: 1;
@@ -349,13 +441,13 @@
 
     .stepper-track-fill {
         position: absolute;
-        top: 24px;
-        left: 50px;
-        height: 5px;
-        background: linear-gradient(90deg, #2563eb 0%, #3b82f6 50%, #10b981 100%);
+        top: 21px;
+        left: 54px;
+        height: 3px;
+        background: #0f172a;
         border-radius: 9999px;
         z-index: 2;
-        transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: width 0.4s ease;
     }
 
     .stepper-nodes-row {
@@ -375,126 +467,88 @@
     }
 
     .step-circle {
-        width: 48px;
-        height: 48px;
+        width: 42px;
+        height: 42px;
         border-radius: 50%;
         background: #ffffff;
-        border: 2.5px solid #cbd5e1;
+        border: 2px solid #cbd5e1;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.1rem;
         color: #94a3b8;
-        font-weight: 800;
-        transition: all 0.3s ease;
-        margin-bottom: 12px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        transition: all 0.25s ease;
+        margin-bottom: 10px;
     }
 
-    /* Completed state */
     .step-item-node.completed .step-circle {
-        background: #2563eb;
-        border-color: #2563eb;
+        background: #0f172a;
+        border-color: #0f172a;
         color: #ffffff;
-        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
     }
 
-    /* Active state (in-progress) */
     .step-item-node.active .step-circle {
         background: #ffffff;
-        border-color: #2563eb;
-        color: #2563eb;
-        box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.18);
-        transform: scale(1.08);
+        border-color: #0f172a;
+        color: #0f172a;
+        box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.10);
     }
 
     .step-title {
-        font-size: 0.88rem;
-        font-weight: 800;
+        font-size: 0.84rem;
+        font-weight: 700;
         color: #64748b;
-        margin-bottom: 3px;
+        margin-bottom: 2px;
         line-height: 1.3;
     }
 
     .step-item-node.completed .step-title,
     .step-item-node.active .step-title {
-        color: #0f172a; /* Fixed: dark high-contrast */
+        color: #0f172a;
     }
 
     .step-desc {
-        font-size: 0.74rem;
-        font-weight: 600;
+        font-size: 0.73rem;
+        font-weight: 500;
         color: #94a3b8;
         line-height: 1.3;
     }
 
     .step-item-node.completed .step-desc,
     .step-item-node.active .step-desc {
-        color: #475569;
-    }
-
-    @media (max-width: 680px) {
-        .stepper-container {
-            margin: 24px 0 30px;
-        }
-        .stepper-track-bg, .stepper-track-fill {
-            left: 30px;
-            right: 30px;
-            top: 20px;
-        }
-        .step-item-node {
-            width: 78px;
-        }
-        .step-circle {
-            width: 38px;
-            height: 38px;
-            font-size: 0.95rem;
-        }
-        .step-title {
-            font-size: 0.76rem;
-        }
-        .step-desc {
-            font-size: 0.68rem;
-        }
+        color: #64748b;
     }
 
     /* Detail Grid (2-Column Cards) */
     .track-details-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 20px;
-        margin-top: 32px;
-    }
-
-    @media (max-width: 768px) {
-        .track-details-grid {
-            grid-template-columns: 1fr;
-        }
+        gap: 16px;
+        margin-top: 26px;
     }
 
     .info-card {
         background: #f8fafc;
         border: 1px solid #e2e8f0;
-        border-radius: 16px;
-        padding: 20px 22px;
+        border-radius: 14px;
+        padding: 18px 20px;
     }
 
     .info-card-header {
         display: flex;
         align-items: center;
         gap: 8px;
-        font-size: 0.82rem;
-        font-weight: 800;
+        font-size: 0.76rem;
+        font-weight: 750;
         color: #475569;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.05em;
         margin-bottom: 14px;
         padding-bottom: 10px;
-        border-bottom: 1px dashed #cbd5e1;
+        border-bottom: 1px solid #e2e8f0;
     }
 
     .info-data-row {
-        margin-bottom: 10px;
+        margin-bottom: 12px;
     }
 
     .info-data-row:last-child {
@@ -502,38 +556,40 @@
     }
 
     .info-label {
-        font-size: 0.76rem;
+        font-size: 0.74rem;
         font-weight: 600;
         color: #64748b;
         margin-bottom: 2px;
     }
 
     .info-value-bold {
-        font-size: 0.94rem;
-        font-weight: 800;
-        color: #0f172a; /* Fixed: High contrast */
+        font-size: 0.92rem;
+        font-weight: 750;
+        color: #0f172a;
     }
 
     .info-value-sub {
-        font-size: 0.86rem;
+        font-size: 0.84rem;
         color: #334155;
-        line-height: 1.4;
+        line-height: 1.45;
     }
 
     /* Package Items Section */
     .package-items-card {
         background: #ffffff;
-        border: 1.5px solid #e2e8f0;
-        border-radius: 18px;
-        padding: 24px;
-        margin-top: 24px;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 20px;
+        margin-top: 18px;
     }
 
     .package-items-heading {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 16px;
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #f1f5f9;
         flex-wrap: wrap;
         gap: 10px;
     }
@@ -542,7 +598,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 12px 0;
+        padding: 11px 0;
         border-bottom: 1px solid #f1f5f9;
         gap: 14px;
     }
@@ -553,16 +609,17 @@
     }
 
     .item-thumb-box {
-        width: 52px;
-        height: 52px;
-        border-radius: 10px;
-        background: #f1f5f9;
+        width: 48px;
+        height: 48px;
+        border-radius: 9px;
+        background: #f8fafc;
         border: 1px solid #e2e8f0;
         overflow: hidden;
         flex-shrink: 0;
         display: flex;
         align-items: center;
         justify-content: center;
+        color: #94a3b8;
     }
 
     .item-thumb-img {
@@ -577,8 +634,8 @@
     }
 
     .item-title-text {
-        font-size: 0.90rem;
-        font-weight: 750;
+        font-size: 0.88rem;
+        font-weight: 700;
         color: #0f172a;
         white-space: nowrap;
         overflow: hidden;
@@ -590,10 +647,10 @@
         background: #f1f5f9;
         color: #475569;
         font-size: 0.72rem;
-        font-weight: 700;
+        font-weight: 600;
         padding: 2px 8px;
         border-radius: 6px;
-        margin-top: 3px;
+        margin-top: 4px;
     }
 
     .item-price-col {
@@ -602,13 +659,13 @@
     }
 
     .item-price-val {
-        font-size: 0.92rem;
-        font-weight: 850;
+        font-size: 0.90rem;
+        font-weight: 750;
         color: #0f172a;
     }
 
     .item-qty-val {
-        font-size: 0.76rem;
+        font-size: 0.74rem;
         color: #64748b;
         font-weight: 600;
     }
@@ -620,51 +677,106 @@
         align-items: center;
         flex-wrap: wrap;
         gap: 12px;
-        margin-top: 28px;
-        padding-top: 20px;
-        border-top: 1px solid #e2e8f0;
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid #f1f5f9;
     }
 
     .action-link-btn {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        padding: 10px 18px;
+        gap: 7px;
+        height: 40px;
+        padding: 0 16px;
         border-radius: 10px;
-        font-size: 0.86rem;
-        font-weight: 750;
+        font-size: 0.84rem;
+        font-weight: 650;
         text-decoration: none;
         transition: all 0.15s ease;
     }
 
     .action-link-default {
-        background: #f8fafc;
+        background: #ffffff;
         border: 1px solid #cbd5e1;
         color: #334155;
     }
 
     .action-link-default:hover {
-        background: #e2e8f0;
+        background: #f8fafc;
+        border-color: #94a3b8;
         color: #0f172a;
     }
 
     .action-link-primary {
         background: #0f172a;
+        border: 1px solid #0f172a;
         color: #ffffff;
     }
 
     .action-link-primary:hover {
         background: #1e293b;
+        color: #ffffff;
     }
 
     /* Empty state card */
     .empty-track-box {
         text-align: center;
-        padding: 50px 24px;
+        padding: 44px 24px;
         background: #ffffff;
-        border: 1.5px solid #e2e8f0;
-        border-radius: 20px;
-        box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .empty-track-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #dc2626;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 14px;
+    }
+
+    @media (max-width: 768px) {
+        .track-details-grid,
+        .track-guide-grid {
+            grid-template-columns: 1fr;
+        }
+        .timeline-card {
+            padding: 20px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .search-track-form {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .stepper-container {
+            margin: 22px 0 26px;
+        }
+        .stepper-track-bg, .stepper-track-fill {
+            left: 30px;
+            right: 30px;
+            top: 19px;
+        }
+        .step-item-node {
+            width: 76px;
+        }
+        .step-circle {
+            width: 38px;
+            height: 38px;
+        }
+        .step-title {
+            font-size: 0.75rem;
+        }
+        .step-desc {
+            font-size: 0.68rem;
+        }
     }
 </style>
 @endsection
@@ -674,7 +786,10 @@
 <div class="track-wrap">
     <!-- Hero Header -->
     <div class="track-hero-header">
-        <span class="track-hero-badge">📦 Live Tracking</span>
+        <span class="track-hero-badge">
+            <span class="track-badge-dot"></span>
+            <span>Real-Time Tracking</span>
+        </span>
         <h1 class="track-hero-title">Track Your Package</h1>
         <p class="track-hero-sub">
             បញ្ចូលលេខកូដតាមដានទំនិញ (Tracking Code) ឬលេខបញ្ជាទិញ (Order Number) ដើម្បីពិនិត្យមើលស្ថានភាពដឹកជញ្ជូនជាក់ស្តែង។
@@ -686,7 +801,7 @@
         <form action="{{ route('order.track') }}" method="GET" class="search-track-form">
             <div class="search-input-wrap">
                 <span class="search-input-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="11" cy="11" r="8"></circle>
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
@@ -694,7 +809,7 @@
                 <input type="text" name="code" class="track-input" placeholder="e.g. TRK-20261105-... or TC-..." value="{{ $trackingQuery }}" required autofocus>
             </div>
             <button type="submit" class="track-btn-submit">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
                 </svg>
                 <span>Track Package</span>
@@ -702,16 +817,52 @@
         </form>
 
         @if(!$order && empty($trackingQuery))
-            <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; font-size:0.78rem; color:#64748b; flex-wrap:wrap;">
-                <span>💡 Hint: You can find your tracking code in your order confirmation email or invoice.</span>
+            <div class="track-hint-row">
+                <span class="track-hint-text">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    <span>You can find your tracking code on your order confirmation or invoice.</span>
+                </span>
+                @auth
+                    <a href="{{ route('order.history') }}" class="track-hint-link">
+                        <span>View My Orders</span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                @endauth
             </div>
         @endif
     </div>
 
+    @if(!$order && empty($trackingQuery))
+        <div class="track-guide-grid">
+            <div class="track-guide-card">
+                <div class="track-guide-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                </div>
+                <div class="track-guide-title">1. Enter Order Code</div>
+                <div class="track-guide-desc">Use your <code style="font-size:0.74rem; color:#0f172a; background:#f1f5f9; padding:1px 5px; border-radius:4px;">TC-...</code> order number or <code style="font-size:0.74rem; color:#0f172a; background:#f1f5f9; padding:1px 5px; border-radius:4px;">TRK-...</code> shipment ID.</div>
+            </div>
+            <div class="track-guide-card">
+                <div class="track-guide-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                </div>
+                <div class="track-guide-title">2. Live Courier Progress</div>
+                <div class="track-guide-desc">Check packing, dispatch, and real-time transit milestones at a glance.</div>
+            </div>
+            <div class="track-guide-card">
+                <div class="track-guide-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="track-guide-title">3. Delivery & Receipt</div>
+                <div class="track-guide-desc">Download your invoice or reach courier support anytime from your order page.</div>
+            </div>
+        </div>
+    @endif
+
     @if ($order)
         @php
             $statusRaw = strtolower(trim($order->status));
-            
+            $displayTrackingCode = $order->tracking_code ?: ('TRK-' . date('Ymd', strtotime($order->created_at)) . '-' . $order->id);
+
             // Stepper state calculations
             $isCancelled = in_array($statusRaw, ['cancelled', 'cancel', 'canceled']);
             $isDelivered = in_array($statusRaw, ['delivered', 'completed']);
@@ -744,23 +895,23 @@
 
         <!-- Main Tracking Result Panel -->
         <div class="timeline-card">
-            
+
             <!-- Result Header -->
             <div class="tracking-result-header">
                 <div>
                     <div class="tracking-code-title">Tracking Number / លេខកូដតាមដាន</div>
                     <div class="tracking-code-pill-wrap">
                         <span class="tracking-code-badge" id="trackingCodeText">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                                 <rect x="1" y="3" width="15" height="13"></rect>
                                 <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
                                 <circle cx="5.5" cy="18.5" r="2.5"></circle>
                                 <circle cx="18.5" cy="18.5" r="2.5"></circle>
                             </svg>
-                            <span>{{ $order->tracking_code ?: 'TRK-' . date('Ymd', strtotime($order->created_at)) . '-' . $order->id }}</span>
+                            <span>{{ $displayTrackingCode }}</span>
                         </span>
-                        <button type="button" class="copy-btn-mini" onclick="copyTrackingCode('{{ $order->tracking_code }}')">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <button type="button" class="copy-btn-mini" onclick="copyTrackingCode('{{ $displayTrackingCode }}')">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                             <span id="copyBtnLabel">Copy</span>
                         </button>
                     </div>
@@ -771,7 +922,7 @@
                     <div class="tracking-code-title">Current Status / ស្ថានភាពបច្ចុប្បន្ន</div>
                     @if ($isCancelled)
                         <span class="status-badge-lg status-badge-cancelled">
-                            <span>✕</span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                             <span>Cancelled</span>
                         </span>
                     @elseif ($isDelivered)
@@ -790,7 +941,7 @@
                             <span>Processing & Packing</span>
                         </span>
                     @endif
-                    <div style="font-size:0.75rem; color:#64748b; margin-top:4px; font-weight:600;">
+                    <div style="font-size:0.75rem; color:#64748b; margin-top:5px; font-weight:600;">
                         Order #{{ $order->order_number }}
                     </div>
                 </div>
@@ -801,7 +952,12 @@
                 <div class="eta-banner">
                     <div class="eta-banner-left">
                         <div class="eta-icon-box">
-                            🚚
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="1" y="3" width="15" height="13"></rect>
+                                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                            </svg>
                         </div>
                         <div>
                             <div class="eta-title">
@@ -816,18 +972,18 @@
                             </div>
                         </div>
                     </div>
-                    <div>
-                        <span style="font-size:0.78rem; font-weight:750; background:#ffffff; border:1px solid #bbf7d0; color:#15803d; padding:5px 12px; border-radius:9999px;">
-                            {{ $order->delivery_method ?: 'Standard' }} Delivery
-                        </span>
-                    </div>
+                    <span class="eta-method-pill">
+                        {{ $order->delivery_method ?: 'Standard' }} Delivery
+                    </span>
                 </div>
             @else
-                <div style="background:#fef2f2; border:1.5px solid #fecaca; border-radius:14px; padding:16px 20px; margin-bottom:30px; display:flex; align-items:center; gap:12px; color:#991b1b;">
-                    <span style="font-size:1.4rem;">⚠️</span>
+                <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:12px; padding:14px 18px; margin-bottom:28px; display:flex; align-items:center; gap:12px; color:#991b1b;">
+                    <div style="width:36px; height:36px; border-radius:9px; background:#fee2e2; color:#dc2626; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    </div>
                     <div>
-                        <div style="font-weight:800; font-size:0.95rem;">Order Cancelled</div>
-                        <div style="font-size:0.82rem; color:#b91c1c;">This order has been cancelled and will not be dispatched. If you need assistance, please contact customer support.</div>
+                        <div style="font-weight:750; font-size:0.92rem;">Order Cancelled</div>
+                        <div style="font-size:0.80rem; color:#b91c1c;">This order has been cancelled and will not be dispatched. Please contact support if you need assistance.</div>
                     </div>
                 </div>
             @endif
@@ -841,7 +997,7 @@
                     <!-- Step 1: Placed -->
                     <div class="step-item-node completed">
                         <div class="step-circle">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="20 6 9 17 4 12"></polyline>
                             </svg>
                         </div>
@@ -853,9 +1009,9 @@
                     <div class="step-item-node {{ $isProcessing && !$isCancelled ? ($isShipped ? 'completed' : 'active') : '' }}">
                         <div class="step-circle">
                             @if ($isShipped)
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                             @else
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                     <circle cx="12" cy="12" r="3"></circle>
                                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                                 </svg>
@@ -869,9 +1025,9 @@
                     <div class="step-item-node {{ $isShipped && !$isCancelled ? ($isDelivered ? 'completed' : 'active') : '' }}">
                         <div class="step-circle">
                             @if ($isDelivered)
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                             @else
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="1" y="3" width="15" height="13"></rect>
                                     <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
                                     <circle cx="5.5" cy="18.5" r="2.5"></circle>
@@ -886,7 +1042,7 @@
                     <!-- Step 4: Delivered -->
                     <div class="step-item-node {{ $isDelivered && !$isCancelled ? 'completed' : '' }}">
                         <div class="step-circle">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
                                 <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
                                 <line x1="12" y1="22.08" x2="12" y2="12"></line>
@@ -898,12 +1054,12 @@
                 </div>
             </div>
 
-            <!-- Two-Column Information Cards (Fixed: 100% High Contrast Text) -->
+            <!-- Two-Column Information Cards -->
             <div class="track-details-grid">
                 <!-- Card 1: Delivery Information -->
                 <div class="info-card">
                     <div class="info-card-header">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                         <span>Delivery Destination / អាសយដ្ឋានដឹកជញ្ជូន</span>
                     </div>
 
@@ -933,9 +1089,9 @@
 
                     <div class="info-data-row" style="margin-top:12px; padding-top:10px; border-top:1px dashed #e2e8f0;">
                         <div class="info-label">Shipping Method</div>
-                        <div style="display:flex; align-items:center; gap:8px;">
-                            <span style="font-weight:800; font-size:0.88rem; color:#0f172a;">{{ $order->delivery_method ?: 'Standard' }} Delivery</span>
-                            <span style="font-size:0.75rem; color:#15803d; font-weight:750; background:#dcfce7; padding:2px 8px; border-radius:6px;">{{ $etaDays }}</span>
+                        <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
+                            <span style="font-weight:750; font-size:0.86rem; color:#0f172a;">{{ $order->delivery_method ?: 'Standard' }} Delivery</span>
+                            <span style="font-size:0.73rem; color:#15803d; font-weight:700; background:#ecfdf5; border:1px solid #bbf7d0; padding:2px 8px; border-radius:6px;">{{ $etaDays }}</span>
                         </div>
                     </div>
                 </div>
@@ -943,25 +1099,25 @@
                 <!-- Card 2: Payment & Order Information -->
                 <div class="info-card">
                     <div class="info-card-header">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
                         <span>Payment & Order Summary / ការទូទាត់ប្រាក់</span>
                     </div>
 
                     <div class="info-data-row">
                         <div class="info-label">Order Reference Number</div>
-                        <div class="info-value-bold" style="font-family:ui-monospace, monospace; color:#1d4ed8;">#{{ $order->order_number }}</div>
+                        <div class="info-value-bold" style="font-family:ui-monospace, monospace; color:#0f172a;">#{{ $order->order_number }}</div>
                     </div>
 
                     <div class="info-data-row">
                         <div class="info-label">Payment Method</div>
-                        <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
-                            <span style="font-size:0.92rem; font-weight:800; color:#0f172a;">
+                        <div style="display:flex; align-items:center; gap:7px; margin-top:2px;">
+                            <span style="font-size:0.90rem; font-weight:750; color:#0f172a;">
                                 @if($order->payment_method === 'QR Code')
-                                    🏦 Bakong KHQR (Scan & Pay)
+                                    Bakong KHQR (Scan & Pay)
                                 @elseif($order->payment_method === 'Cash on Delivery')
-                                    💵 Cash on Delivery (COD)
+                                    Cash on Delivery (COD)
                                 @elseif($order->payment_method === 'Credit Card')
-                                    💳 Credit / Debit Card
+                                    Credit / Debit Card
                                 @else
                                     {{ $order->payment_method }}
                                 @endif
@@ -972,19 +1128,19 @@
                     <div class="info-data-row">
                         <div class="info-label">Total Amount</div>
                         <div style="display:flex; align-items:baseline; gap:8px;">
-                            <span style="font-size:1.25rem; font-weight:900; color:#0f172a;">${{ number_format($order->total, 2) }}</span>
-                            <span style="font-size:0.86rem; font-weight:750; color:#64748b;">(≈ @khr($order->total))</span>
+                            <span style="font-size:1.20rem; font-weight:800; color:#0f172a;">${{ number_format($order->total, 2) }}</span>
+                            <span style="font-size:0.84rem; font-weight:650; color:#64748b;">(≈ @khr($order->total))</span>
                         </div>
                     </div>
 
                     <div class="info-data-row" style="margin-top:12px; padding-top:10px; border-top:1px dashed #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
                         <div>
                             <div class="info-label">Order Date</div>
-                            <div style="font-size:0.82rem; font-weight:700; color:#334155;">{{ $order->created_at->format('M d, Y • h:i A') }}</div>
+                            <div style="font-size:0.82rem; font-weight:650; color:#334155;">{{ $order->created_at->format('M d, Y • h:i A') }}</div>
                         </div>
-                        <a href="{{ route('order.invoice', $order->order_number) }}" target="_blank" style="font-size:0.80rem; font-weight:800; color:#2563eb; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">
-                            <span>📄 Invoice</span>
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        <a href="{{ route('order.invoice', $order->order_number) }}" target="_blank" style="font-size:0.78rem; font-weight:700; color:#0f172a; text-decoration:none; display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:7px; background:#ffffff; border:1px solid #cbd5e1;">
+                            <span>Invoice</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                         </a>
                     </div>
                 </div>
@@ -994,9 +1150,10 @@
             @if($order->items && $order->items->count() > 0)
                 <div class="package-items-card">
                     <div class="package-items-heading">
-                        <div style="font-size:0.92rem; font-weight:850; color:#0f172a; display:flex; align-items:center; gap:8px;">
-                            <span>📦 Items in this Shipment</span>
-                            <span style="font-size:0.75rem; background:#eff6ff; color:#1d4ed8; font-weight:800; padding:2px 8px; border-radius:9999px;">{{ $order->items->count() }} {{ Str::plural('item', $order->items->count()) }}</span>
+                        <div style="font-size:0.88rem; font-weight:750; color:#0f172a; display:flex; align-items:center; gap:8px;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                            <span>Items in this Shipment</span>
+                            <span style="font-size:0.74rem; background:#f1f5f9; color:#334155; font-weight:700; padding:2px 8px; border-radius:9999px;">{{ $order->items->count() }} {{ Str::plural('item', $order->items->count()) }}</span>
                         </div>
                     </div>
 
@@ -1007,7 +1164,7 @@
                                     @if($item->image)
                                         <img src="{{ asset($item->image) }}" alt="{{ $item->product_name }}" class="item-thumb-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=150&q=80';">
                                     @else
-                                        <span style="font-size:1.4rem;">👕</span>
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
                                     @endif
                                 </div>
                                 <div class="item-meta-col">
@@ -1034,7 +1191,7 @@
             <!-- Bottom Action Toolbar -->
             <div class="track-actions-bar">
                 <a href="{{ route('shop.index') }}" class="action-link-btn action-link-default">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                     <span>Continue Shopping</span>
                 </a>
 
@@ -1046,10 +1203,11 @@
                         }
                     @endphp
                     <a href="{{ $tgSupport }}" target="_blank" class="action-link-btn action-link-default">
-                        <span>💬 Courier Support</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        <span>Courier Support</span>
                     </a>
                     <a href="{{ route('order.invoice', $order->order_number) }}" target="_blank" class="action-link-btn action-link-primary">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
                         <span>Download Invoice</span>
                     </a>
                 </div>
@@ -1059,16 +1217,16 @@
     @elseif($trackingQuery)
         <!-- Empty / Not Found State -->
         <div class="empty-track-box">
-            <div style="width:64px; height:64px; border-radius:50%; background:#fee2e2; color:#ef4444; display:flex; align-items:center; justify-content:center; font-size:1.8rem; margin:0 auto 16px;">
-                🔍
+            <div class="empty-track-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </div>
-            <h3 style="font-size:1.3rem; font-weight:850; color:#0f172a; margin-bottom:8px;">
+            <h3 style="font-size:1.2rem; font-weight:750; color:#0f172a; margin-bottom:8px;">
                 រកមិនឃើញការបញ្ជាទិញ "{{ $trackingQuery }}"
             </h3>
-            <p style="color:#64748b; font-size:0.92rem; max-width:480px; margin:0 auto 20px; line-height:1.5;">
+            <p style="color:#64748b; font-size:0.90rem; max-width:460px; margin:0 auto 20px; line-height:1.55;">
                 សូមពិនិត្យមើលលេខកូដតាមដាន ឬលេខបញ្ជាទិញម្តងទៀត ដែលបានផ្ញើទៅកាន់អ៊ីមែលរបស់អ្នក ឬចូលមើលក្នុងប្រវត្តិបញ្ជាទិញ។
             </p>
-            <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
                 <a href="{{ route('order.track') }}" class="action-link-btn action-link-default">
                     <span>ព្យាយាមម្តងទៀត</span>
                 </a>
@@ -1089,7 +1247,7 @@ function copyTrackingCode(code) {
         const label = document.getElementById('copyBtnLabel');
         if (label) {
             const original = label.innerText;
-            label.innerText = 'Copied! ✓';
+            label.innerText = 'Copied';
             label.style.color = '#15803d';
             setTimeout(() => {
                 label.innerText = original;
