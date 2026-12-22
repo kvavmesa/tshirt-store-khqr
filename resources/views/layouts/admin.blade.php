@@ -201,6 +201,81 @@
             justify-content: space-between;
         }
 
+        /* Collapsible Sidebar Dropdown Groups */
+        .nav-group {
+            margin-top: 4px;
+        }
+
+        .nav-group-toggle {
+            width: 100%;
+            background: transparent;
+            border: none;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.85px;
+            color: #64748b;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-weight: 750;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .nav-group-toggle:hover {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .nav-group.is-open > .nav-group-toggle {
+            color: #0f172a;
+        }
+
+        .nav-group-title-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-group-chevron {
+            width: 14px;
+            height: 14px;
+            color: #94a3b8;
+            transition: transform 0.2s ease, color 0.15s ease;
+            transform: rotate(-90deg);
+            flex-shrink: 0;
+        }
+
+        .nav-group.is-open > .nav-group-toggle .nav-group-chevron {
+            transform: rotate(0deg);
+            color: #0f172a;
+        }
+
+        .nav-group-items {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.22s ease;
+        }
+
+        .nav-group.is-open > .nav-group-items {
+            grid-template-rows: 1fr;
+        }
+
+        .nav-group-inner {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            padding-top: 2px;
+        }
+
+        .nav-group-inner .sidebar-link {
+            padding-left: 16px;
+        }
+
         .sidebar-link {
             display: flex;
             align-items: center;
@@ -1256,6 +1331,15 @@
                 <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" onclick="closeAdminSidebar()" aria-label="Close menu" style="margin-right:12px;">✕</button>
             </div>
 
+            @php
+                $unreadInquiriesNavCount = \App\Models\ContactMessage::safeCountUnread();
+                $catalogOpen = request()->routeIs('admin.products.*');
+                $fulfillmentOpen = request()->routeIs('admin.orders.*', 'admin.customers.*', 'admin.messages.*', 'admin.payments.*');
+                $marketingOpen = request()->routeIs('admin.promotions.*', 'admin.reviews.*', 'admin.content.*');
+                $analyticsOpen = request()->routeIs('admin.reports.*');
+                $systemOpen = request()->routeIs('admin.account.*', 'admin.settings.*');
+            @endphp
+
             <ul class="sidebar-nav">
                 <!-- 1. DASHBOARD -->
                 <li>
@@ -1274,211 +1358,222 @@
                     </a>
                 </li>
 
-                <!-- 2. PRODUCT MANAGEMENT -->
-                <li class="nav-label">Catalog & Inventory</li>
-                <li>
-                    <a href="{{ route('admin.products.index') }}" class="sidebar-link {{ request()->routeIs('admin.products.index') ? 'active' : '' }}">
-                        <span class="link-left">
-                            <span class="nav-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path>
-                                </svg>
-                            </span>
-                            <span>All Products</span>
-                        </span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('admin.products.create') }}" class="sidebar-link {{ request()->routeIs('admin.products.create') ? 'active' : '' }}">
-                        <span class="link-left">
-                            <span class="nav-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="9"></circle>
-                                    <line x1="12" y1="8" x2="12" y2="16"></line>
-                                    <line x1="8" y1="12" x2="16" y2="12"></line>
-                                </svg>
-                            </span>
-                            <span>Add Product</span>
-                        </span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('admin.products.inventory') }}" class="sidebar-link {{ request()->routeIs('admin.products.inventory') ? 'active' : '' }}">
-                        <span class="link-left">
-                            <span class="nav-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
-                                    <path d="m3.3 7 8.7 5 8.7-5"></path>
-                                    <path d="M12 22V12"></path>
-                                </svg>
-                            </span>
-                            <span>Inventory / Stock</span>
-                        </span>
-                    </a>
-                </li>
-
-                <!-- 3. ORDER MANAGEMENT -->
-                <li class="nav-label">Fulfillment</li>
-                <li>
-                    <a href="{{ route('admin.orders.index') }}" class="sidebar-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">
-                        <span class="link-left">
-                            <span class="nav-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                                    <path d="M16 10a4 4 0 0 1-8 0"></path>
-                                </svg>
-                            </span>
-                            <span>Order Management</span>
-                        </span>
-                    </a>
+                <!-- 2. CATALOG & INVENTORY -->
+                <li class="nav-group {{ $catalogOpen ? 'is-open' : '' }}">
+                    <button type="button" class="nav-group-toggle" onclick="toggleNavGroup(this)" aria-expanded="{{ $catalogOpen ? 'true' : 'false' }}">
+                        <span class="nav-group-title-wrap">Catalog &amp; Inventory</span>
+                        <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-group-items">
+                        <div class="nav-group-inner">
+                            <a href="{{ route('admin.products.index') }}" class="sidebar-link {{ request()->routeIs('admin.products.index') ? 'active' : '' }}">
+                                <span class="link-left">
+                                    <span class="nav-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path>
+                                        </svg>
+                                    </span>
+                                    <span>All Products</span>
+                                </span>
+                            </a>
+                            <a href="{{ route('admin.products.create') }}" class="sidebar-link {{ request()->routeIs('admin.products.create') ? 'active' : '' }}">
+                                <span class="link-left">
+                                    <span class="nav-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <circle cx="12" cy="12" r="9"></circle>
+                                            <line x1="12" y1="8" x2="12" y2="16"></line>
+                                            <line x1="8" y1="12" x2="16" y2="12"></line>
+                                        </svg>
+                                    </span>
+                                    <span>Add Product</span>
+                                </span>
+                            </a>
+                            <a href="{{ route('admin.products.inventory') }}" class="sidebar-link {{ request()->routeIs('admin.products.inventory') ? 'active' : '' }}">
+                                <span class="link-left">
+                                    <span class="nav-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+                                            <path d="m3.3 7 8.7 5 8.7-5"></path>
+                                            <path d="M12 22V12"></path>
+                                        </svg>
+                                    </span>
+                                    <span>Inventory / Stock</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
                 </li>
 
-                <!-- 4. CUSTOMER MANAGEMENT -->
-                <li>
-                    <a href="{{ route('admin.customers.index') }}" class="sidebar-link {{ request()->routeIs('admin.customers.*') ? 'active' : '' }}">
-                        <span class="link-left">
-                            <span class="nav-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                    <circle cx="9" cy="7" r="4"></circle>
-                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                                </svg>
-                            </span>
-                            <span>Customer Management</span>
+                <!-- 3. FULFILLMENT -->
+                <li class="nav-group {{ $fulfillmentOpen ? 'is-open' : '' }}">
+                    <button type="button" class="nav-group-toggle" onclick="toggleNavGroup(this)" aria-expanded="{{ $fulfillmentOpen ? 'true' : 'false' }}">
+                        <span class="nav-group-title-wrap">
+                            <span>Fulfillment</span>
+                            @if ($unreadInquiriesNavCount > 0)
+                                <span class="nav-pill" style="background:#f1f5f9; color:#0f172a; border:1px solid #e2e8f0; font-weight:700; font-size:0.65rem; padding:1px 6px;">{{ $unreadInquiriesNavCount }}</span>
+                            @endif
                         </span>
-                    </a>
+                        <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-group-items">
+                        <div class="nav-group-inner">
+                            <a href="{{ route('admin.orders.index') }}" class="sidebar-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">
+                                <span class="link-left">
+                                    <span class="nav-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                                        </svg>
+                                    </span>
+                                    <span>Order Management</span>
+                                </span>
+                            </a>
+                            <a href="{{ route('admin.customers.index') }}" class="sidebar-link {{ request()->routeIs('admin.customers.*') ? 'active' : '' }}">
+                                <span class="link-left">
+                                    <span class="nav-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="9" cy="7" r="4"></circle>
+                                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                        </svg>
+                                    </span>
+                                    <span>Customer Management</span>
+                                </span>
+                            </a>
+                            <a href="{{ route('admin.messages.index') }}" class="sidebar-link {{ request()->routeIs('admin.messages.*') ? 'active' : '' }}" title="Customer Inquiries & Messages">
+                                <span class="link-left">
+                                    <span class="nav-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                        </svg>
+                                    </span>
+                                    <span>Customer Inquiries</span>
+                                </span>
+                                @if ($unreadInquiriesNavCount > 0)
+                                    <span class="nav-pill" style="background:#f1f5f9; color:#0f172a; border:1px solid #e2e8f0; font-weight:700;">{{ $unreadInquiriesNavCount }}</span>
+                                @endif
+                            </a>
+                            <a href="{{ route('admin.payments.index') }}" class="sidebar-link {{ request()->routeIs('admin.payments.*') ? 'active' : '' }}">
+                                <span class="link-left">
+                                    <span class="nav-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                                            <line x1="2" y1="10" x2="22" y2="10"></line>
+                                            <circle cx="7" cy="15" r="1.2" fill="currentColor"></circle>
+                                            <line x1="12" y1="15" x2="16" y2="15"></line>
+                                        </svg>
+                                    </span>
+                                    <span>Payment Management</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
                 </li>
 
-                <!-- CUSTOMER INQUIRIES & MESSAGES -->
-                @php
-                    $unreadInquiriesNavCount = \App\Models\ContactMessage::safeCountUnread();
-                @endphp
-                <li>
-                    <a href="{{ route('admin.messages.index') }}" class="sidebar-link {{ request()->routeIs('admin.messages.*') ? 'active' : '' }}" title="Customer Inquiries & Messages">
-                        <span class="link-left">
-                            <span class="nav-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                                </svg>
-                            </span>
-                            <span>Customer Inquiries</span>
-                        </span>
-                        @if ($unreadInquiriesNavCount > 0)
-                            <span class="nav-pill" style="background:#f1f5f9; color:#0f172a; border:1px solid #e2e8f0; font-weight:700;">{{ $unreadInquiriesNavCount }}</span>
-                        @endif
-                    </a>
+                <!-- 4. MARKETING -->
+                <li class="nav-group {{ $marketingOpen ? 'is-open' : '' }}">
+                    <button type="button" class="nav-group-toggle" onclick="toggleNavGroup(this)" aria-expanded="{{ $marketingOpen ? 'true' : 'false' }}">
+                        <span class="nav-group-title-wrap">Marketing</span>
+                        <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-group-items">
+                        <div class="nav-group-inner">
+                            <a href="{{ route('admin.promotions.index') }}" class="sidebar-link {{ request()->routeIs('admin.promotions.*') ? 'active' : '' }}">
+                                <span class="link-left">
+                                    <span class="nav-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                                            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                                        </svg>
+                                    </span>
+                                    <span>Promotion / Discount</span>
+                                </span>
+                            </a>
+                            <a href="{{ route('admin.reviews.index') }}" class="sidebar-link {{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}">
+                                <span class="link-left">
+                                    <span class="nav-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                        </svg>
+                                    </span>
+                                    <span>Review Management</span>
+                                </span>
+                            </a>
+                            <a href="{{ route('admin.content.index') }}" class="sidebar-link {{ request()->routeIs('admin.content.*') ? 'active' : '' }}">
+                                <span class="link-left">
+                                    <span class="nav-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                            <polyline points="21 15 16 10 5 21"></polyline>
+                                        </svg>
+                                    </span>
+                                    <span>Content Management</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
                 </li>
 
-                <!-- 5. PAYMENT MANAGEMENT -->
-                <li>
-                    <a href="{{ route('admin.payments.index') }}" class="sidebar-link {{ request()->routeIs('admin.payments.*') ? 'active' : '' }}">
-                        <span class="link-left">
-                            <span class="nav-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <rect x="2" y="5" width="20" height="14" rx="2"></rect>
-                                    <line x1="2" y1="10" x2="22" y2="10"></line>
-                                    <circle cx="7" cy="15" r="1.2" fill="currentColor"></circle>
-                                    <line x1="12" y1="15" x2="16" y2="15"></line>
-                                </svg>
-                            </span>
-                            <span>Payment Management</span>
-                        </span>
-                    </a>
+                <!-- 5. ANALYTICS -->
+                <li class="nav-group {{ $analyticsOpen ? 'is-open' : '' }}">
+                    <button type="button" class="nav-group-toggle" onclick="toggleNavGroup(this)" aria-expanded="{{ $analyticsOpen ? 'true' : 'false' }}">
+                        <span class="nav-group-title-wrap">Analytics</span>
+                        <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-group-items">
+                        <div class="nav-group-inner">
+                            <a href="{{ route('admin.reports.index') }}" class="sidebar-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">
+                                <span class="link-left">
+                                    <span class="nav-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                                            <line x1="2" y1="20" x2="22" y2="20"></line>
+                                        </svg>
+                                    </span>
+                                    <span>Reports &amp; Sales</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
                 </li>
 
-                <!-- 6. PROMOTION / DISCOUNT -->
-                <li class="nav-label">Marketing</li>
-                <li>
-                    <a href="{{ route('admin.promotions.index') }}" class="sidebar-link {{ request()->routeIs('admin.promotions.*') ? 'active' : '' }}">
-                        <span class="link-left">
-                            <span class="nav-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
-                                    <line x1="7" y1="7" x2="7.01" y2="7"></line>
-                                </svg>
-                            </span>
-                            <span>Promotion / Discount</span>
-                        </span>
-                    </a>
-                </li>
-
-                <!-- 7. REVIEW MANAGEMENT -->
-                <li>
-                    <a href="{{ route('admin.reviews.index') }}" class="sidebar-link {{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}">
-                        <span class="link-left">
-                            <span class="nav-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                                </svg>
-                            </span>
-                            <span>Review Management</span>
-                        </span>
-                    </a>
-                </li>
-
-                <!-- 8. CONTENT MANAGEMENT -->
-                <li>
-                    <a href="{{ route('admin.content.index') }}" class="sidebar-link {{ request()->routeIs('admin.content.*') ? 'active' : '' }}">
-                        <span class="link-left">
-                            <span class="nav-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                                    <polyline points="21 15 16 10 5 21"></polyline>
-                                </svg>
-                            </span>
-                            <span>Content Management</span>
-                        </span>
-                    </a>
-                </li>
-
-                <!-- 9. REPORTS -->
-                <li class="nav-label">Analytics</li>
-                <li>
-                    <a href="{{ route('admin.reports.index') }}" class="sidebar-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">
-                        <span class="link-left">
-                            <span class="nav-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <line x1="18" y1="20" x2="18" y2="10"></line>
-                                    <line x1="12" y1="20" x2="12" y2="4"></line>
-                                    <line x1="6" y1="20" x2="6" y2="14"></line>
-                                    <line x1="2" y1="20" x2="22" y2="20"></line>
-                                </svg>
-                            </span>
-                            <span>Reports & Sales</span>
-                        </span>
-                    </a>
-                </li>
-
-                <!-- 10. ADMIN ACCOUNT & 11. SETTINGS -->
-                <li class="nav-label">System</li>
-                <li>
-                    <a href="{{ route('admin.account.profile') }}" class="sidebar-link {{ request()->routeIs('admin.account.*') ? 'active' : '' }}">
-                        <span class="link-left">
-                            <span class="nav-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                    <circle cx="12" cy="7" r="4"></circle>
-                                </svg>
-                            </span>
-                            <span>Admin Account</span>
-                        </span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('admin.settings.index') }}" class="sidebar-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
-                        <span class="link-left">
-                            <span class="nav-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="3"></circle>
-                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                                </svg>
-                            </span>
-                            <span>Settings</span>
-                        </span>
-                    </a>
+                <!-- 6. SYSTEM -->
+                <li class="nav-group {{ $systemOpen ? 'is-open' : '' }}">
+                    <button type="button" class="nav-group-toggle" onclick="toggleNavGroup(this)" aria-expanded="{{ $systemOpen ? 'true' : 'false' }}">
+                        <span class="nav-group-title-wrap">System</span>
+                        <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-group-items">
+                        <div class="nav-group-inner">
+                            <a href="{{ route('admin.account.profile') }}" class="sidebar-link {{ request()->routeIs('admin.account.*') ? 'active' : '' }}">
+                                <span class="link-left">
+                                    <span class="nav-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="12" cy="7" r="4"></circle>
+                                        </svg>
+                                    </span>
+                                    <span>Admin Account</span>
+                                </span>
+                            </a>
+                            <a href="{{ route('admin.settings.index') }}" class="sidebar-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
+                                <span class="link-left">
+                                    <span class="nav-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                        </svg>
+                                    </span>
+                                    <span>Settings</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
                 </li>
             </ul>
 
@@ -1915,6 +2010,14 @@
 
             initFormConfirmInterceptors();
         });
+
+        function toggleNavGroup(btn) {
+            const group = btn.closest('.nav-group');
+            if (!group) return;
+            const willOpen = !group.classList.contains('is-open');
+            group.classList.toggle('is-open', willOpen);
+            btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        }
     </script>
 
     @yield('scripts')
