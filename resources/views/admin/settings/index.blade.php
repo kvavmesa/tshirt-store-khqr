@@ -15,8 +15,8 @@
         background: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 12px;
-        padding: 20px 24px;
-        margin-bottom: 20px;
+        padding: 16px 22px;
+        margin-bottom: 14px;
         position: relative;
         overflow: hidden;
     }
@@ -87,8 +87,8 @@
         display: flex;
         gap: 8px;
         overflow-x: auto;
-        padding-bottom: 8px;
-        margin-bottom: 20px;
+        padding-bottom: 10px;
+        margin-bottom: 16px;
         border-bottom: 1px solid #e2e8f0;
     }
 
@@ -129,9 +129,229 @@
     .settings-content-wrap {
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-radius: var(--radius-lg);
-        padding: 34px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 6px 16px rgba(0, 0, 0, 0.03);
+        border-radius: 12px;
+        padding: 26px 28px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    /* Clean SaaS Payment Configuration Layout */
+    .pay-panel {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .pay-panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding: 16px 22px;
+        background: #f8fafc;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .pay-panel-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .pay-khqr-badge {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: #0f172a;
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 0.72rem;
+        letter-spacing: 0.6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .pay-panel-title-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .pay-panel-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 0;
+    }
+
+    .pay-pill-live {
+        background: #ecfdf5;
+        color: #15803d;
+        border: 1px solid #bbf7d0;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 2px 9px;
+        border-radius: 9999px;
+    }
+
+    .pay-panel-sub {
+        font-size: 0.81rem;
+        color: #64748b;
+        margin-top: 2px;
+        display: block;
+    }
+
+    .pay-panel-body {
+        padding: 20px 22px;
+    }
+
+    .pay-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 20px;
+        margin-bottom: 16px;
+    }
+
+    .pay-field-label {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 6px;
+    }
+
+    .pay-field-hint {
+        font-size: 0.74rem;
+        font-weight: 500;
+        color: #64748b;
+    }
+
+    .pay-input {
+        width: 100%;
+        height: 40px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 0 12px;
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: #0f172a !important;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .pay-input:focus {
+        border-color: #0f172a;
+        box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .pay-token-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .pay-token-btn {
+        height: 40px;
+        padding: 0 14px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #334155;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pay-token-btn:hover {
+        background: #f1f5f9;
+        border-color: #94a3b8;
+    }
+
+    .pay-panel-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px 22px;
+        background: #f8fafc;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .pay-test-btn {
+        height: 36px;
+        padding: 0 16px;
+        border-radius: 8px;
+        border: 1px solid #0f172a;
+        background: #0f172a;
+        color: #ffffff;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s ease;
+    }
+
+    .pay-test-btn:hover {
+        background: #1e293b;
+    }
+
+    .pay-methods-group {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .pay-methods-head {
+        padding: 14px 20px;
+        background: #f8fafc;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .pay-method-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 20px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .pay-method-row:last-child {
+        border-bottom: none;
+    }
+
+    .pay-vat-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 16px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+        .pay-grid-2 {
+            grid-template-columns: 1fr;
+        }
     }
 
     .bento-split-grid {
@@ -416,7 +636,7 @@
 @endsection
 
 @section('content')
-<div style="max-width:1080px; margin:0 auto;">
+<div style="width:100%;">
 
     <!-- 1. HERO BANNER OVERVIEW -->
     <div class="settings-hero-banner">
@@ -696,175 +916,174 @@
                  2. PAYMENT & QR GATEWAYS (Featured KHQR)
                  ============================================================ --}}
             @if ($group === 'payment')
-                <div class="section-headline">
+                <div class="section-headline" style="margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid #f1f5f9;">
                     <div>
-                        <div class="section-title">
-                            <span>💳</span>
-                            <span>Payment Gateways & QR Configuration</span>
+                        <div class="section-title" style="font-size:1.15rem; font-weight:700;">
+                            <span>Payment Gateways &amp; Bakong KHQR</span>
                         </div>
-                        <div class="section-desc">
-                            Configure customer checkout payment methods, Bakong Open API (KHQR), and VAT sales tax rates.
+                        <div class="section-desc" style="font-size:0.84rem; margin-top:2px;">
+                            Manage dynamic Bakong Open API payments, alternative checkout methods, and VAT tax rate.
                         </div>
                     </div>
-                    <a href="{{ route('checkout.index') }}" target="_blank" style="font-size:0.85rem; padding:8px 18px; display:inline-flex; align-items:center; gap:8px; color:#4f46e5; background:#ffffff; border:1.5px solid #c7d2fe; border-radius:var(--radius-full); font-weight:750; box-shadow:0 1px 2px rgba(0,0,0,0.04); text-decoration:none; transition:all 0.2s ease;">
-                        <span>Test Checkout ↗</span>
+                    <a href="{{ route('checkout.index') }}" target="_blank" style="height:36px; padding:0 14px; display:inline-flex; align-items:center; gap:6px; color:#0f172a; background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; font-size:0.82rem; font-weight:600; text-decoration:none;">
+                        <span>Test Checkout</span>
+                        <span>↗</span>
                     </a>
                 </div>
 
                 <!-- REAL-TIME BAKONG KHQR (NBC OPEN API AUTO-VERIFY) -->
-                <div style="background:linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%); border:1.5px solid #bae6fd; border-radius:var(--radius-lg); padding:26px; margin-bottom:26px; box-shadow:0 4px 18px rgba(2,132,199,0.06);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:14px;">
-                        <div style="display:flex; align-items:center; gap:14px;">
-                            <div style="width:46px; height:46px; border-radius:12px; background:linear-gradient(135deg, #e11d48, #9f1239); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:0.85rem; letter-spacing:0.5px; box-shadow:0 4px 14px rgba(225,29,72,0.3); flex-shrink:0;">
-                                KHQR
-                            </div>
+                <div class="pay-panel">
+                    <div class="pay-panel-header">
+                        <div class="pay-panel-brand">
+                            <div class="pay-khqr-badge">KHQR</div>
                             <div>
-                                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                                    <h4 style="font-size:1.15rem; font-weight:850; color:#0f172a; margin:0;">
-                                        Bakong Open API — Real-Time Auto-Verify KHQR
-                                    </h4>
-                                    <span style="background:#dcfce7; color:#15803d; font-size:0.72rem; font-weight:800; padding:3px 10px; border-radius:9999px; border:1px solid #bbf7d0;">
-                                        Dynamic QR + Instant Check
-                                    </span>
+                                <div class="pay-panel-title-row">
+                                    <h4 class="pay-panel-title">Bakong Open API (Auto-Verify KHQR)</h4>
+                                    <span class="pay-pill-live">Dynamic QR</span>
                                 </div>
-                                <span style="font-size:0.85rem; color:#475569; font-weight:500; margin-top:3px; display:block;">
-                                    បង្កើត Dynamic KHQR ជាប់ចំនួនទឹកប្រាក់ស្វ័យប្រវត្តិ និងផ្ទៀងផ្ទាត់ការបង់ប្រាក់ភ្លាមៗតាម Token ធនាគារជាតិ (NBC) — រក្សាទុកក្នុង Database (មិនបាច់ចូល Render ឬដាក់ក្នុង GitHub ទេ)។
-                                </span>
+                                <span class="pay-panel-sub">Generates exact-amount KHQR codes and verifies payments via NBC Open API.</span>
                             </div>
                         </div>
 
                         <div style="display:flex; align-items:center; gap:10px;">
-                            <label style="font-size:0.82rem; font-weight:800; color:#334155; text-transform:uppercase; letter-spacing:0.5px;">Bakong Auto-Verify:</label>
-                            <select name="bakong_enabled" id="bakongEnabledSelect" class="status-select-pill" style="min-width:160px;">
-                                <option value="1" {{ ($settings['bakong_enabled'] ?? '0') == '1' ? 'selected' : '' }}>Enabled (Live Dynamic QR)</option>
-                                <option value="0" {{ ($settings['bakong_enabled'] ?? '0') == '0' ? 'selected' : '' }}>Disabled (Use Static QR)</option>
+                            <label for="bakongEnabledSelect" style="font-size:0.78rem; font-weight:600; color:#475569;">Status</label>
+                            <select name="bakong_enabled" id="bakongEnabledSelect" class="status-select-pill" style="min-width:170px; height:36px; padding:0 12px; font-size:0.83rem;">
+                                <option value="1" {{ ($settings['bakong_enabled'] ?? '0') == '1' ? 'selected' : '' }}>Enabled (Dynamic QR)</option>
+                                <option value="0" {{ ($settings['bakong_enabled'] ?? '0') == '0' ? 'selected' : '' }}>Disabled</option>
                             </select>
                         </div>
                     </div>
 
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
-                        <div>
-                            <label class="form-group-label" style="font-size:0.86rem; font-weight:800; color:#0f172a;">Bakong Account ID * <span style="color:#64748b; font-weight:600; font-size:0.78rem;">(e.g. yourname@aba, yourname@aclb)</span></label>
-                            <input type="text" name="bakong_account_id" id="bakongAccountIdInput" class="settings-input-control" style="padding-left:14px; font-weight:700;" value="{{ old('bakong_account_id', $settings['bakong_account_id'] ?? '') }}" placeholder="e.g. sokha_shop@aclb">
+                    <div class="pay-panel-body">
+                        <div class="pay-grid-2">
+                            <div>
+                                <label class="pay-field-label" for="bakongAccountIdInput">
+                                    <span>Bakong Account ID *</span>
+                                    <span class="pay-field-hint">e.g. name@aba, name@aclb</span>
+                                </label>
+                                <input type="text" name="bakong_account_id" id="bakongAccountIdInput" class="pay-input" value="{{ old('bakong_account_id', $settings['bakong_account_id'] ?? '') }}" placeholder="yourname@aclb">
+                            </div>
+
+                            <div>
+                                <label class="pay-field-label" for="bakongEnvSelect">
+                                    <span>Environment</span>
+                                </label>
+                                <select name="bakong_environment" id="bakongEnvSelect" class="pay-input">
+                                    <option value="production" {{ ($settings['bakong_environment'] ?? 'production') === 'production' ? 'selected' : '' }}>Production (api-bakong.nbc.gov.kh)</option>
+                                    <option value="sit" {{ ($settings['bakong_environment'] ?? 'production') === 'sit' ? 'selected' : '' }}>Sandbox / SIT (sit-api-bakong.nbc.gov.kh)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="pay-field-label" for="bakongAccountTypeSelect">
+                                    <span>Account Type</span>
+                                </label>
+                                <select name="bakong_account_type" id="bakongAccountTypeSelect" class="pay-input" onchange="toggleBakongMerchantFields()">
+                                    <option value="individual" {{ ($settings['bakong_account_type'] ?? 'individual') === 'individual' ? 'selected' : '' }}>Individual Account</option>
+                                    <option value="merchant" {{ ($settings['bakong_account_type'] ?? 'individual') === 'merchant' ? 'selected' : '' }}>Merchant Account</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="pay-field-label" for="bakongMerchantNameInput">
+                                    <span>Merchant / Store Name</span>
+                                    <span class="pay-field-hint">Max 25 chars</span>
+                                </label>
+                                <input type="text" name="bakong_merchant_name" id="bakongMerchantNameInput" class="pay-input" value="{{ old('bakong_merchant_name', $settings['bakong_merchant_name'] ?? 'T-SHIRT ONLINE') }}" maxlength="25" placeholder="T-SHIRT ONLINE">
+                            </div>
                         </div>
 
-                        <div>
-                            <label class="form-group-label" style="font-size:0.86rem; font-weight:800; color:#0f172a;">Bakong Environment</label>
-                            <select name="bakong_environment" id="bakongEnvSelect" class="settings-input-control" style="padding-left:14px; font-weight:700;">
-                                <option value="production" {{ ($settings['bakong_environment'] ?? 'production') === 'production' ? 'selected' : '' }}>Production (api-bakong.nbc.gov.kh)</option>
-                                <option value="sit" {{ ($settings['bakong_environment'] ?? 'production') === 'sit' ? 'selected' : '' }}>Sandbox / SIT (sit-api-bakong.nbc.gov.kh)</option>
-                            </select>
+                        <div id="bakongMerchantOnlyFields" style="display:{{ ($settings['bakong_account_type'] ?? 'individual') === 'merchant' ? 'grid' : 'none' }}; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px 20px; margin-bottom:16px; padding:14px 16px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
+                            <div>
+                                <label class="pay-field-label" for="bakongMerchantIdInput"><span>Merchant ID</span></label>
+                                <input type="text" name="bakong_merchant_id" id="bakongMerchantIdInput" class="pay-input" value="{{ old('bakong_merchant_id', $settings['bakong_merchant_id'] ?? '') }}" placeholder="e.g. 123456">
+                            </div>
+                            <div>
+                                <label class="pay-field-label" for="bakongAcquiringBankInput"><span>Acquiring Bank</span></label>
+                                <input type="text" name="bakong_acquiring_bank" id="bakongAcquiringBankInput" class="pay-input" value="{{ old('bakong_acquiring_bank', $settings['bakong_acquiring_bank'] ?? '') }}" placeholder="e.g. ABA Bank / ACLEDA">
+                            </div>
                         </div>
+
+                        <div class="pay-grid-2">
+                            <div>
+                                <label class="pay-field-label" for="bakongMerchantCityInput">
+                                    <span>Merchant City</span>
+                                </label>
+                                <input type="text" name="bakong_merchant_city" id="bakongMerchantCityInput" class="pay-input" value="{{ old('bakong_merchant_city', $settings['bakong_merchant_city'] ?? 'PHNOM PENH') }}" maxlength="15" placeholder="Phnom Penh">
+                            </div>
+
+                            <div>
+                                <label class="pay-field-label" for="bakongCurrencySelect">
+                                    <span>QR Currency</span>
+                                </label>
+                                <select name="bakong_currency" id="bakongCurrencySelect" class="pay-input">
+                                    <option value="USD" {{ ($settings['bakong_currency'] ?? 'USD') === 'USD' ? 'selected' : '' }}>USD ($) — US Dollar</option>
+                                    <option value="KHR" {{ ($settings['bakong_currency'] ?? 'USD') === 'KHR' ? 'selected' : '' }}>KHR (៛) — Cambodian Riel</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="pay-field-label" for="bakongRateInput">
+                                    <span>USD → KHR Exchange Rate</span>
+                                </label>
+                                <input type="number" step="1" name="bakong_exchange_rate" id="bakongRateInput" class="pay-input" value="{{ old('bakong_exchange_rate', $settings['bakong_exchange_rate'] ?? '4100') }}" placeholder="4100">
+                            </div>
+
+                            <div>
+                                <label class="pay-field-label" for="bakongTokenInput">
+                                    <span>Bakong API Token (Bearer JWT) *</span>
+                                    <span class="pay-field-hint">Saved in database</span>
+                                </label>
+                                <div class="pay-token-row">
+                                    <input type="password" name="bakong_token" id="bakongTokenInput" class="pay-input" style="font-family:'JetBrains Mono', monospace; font-size:0.82rem; flex:1;" value="{{ old('bakong_token', $settings['bakong_token'] ?? '') }}" placeholder="eyJhbGciOi...">
+                                    <button type="button" onclick="toggleBakongTokenVisibility()" id="toggleTokenBtn" class="pay-token-btn">Show</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="bakongTestResult" style="display:none; margin-top:12px; padding:12px 14px; border-radius:8px; font-size:0.84rem; font-weight:500;"></div>
                     </div>
 
-                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:16px;">
-                        <div>
-                            <label class="form-group-label" style="font-size:0.86rem; font-weight:800; color:#0f172a;">Account Type</label>
-                            <select name="bakong_account_type" id="bakongAccountTypeSelect" class="settings-input-control" style="padding-left:14px; font-weight:700;" onchange="toggleBakongMerchantFields()">
-                                <option value="individual" {{ ($settings['bakong_account_type'] ?? 'individual') === 'individual' ? 'selected' : '' }}>Individual Account</option>
-                                <option value="merchant" {{ ($settings['bakong_account_type'] ?? 'individual') === 'merchant' ? 'selected' : '' }}>Merchant Account</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="form-group-label" style="font-size:0.86rem; font-weight:800; color:#0f172a;">Merchant / Store Name (English)</label>
-                            <input type="text" name="bakong_merchant_name" id="bakongMerchantNameInput" class="settings-input-control" style="padding-left:14px; font-weight:700;" value="{{ old('bakong_merchant_name', $settings['bakong_merchant_name'] ?? 'T-SHIRT ONLINE') }}" maxlength="25" placeholder="Max 25 chars (e.g. T-SHIRT ONLINE)">
-                        </div>
-
-                        <div>
-                            <label class="form-group-label" style="font-size:0.86rem; font-weight:800; color:#0f172a;">Merchant City</label>
-                            <input type="text" name="bakong_merchant_city" id="bakongMerchantCityInput" class="settings-input-control" style="padding-left:14px; font-weight:700;" value="{{ old('bakong_merchant_city', $settings['bakong_merchant_city'] ?? 'PHNOM PENH') }}" maxlength="15" placeholder="PHNOM PENH">
-                        </div>
-                    </div>
-
-                    <div id="bakongMerchantOnlyFields" style="display:{{ ($settings['bakong_account_type'] ?? 'individual') === 'merchant' ? 'grid' : 'none' }}; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; padding:14px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px;">
-                        <div>
-                            <label class="form-group-label" style="font-size:0.84rem; font-weight:800; color:#0f172a;">Merchant ID (ពីធនាគារ)</label>
-                            <input type="text" name="bakong_merchant_id" id="bakongMerchantIdInput" class="settings-input-control" style="padding-left:14px; font-weight:700;" value="{{ old('bakong_merchant_id', $settings['bakong_merchant_id'] ?? '') }}" placeholder="e.g. 123456">
-                        </div>
-                        <div>
-                            <label class="form-group-label" style="font-size:0.84rem; font-weight:800; color:#0f172a;">Acquiring Bank (ឈ្មោះធនាគារ)</label>
-                            <input type="text" name="bakong_acquiring_bank" id="bakongAcquiringBankInput" class="settings-input-control" style="padding-left:14px; font-weight:700;" value="{{ old('bakong_acquiring_bank', $settings['bakong_acquiring_bank'] ?? '') }}" placeholder="e.g. ABA Bank / ACLEDA">
-                        </div>
-                    </div>
-
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
-                        <div>
-                            <label class="form-group-label" style="font-size:0.86rem; font-weight:800; color:#0f172a;">QR Currency (រូបិយប័ណ្ណទទួលប្រាក់)</label>
-                            <select name="bakong_currency" id="bakongCurrencySelect" class="settings-input-control" style="padding-left:14px; font-weight:700;">
-                                <option value="USD" {{ ($settings['bakong_currency'] ?? 'USD') === 'USD' ? 'selected' : '' }}>USD ($) — ដុល្លារអាមេរិក</option>
-                                <option value="KHR" {{ ($settings['bakong_currency'] ?? 'USD') === 'KHR' ? 'selected' : '' }}>KHR (៛) — ប្រាក់រៀលខ្មែរ</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="form-group-label" style="font-size:0.86rem; font-weight:800; color:#0f172a;">USD → KHR Exchange Rate</label>
-                            <input type="number" step="1" name="bakong_exchange_rate" id="bakongRateInput" class="settings-input-control" style="padding-left:14px; font-weight:700;" value="{{ old('bakong_exchange_rate', $settings['bakong_exchange_rate'] ?? '4100') }}" placeholder="4100">
-                        </div>
-                    </div>
-
-                    <div style="margin-bottom:18px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                            <label class="form-group-label" style="font-size:0.86rem; font-weight:800; color:#0f172a; margin:0;">
-                                Bakong Open API Token (Bearer JWT) *
-                            </label>
-                            <span style="font-size:0.74rem; color:#0369a1; font-weight:700;">🔒 Stored securely in DB (site_settings)</span>
-                        </div>
-                        <div style="display:flex; gap:10px; align-items:center;">
-                            <input type="password" name="bakong_token" id="bakongTokenInput" class="settings-input-control" style="padding-left:14px; font-family:'JetBrains Mono', monospace; font-size:0.85rem; flex:1;" value="{{ old('bakong_token', $settings['bakong_token'] ?? '') }}" placeholder="Paste your real Bakong Token here (eyJhbGciOi...)">
-                            <button type="button" onclick="toggleBakongTokenVisibility()" id="toggleTokenBtn" style="padding:10px 16px; border-radius:10px; border:1.5px solid #cbd5e1; background:#ffffff; color:#334155; font-weight:750; font-size:0.82rem; cursor:pointer; white-space:nowrap;">
-                                👁 Show
-                            </button>
-                        </div>
-                    </div>
-
-                    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:14px 16px; background:#ffffff; border:1px solid #bae6fd; border-radius:12px;">
-                        <div style="font-size:0.82rem; color:#334155; font-weight:600;">
-                            💡 បន្ទាប់ពីបំពេញ Token និង Account ID សូមចុចតេស្តខាងស្តាំ ឬចុច Save Settings ខាងក្រោម។
-                        </div>
-                        <button type="button" onclick="testBakongConnection()" id="testBakongBtn" style="padding:9px 18px; border-radius:9999px; border:none; background:linear-gradient(135deg, #0284c7, #2563eb); color:#ffffff; font-weight:800; font-size:0.84rem; cursor:pointer; box-shadow:0 4px 12px rgba(37,99,235,0.25);">
-                            ⚡ Test Bakong Connection & Preview QR
+                    <div class="pay-panel-footer">
+                        <span style="font-size:0.8rem; color:#64748b;">Verify your Bakong Token &amp; Account ID before saving changes.</span>
+                        <button type="button" onclick="testBakongConnection()" id="testBakongBtn" class="pay-test-btn">
+                            Test Connection &amp; Preview QR
                         </button>
                     </div>
-
-                    <div id="bakongTestResult" style="display:none; margin-top:14px; padding:14px 16px; border-radius:12px; font-size:0.86rem; font-weight:650;"></div>
                 </div>
 
                 <!-- OTHER GATEWAYS -->
-                <div style="margin-bottom:26px;">
-                    <h4 style="font-size:1.05rem; font-weight:850; color:#0f172a; margin-bottom:14px; display:flex; align-items:center; gap:8px;">
-                        <span>⚡</span>
-                        <span>Additional Payment Methods</span>
-                    </h4>
+                <div class="pay-methods-group">
+                    <div class="pay-methods-head">Additional Payment Methods</div>
 
-                    <div class="toggle-option-card">
+                    <div class="pay-method-row">
                         <div>
-                            <div class="toggle-info-title">💳 Stripe Credit & Debit Card Checkout</div>
-                            <div class="toggle-info-desc">Accept Visa, MasterCard, and American Express with instant validation.</div>
+                            <div class="toggle-info-title" style="font-size:0.9rem; font-weight:600;">Stripe Credit &amp; Debit Cards</div>
+                            <div class="toggle-info-desc" style="font-size:0.81rem;">Accept Visa, MasterCard, and American Express at checkout.</div>
                         </div>
-                        <select name="enable_stripe" class="status-select-pill" style="min-width:120px;">
+                        <select name="enable_stripe" class="status-select-pill" style="min-width:120px; height:36px; padding:0 12px; font-size:0.83rem;">
                             <option value="1" {{ $settings['enable_stripe'] == '1' ? 'selected' : '' }}>Enabled</option>
                             <option value="0" {{ $settings['enable_stripe'] == '0' ? 'selected' : '' }}>Disabled</option>
                         </select>
                     </div>
 
-                    <div class="toggle-option-card">
+                    <div class="pay-method-row">
                         <div>
-                            <div class="toggle-info-title">🅿️ PayPal Express Checkout</div>
-                            <div class="toggle-info-desc">Allow customers to pay through their PayPal balance or linked cards.</div>
+                            <div class="toggle-info-title" style="font-size:0.9rem; font-weight:600;">PayPal Express Checkout</div>
+                            <div class="toggle-info-desc" style="font-size:0.81rem;">Allow customers to pay with their PayPal balance or linked cards.</div>
                         </div>
-                        <select name="enable_paypal" class="status-select-pill" style="min-width:120px;">
+                        <select name="enable_paypal" class="status-select-pill" style="min-width:120px; height:36px; padding:0 12px; font-size:0.83rem;">
                             <option value="1" {{ $settings['enable_paypal'] == '1' ? 'selected' : '' }}>Enabled</option>
                             <option value="0" {{ $settings['enable_paypal'] == '0' ? 'selected' : '' }}>Disabled</option>
                         </select>
                     </div>
 
-                    <div class="toggle-option-card">
+                    <div class="pay-method-row">
                         <div>
-                            <div class="toggle-info-title">💵 Cash on Delivery (COD)</div>
-                            <div class="toggle-info-desc">Permit buyers to settle balance upon postal receipt.</div>
+                            <div class="toggle-info-title" style="font-size:0.9rem; font-weight:600;">Cash on Delivery (COD)</div>
+                            <div class="toggle-info-desc" style="font-size:0.81rem;">Allow customers to pay in cash when their order is delivered.</div>
                         </div>
-                        <select name="enable_cod" class="status-select-pill" style="min-width:120px;">
+                        <select name="enable_cod" class="status-select-pill" style="min-width:120px; height:36px; padding:0 12px; font-size:0.83rem;">
                             <option value="1" {{ $settings['enable_cod'] == '1' ? 'selected' : '' }}>Enabled</option>
                             <option value="0" {{ $settings['enable_cod'] == '0' ? 'selected' : '' }}>Disabled</option>
                         </select>
@@ -872,18 +1091,16 @@
                 </div>
 
                 <!-- SALES TAX / VAT RATE -->
-                <div style="background:linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%); border:1.5px solid #cbd5e1; border-radius:var(--radius-md); padding:20px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+                <div class="pay-vat-box">
                     <div>
-                        <div style="font-weight:850; font-size:1.05rem; color:#0f172a; display:flex; align-items:center; gap:8px;">
-                            <span>🏛️ Standard Sales Tax / VAT Rate (%)</span>
-                        </div>
-                        <div style="font-size:0.86rem; color:#475569; margin-top:4px; font-weight:500;">
-                            Official Value Added Tax (VAT) applied on customer tax invoices. Standard Cambodia rate is <strong style="color:#0f172a;">10.00%</strong>.
+                        <div style="font-weight:700; font-size:0.92rem; color:#0f172a;">Standard Sales Tax / VAT Rate (%)</div>
+                        <div style="font-size:0.81rem; color:#64748b; margin-top:2px;">
+                            Applied to customer invoices at checkout (standard rate: 10.00%).
                         </div>
                     </div>
-                    <div style="display:flex; align-items:center; gap:10px;">
-                        <input type="number" step="0.01" name="tax_rate" value="{{ old('tax_rate', $settings['tax_rate']) }}" style="width:120px; text-align:right; font-weight:800; font-size:1.05rem; color:#0f172a !important; background:#ffffff; border:1.5px solid #cbd5e1; border-radius:var(--radius-sm); padding:10px 14px;" class="settings-input-control">
-                        <span style="font-weight:850; font-size:1.15rem; color:#4f46e5;">%</span>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <input type="number" step="0.01" name="tax_rate" value="{{ old('tax_rate', $settings['tax_rate']) }}" class="pay-input" style="width:105px; text-align:right; font-weight:600;">
+                        <span style="font-weight:700; font-size:0.95rem; color:#475569;">%</span>
                     </div>
                 </div>
             @endif
@@ -1154,10 +1371,10 @@
         if (!inp || !btn) return;
         if (inp.type === 'password') {
             inp.type = 'text';
-            btn.textContent = '🙈 Hide';
+            btn.textContent = 'Hide';
         } else {
             inp.type = 'password';
-            btn.textContent = '👁 Show';
+            btn.textContent = 'Show';
         }
     }
 
@@ -1182,7 +1399,7 @@
         };
 
         btn.disabled = true;
-        btn.textContent = '⏳ Testing NBC Bakong API...';
+        btn.textContent = 'Testing...';
         resBox.style.display = 'none';
 
         try {
@@ -1226,7 +1443,7 @@
             resBox.innerHTML = `❌ <strong>Network Error:</strong> ${err.message}`;
         } finally {
             btn.disabled = false;
-            btn.textContent = '⚡ Test Bakong Connection & Preview QR';
+            btn.textContent = 'Test Connection & Preview QR';
         }
     }
 </script>
