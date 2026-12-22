@@ -703,7 +703,7 @@
                             <span>Payment Gateways & QR Configuration</span>
                         </div>
                         <div class="section-desc">
-                            Configure customer checkout payment methods, upload admin bank QR codes (KHQR / Bakong / ABA), and set VAT sales tax rates.
+                            Configure customer checkout payment methods, Bakong Open API (KHQR), and VAT sales tax rates.
                         </div>
                     </div>
                     <a href="{{ route('checkout.index') }}" target="_blank" style="font-size:0.85rem; padding:8px 18px; display:inline-flex; align-items:center; gap:8px; color:#4f46e5; background:#ffffff; border:1.5px solid #c7d2fe; border-radius:var(--radius-full); font-weight:750; box-shadow:0 1px 2px rgba(0,0,0,0.04); text-decoration:none; transition:all 0.2s ease;">
@@ -828,98 +828,6 @@
                     </div>
 
                     <div id="bakongTestResult" style="display:none; margin-top:14px; padding:14px 16px; border-radius:12px; font-size:0.86rem; font-weight:650;"></div>
-                </div>
-
-                <!-- FEATURED KHQR / BANK QR SCAN CARD (Fallback / Static Mode) -->
-                <div style="background:linear-gradient(145deg, #ffffff 0%, #fff5f7 100%); border:1.5px solid #fecdd3; border-radius:var(--radius-lg); padding:26px; margin-bottom:28px; box-shadow:0 4px 16px rgba(225,29,72,0.05);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; flex-wrap:wrap; gap:16px;">
-                        <div style="display:flex; align-items:center; gap:14px;">
-                            <div style="width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg, #e11d48, #be123c); display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.35rem; box-shadow:0 4px 14px rgba(225,29,72,0.35); flex-shrink:0;">
-                                📱
-                            </div>
-                            <div>
-                                <h4 style="font-size:1.15rem; font-weight:850; color:#0f172a; margin:0; letter-spacing:-0.2px;">
-                                    KHQR / Bank QR Scan & Pay (Admin QR Code)
-                                </h4>
-                                <span style="font-size:0.86rem; color:#475569; font-weight:500; margin-top:3px; display:block;">
-                                    Allow customers to pay instantly by scanning your store's QR code (ABA Mobile, Bakong, Wing, ACLEDA, etc.).
-                                </span>
-                            </div>
-                        </div>
-
-                        <div style="display:flex; align-items:center; gap:10px;">
-                            <label style="font-size:0.82rem; font-weight:800; color:#334155; text-transform:uppercase; letter-spacing:0.5px;">Gateway Status:</label>
-                            <select name="enable_qr" class="status-select-pill" style="min-width:130px;">
-                                <option value="1" {{ ($settings['enable_qr'] ?? '1') == '1' ? 'selected' : '' }}>Enabled</option>
-                                <option value="0" {{ ($settings['enable_qr'] ?? '1') == '0' ? 'selected' : '' }}>Disabled</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="settings-qr-grid">
-                        <!-- QR Code Upload & Live Preview -->
-                        <div style="background:#ffffff; border:1.5px dashed #cbd5e1; border-radius:var(--radius-md); padding:24px; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
-                            <div style="font-size:0.82rem; font-weight:850; color:#1e293b; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:14px; display:flex; align-items:center; justify-content:center; gap:6px;">
-                                <span>📷 Active QR Code Image</span>
-                            </div>
-                            
-                            <div style="position:relative; display:inline-block; margin-bottom:16px; background:#ffffff; padding:12px; border:1.5px solid #e2e8f0; border-radius:14px; box-shadow:0 4px 14px rgba(0,0,0,0.06);">
-                                <img id="adminQrPreview" 
-                                     src="{{ asset($settings['qr_code_image'] ?: '/images/payments/default_khqr.svg') }}" 
-                                     alt="Admin QR Code" 
-                                     style="width:200px; height:auto; max-height:250px; border-radius:8px; object-fit:contain; display:block;">
-                            </div>
-
-                            <div>
-                                <label for="qrCodeInput" style="cursor:pointer; display:inline-flex; align-items:center; gap:8px; font-size:0.88rem; font-weight:750; color:#1e293b; background:#f8fafc; border:1.5px solid #cbd5e1; padding:9px 20px; border-radius:var(--radius-full); transition:all 0.2s ease; box-shadow:0 1px 2px rgba(0,0,0,0.04);">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                                    <span>Upload New QR Image</span>
-                                </label>
-                                <input type="file" id="qrCodeInput" name="qr_code_image_file" accept="image/*" style="display:none;" onchange="previewAdminQR(this)">
-                                <div style="font-size:0.78rem; font-weight:600; color:#64748b; margin-top:8px;">Supported: JPG, PNG, WEBP, SVG (Max 5MB)</div>
-                                <div style="margin-top:10px;">
-                                    <button type="button" onclick="syncBakongFromPreviewQr()" id="syncQrBtn" style="cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:800; color:#ffffff; background:linear-gradient(135deg, #e11d48, #be123c); border:none; padding:7px 14px; border-radius:9999px; box-shadow:0 3px 10px rgba(225,29,72,0.25);">
-                                        <span>🔄</span>
-                                        <span>Sync QR Account to Bakong</span>
-                                    </button>
-                                    <div id="syncQrStatus" style="font-size:0.75rem; font-weight:700; margin-top:6px; display:none;"></div>
-                                </div>
-                            </div>
-
-                            @if (!empty($settings['qr_code_image']) && $settings['qr_code_image'] !== '/images/payments/default_khqr.svg')
-                                <div style="margin-top:14px;">
-                                    <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.82rem; font-weight:700; color:#dc2626; cursor:pointer;">
-                                        <input type="checkbox" name="remove_qr_code" value="1" style="accent-color:#ef4444; width:16px; height:16px;">
-                                        <span>Reset to Default KHQR Template</span>
-                                    </label>
-                                </div>
-                            @endif
-                        </div>
-
-                        <!-- Bank & Account Information -->
-                        <div>
-                            <div class="form-group-block">
-                                <label class="form-group-label" style="font-size:0.88rem; font-weight:800; color:#0f172a;">Bank / Provider Name <span class="kh-text" style="color:#4f46e5; font-weight:700;">(ឈ្មោះធនាគារ)</span> *</label>
-                                <input type="text" name="qr_bank_name" class="settings-input-control" style="padding-left:14px; font-weight:700;" value="{{ old('qr_bank_name', $settings['qr_bank_name'] ?? 'ABA Bank / KHQR') }}" placeholder="e.g. ABA Bank, Bakong, ACLEDA" required>
-                            </div>
-
-                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:18px;">
-                                <div>
-                                    <label class="form-group-label" style="font-size:0.88rem; font-weight:800; color:#0f172a;">Account Holder Name *</label>
-                                    <input type="text" name="qr_account_name" class="settings-input-control" style="padding-left:14px; font-weight:700;" value="{{ old('qr_account_name', $settings['qr_account_name'] ?? 'T-SHIRT ONLINE CO., LTD') }}" placeholder="e.g. T-SHIRT ONLINE" required>
-                                </div>
-                                <div>
-                                    <label class="form-group-label" style="font-size:0.88rem; font-weight:800; color:#0f172a;">Account Number *</label>
-                                    <input type="text" name="qr_account_number" class="settings-input-control" style="padding-left:14px; font-weight:700;" value="{{ old('qr_account_number', $settings['qr_account_number'] ?? '001 888 999 (USD)') }}" placeholder="e.g. 001 888 999" required>
-                                </div>
-                            </div>
-
-                            <div class="form-group-block">
-                                <label class="form-group-label" style="font-size:0.88rem; font-weight:800; color:#0f172a;">Customer Payment Instructions</label>
-                                <textarea name="qr_instructions" rows="3" class="settings-input-control" style="padding-left:14px; resize:vertical; font-weight:600; line-height:1.55;" placeholder="Instructions displayed to customers when scanning QR...">{{ old('qr_instructions', $settings['qr_instructions'] ?? 'Scan this QR code using any banking app (ABA Mobile, Bakong, ACLEDA, Wing) to complete payment. Upload your payment slip / receipt screenshot below for prompt verification.') }}</textarea>
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- OTHER GATEWAYS -->
@@ -1204,9 +1112,6 @@
 @endsection
 
 @section('scripts')
-@if ($group === 'payment')
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
-@endif
 <script>
     // Live Brand Preview Sync
     function updateLivePreview() {
@@ -1231,137 +1136,6 @@
 
         if (emailInput) {
             document.getElementById('previewSupportEmail').textContent = emailInput.value || 'admin@tshirtstore.com';
-        }
-    }
-
-    // QR Preview + Auto-Sync KHQR details into Bakong Open API card
-    function previewAdminQR(input) {
-        if (input.files && input.files[0]) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const imgEl = document.getElementById('adminQrPreview');
-                if (imgEl) {
-                    imgEl.onload = function() {
-                        syncBakongFromPreviewQr(true);
-                    };
-                    imgEl.src = e.target.result;
-                }
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
-
-    function decodeQrFromImageElement(imgEl) {
-        if (typeof jsQR === 'undefined' || !imgEl || !imgEl.naturalWidth) {
-            return null;
-        }
-        const w = imgEl.naturalWidth;
-        const h = imgEl.naturalHeight;
-
-        const regions = [
-            { sx: 0, sy: 0, sw: w, sh: h, scale: 1 },
-            { sx: Math.floor(w * 0.12), sy: Math.floor(h * 0.15), sw: Math.floor(w * 0.76), sh: Math.floor(h * 0.70), scale: 1.5 },
-            { sx: Math.floor(w * 0.20), sy: Math.floor(h * 0.25), sw: Math.floor(w * 0.60), sh: Math.floor(h * 0.55), scale: 2 },
-        ];
-
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-
-        for (const r of regions) {
-            if (r.sw <= 20 || r.sh <= 20) continue;
-            canvas.width = Math.min(1400, Math.round(r.sw * r.scale));
-            canvas.height = Math.min(1400, Math.round(r.sh * r.scale));
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(imgEl, r.sx, r.sy, r.sw, r.sh, 0, 0, canvas.width, canvas.height);
-            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            const code = jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: 'attemptBoth' });
-            if (code && code.data) {
-                return code.data;
-            }
-        }
-        return null;
-    }
-
-    async function syncBakongFromPreviewQr(isAuto = false) {
-        const imgEl = document.getElementById('adminQrPreview');
-        const statusEl = document.getElementById('syncQrStatus');
-        const btn = document.getElementById('syncQrBtn');
-        if (!imgEl || !statusEl) return;
-
-        if (btn) {
-            btn.disabled = true;
-            btn.innerHTML = '<span>⏳</span><span>Reading QR...</span>';
-        }
-
-        try {
-            const rawQr = decodeQrFromImageElement(imgEl);
-            if (!rawQr) {
-                if (!isAuto) {
-                    statusEl.style.display = 'block';
-                    statusEl.style.color = '#b91c1c';
-                    statusEl.textContent = '⚠️ មិនអាចអាន QR ពីរូបនេះបានទេ — សូម Crop ឱ្យឃើញ QR ច្បាស់ ឬវាយ Bakong Account ID ដោយផ្ទាល់។';
-                }
-                return;
-            }
-
-            const resp = await fetch("{{ route('admin.settings.bakong.decode') }}", {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                },
-                body: JSON.stringify({ qr_string: rawQr })
-            });
-
-            const json = await resp.json();
-            if (!resp.ok || !json.ok || !json.data) {
-                if (!isAuto) {
-                    statusEl.style.display = 'block';
-                    statusEl.style.color = '#b91c1c';
-                    statusEl.textContent = '⚠️ ' + (json.message || 'Not a valid KHQR image.');
-                }
-                return;
-            }
-
-            const d = json.data;
-            if (document.getElementById('bakongAccountIdInput') && d.bakong_account_id) {
-                document.getElementById('bakongAccountIdInput').value = d.bakong_account_id;
-            }
-            if (document.getElementById('bakongAccountTypeSelect') && d.bakong_account_type) {
-                document.getElementById('bakongAccountTypeSelect').value = d.bakong_account_type;
-                toggleBakongMerchantFields();
-            }
-            if (document.getElementById('bakongMerchantNameInput') && d.bakong_merchant_name) {
-                document.getElementById('bakongMerchantNameInput').value = d.bakong_merchant_name;
-            }
-            if (document.getElementById('bakongMerchantCityInput') && d.bakong_merchant_city) {
-                document.getElementById('bakongMerchantCityInput').value = d.bakong_merchant_city;
-            }
-            if (document.getElementById('bakongMerchantIdInput') && d.bakong_merchant_id) {
-                document.getElementById('bakongMerchantIdInput').value = d.bakong_merchant_id;
-            }
-            if (document.getElementById('bakongAcquiringBankInput') && d.bakong_acquiring_bank) {
-                document.getElementById('bakongAcquiringBankInput').value = d.bakong_acquiring_bank;
-            }
-            if (document.getElementById('bakongCurrencySelect') && d.bakong_currency) {
-                document.getElementById('bakongCurrencySelect').value = d.bakong_currency;
-            }
-
-            statusEl.style.display = 'block';
-            statusEl.style.color = '#059669';
-            statusEl.textContent = `✅ Synced: ${d.bakong_account_id} (${d.bakong_currency}) — សូមចុច Save Payment Settings!`;
-        } catch (err) {
-            if (!isAuto) {
-                statusEl.style.display = 'block';
-                statusEl.style.color = '#b91c1c';
-                statusEl.textContent = '⚠️ ' + err.message;
-            }
-        } finally {
-            if (btn) {
-                btn.disabled = false;
-                btn.innerHTML = '<span>🔄</span><span>Sync QR Account to Bakong</span>';
-            }
         }
     }
 
