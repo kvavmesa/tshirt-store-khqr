@@ -2,6 +2,7 @@
 
 @section('title', 'Product Management')
 @section('page-title', 'Product Management')
+@section('fixed-page', '1')
 
 @section('styles')
 <style>
@@ -187,10 +188,10 @@
     .table-container-card {
         background: #ffffff;
         border: 1.5px solid #e2e8f0;
-        border-radius: 20px;
+        border-radius: 14px;
         overflow: hidden;
-        box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
-        margin-bottom: 24px;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+        margin-bottom: 10px;
     }
 
     .table-container-card table {
@@ -455,7 +456,7 @@
     @endif
 
     <!-- Main Products Table -->
-    <div class="table-container-card">
+    <div class="table-container-card admin-table-scroll">
         <table id="productsTable">
             <thead>
                 <tr>
@@ -594,7 +595,7 @@
     </div>
 
     <!-- Pagination -->
-    <div style="margin-top:20px;" id="paginationWrap">
+    <div style="margin-top:6px;" id="paginationWrap">
         {{ $products->links() }}
     </div>
 @endsection

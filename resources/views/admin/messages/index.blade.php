@@ -2,6 +2,7 @@
 
 @section('title', 'Customer Inquiries & Messages')
 @section('page-title', 'Customer Inquiries')
+@section('fixed-page', '1')
 
 @section('styles')
 <style>
@@ -206,9 +207,13 @@
     .messages-card {
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-radius: 16px;
+        border-radius: 12px;
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
         overflow: hidden;
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
     }
 
     .messages-table-wrap {
@@ -653,7 +658,7 @@
 
     <!-- Messages Table Card -->
     <div class="messages-card">
-        <div class="messages-table-wrap">
+        <div class="messages-table-wrap admin-table-scroll">
             <table class="custom-messages-table">
                 <thead>
                     <tr>
@@ -838,7 +843,7 @@
 
     <!-- Pagination -->
     @if ($messages->hasPages())
-        <div style="margin-top:24px;">
+        <div style="margin-top:12px;">
             {{ $messages->links() }}
         </div>
     @endif

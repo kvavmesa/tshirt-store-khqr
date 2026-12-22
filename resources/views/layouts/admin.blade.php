@@ -916,6 +916,57 @@
             flex: 1;
         }
 
+        /* Fixed-Viewport Table-Only Scroll Shell (Desktop) */
+        @media (min-width: 901px) {
+            .admin-layout.is-fixed-page {
+                height: 100vh;
+                overflow: hidden;
+            }
+            .admin-layout.is-fixed-page .admin-main {
+                height: 100vh;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            }
+            .admin-content-fixed {
+                flex: 1;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                padding: 20px 32px 16px;
+            }
+            .admin-content-fixed > * {
+                flex-shrink: 0;
+            }
+            .admin-table-scroll {
+                flex: 1 1 auto !important;
+                min-height: 0 !important;
+                overflow-y: auto !important;
+                overflow-x: auto !important;
+                scrollbar-width: thin;
+                scrollbar-color: #cbd5e1 transparent;
+            }
+            .admin-table-scroll::-webkit-scrollbar {
+                width: 6px;
+                height: 6px;
+            }
+            .admin-table-scroll::-webkit-scrollbar-thumb {
+                background: #cbd5e1;
+                border-radius: 9999px;
+            }
+            .admin-table-scroll::-webkit-scrollbar-thumb:hover {
+                background: #94a3b8;
+            }
+            .admin-table-scroll table thead th {
+                position: sticky;
+                top: 0;
+                z-index: 5;
+                background: #f8fafc !important;
+                box-shadow: inset 0 -1px 0 #e2e8f0;
+            }
+        }
+
         /* Alerts */
         .flash-box {
             padding: 12px 18px;
@@ -1318,7 +1369,7 @@
     <!-- Mobile Sidebar Backdrop Overlay -->
     <div class="admin-sidebar-backdrop" id="adminSidebarBackdrop" onclick="closeAdminSidebar()"></div>
 
-    <div class="admin-layout">
+    <div class="admin-layout @hasSection('fixed-page') is-fixed-page @endif">
         <!-- Sidebar with all 11 Sitemap Modules -->
         <aside class="admin-sidebar" id="adminSidebar">
             <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #f1f5f9; background:#ffffff;">
@@ -1740,7 +1791,7 @@
             </header>
 
             <!-- Content Area -->
-            <div class="admin-content">
+            <div class="admin-content @hasSection('fixed-page') admin-content-fixed @endif">
                 @if (session('success'))
                     <div class="flash-box flash-success">
                         <span>✓ {{ session('success') }}</span>

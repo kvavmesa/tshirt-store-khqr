@@ -2,6 +2,7 @@
 
 @section('title', 'Review Management')
 @section('page-title', 'Customer Review Moderation')
+@section('fixed-page', '1')
 
 @section('content')
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:14px;">
@@ -22,7 +23,7 @@
         @endforeach
     </div>
 
-    <div class="table-card" style="border-radius:12px;">
+    <div class="table-card admin-table-scroll" style="border-radius:12px;">
         <table class="custom-table">
             <thead>
                 <tr>
@@ -109,7 +110,7 @@
         </table>
     </div>
 
-    <div style="margin-top:24px;">
+    <div style="margin-top:12px;">
         {{ $reviews->links() }}
     </div>
 @endsection

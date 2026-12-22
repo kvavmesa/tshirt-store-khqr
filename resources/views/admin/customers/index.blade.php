@@ -2,6 +2,7 @@
 
 @section('title', 'Customer Management')
 @section('page-title', 'Customer Accounts')
+@section('fixed-page', '1')
 
 @section('styles')
 <style>
@@ -413,7 +414,7 @@
     </div>
 
     <!-- CUSTOMERS & ADMINS TABLE -->
-    <div class="customer-table-wrap">
+    <div class="customer-table-wrap admin-table-scroll">
         <table class="custom-table" id="customersTable">
             <thead>
                 <tr>
@@ -606,7 +607,7 @@
     </div>
 
     <!-- PAGINATION -->
-    <div style="margin-top:24px;">
+    <div style="margin-top:12px;">
         {{ $customers->links() }}
     </div>
 

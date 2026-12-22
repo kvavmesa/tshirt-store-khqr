@@ -2,6 +2,7 @@
 
 @section('title', 'Promotions & Discounts')
 @section('page-title', 'Promotions & Discount Codes')
+@section('fixed-page', '1')
 
 @section('styles')
 <style>
@@ -64,7 +65,9 @@
         display: grid;
         grid-template-columns: 1.8fr 1.2fr;
         gap: 24px;
-        align-items: start;
+        align-items: stretch;
+        flex: 1;
+        min-height: 0;
     }
 
     /* Studio Card */
@@ -74,6 +77,9 @@
         border-radius: 18px;
         box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
         overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
     }
 
     .promo-card-header {
@@ -264,6 +270,9 @@
     /* Form Card Styling */
     .promo-form-panel {
         padding: 24px;
+        align-self: start;
+        max-height: 100%;
+        overflow-y: auto;
     }
 
     .promo-form-group {
@@ -362,7 +371,7 @@
                 </h3>
             </div>
 
-            <div style="overflow-x:auto;">
+            <div class="admin-table-scroll" style="overflow-x:auto;">
                 <table class="promo-table">
                     <thead>
                         <tr>

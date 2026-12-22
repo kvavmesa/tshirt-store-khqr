@@ -2,6 +2,7 @@
 
 @section('title', 'Payment Management')
 @section('page-title', 'Payment Management')
+@section('fixed-page', '1')
 
 @section('content')
     <!-- Top Action Bar -->
@@ -56,7 +57,7 @@
     </div>
 
     <!-- Payments Data Table -->
-    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; overflow:hidden;">
+    <div class="admin-table-scroll" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; overflow:hidden;">
         <table style="width:100%; border-collapse:collapse; text-align:left;">
             <thead>
                 <tr style="background:#f8fafc; border-bottom:1px solid #e2e8f0;">
@@ -204,7 +205,7 @@
     </div>
 
     <!-- Pagination -->
-    <div style="margin-top:24px;">
+    <div style="margin-top:12px;">
         {{ $payments->links() }}
     </div>
 @endsection
