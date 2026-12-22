@@ -364,197 +364,159 @@
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        padding-bottom: 22px;
-        border-bottom: 2px solid #0f172a;
-        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 1.5px solid #0f172a;
+        margin-bottom: 18px;
     }
 
     .sheet-brand-left {
         display: flex;
         align-items: center;
-        gap: 14px;
+        gap: 12px;
     }
 
     .sheet-logo-badge {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
         background: #0f172a;
         color: #ffffff;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.5rem;
         flex-shrink: 0;
     }
 
     .sheet-brand-title h1 {
-        font-size: 1.45rem;
-        font-weight: 850;
-        letter-spacing: -0.4px;
+        font-size: 1.25rem;
+        font-weight: 800;
+        letter-spacing: -0.3px;
         color: #0f172a;
         margin: 0;
-        line-height: 1.15;
+        line-height: 1.2;
     }
 
     .sheet-brand-title p {
         font-size: 0.78rem;
         color: #64748b;
         margin: 2px 0 0;
-        font-weight: 600;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
+        font-weight: 500;
     }
 
     .sheet-meta-right {
         text-align: right;
-        font-size: 0.8rem;
+        font-size: 0.76rem;
         color: #475569;
-        line-height: 1.5;
-    }
-
-    .sheet-audit-badge {
-        display: inline-block;
-        background: #f1f5f9;
-        border: 1px solid #cbd5e1;
-        padding: 3px 8px;
-        border-radius: 6px;
-        font-size: 0.7rem;
-        font-weight: 800;
-        color: #0f172a;
-        letter-spacing: 0.6px;
-        text-transform: uppercase;
-        margin-bottom: 4px;
+        line-height: 1.55;
     }
 
     /* Print Metrics Row */
     .sheet-metrics-row {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 14px;
-        margin-bottom: 26px;
+        gap: 12px;
+        margin-bottom: 20px;
     }
 
     .sheet-metric-box {
-        background: #f8fafc;
+        background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-top: 3px solid #4f46e5;
         border-radius: 8px;
         padding: 12px 14px;
     }
 
-    .sheet-metric-box.revenue-box {
-        border-top-color: #16a34a;
-    }
-
-    .sheet-metric-box.units-box {
-        border-top-color: #0284c7;
-    }
-
-    .sheet-metric-box.aov-box {
-        border-top-color: #9333ea;
-    }
-
     .sheet-metric-label {
         font-size: 0.68rem;
-        font-weight: 750;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.6px;
+        letter-spacing: 0.5px;
         color: #64748b;
         margin-bottom: 4px;
     }
 
     .sheet-metric-val {
-        font-size: 1.45rem;
-        font-weight: 850;
+        font-size: 1.35rem;
+        font-weight: 800;
         color: #0f172a;
-        line-height: 1.1;
-    }
-
-    .sheet-metric-note {
-        font-size: 0.68rem;
-        color: #64748b;
-        margin-top: 3px;
+        line-height: 1.15;
     }
 
     /* Print Tables */
     .sheet-section-title {
-        font-size: 0.96rem;
-        font-weight: 800;
+        font-size: 0.88rem;
+        font-weight: 750;
         color: #0f172a;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        border-bottom: 1px solid #e2e8f0;
-        padding-bottom: 6px;
+        padding-bottom: 4px;
     }
 
-    .sheet-section-title span {
+    .sheet-section-title span:last-child {
         font-size: 0.72rem;
         font-weight: 600;
         color: #64748b;
-        text-transform: uppercase;
     }
 
     .sheet-table {
         width: 100%;
         border-collapse: collapse;
-        margin-bottom: 24px;
-        font-size: 0.82rem;
+        margin-bottom: 18px;
+        font-size: 0.8rem;
     }
 
     .sheet-table th {
-        background: #f1f5f9;
-        color: #1e293b;
-        font-weight: 800;
-        font-size: 0.72rem;
+        background: #f8fafc;
+        color: #475569;
+        font-weight: 700;
+        font-size: 0.68rem;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
-        padding: 9px 12px;
-        border: 1px solid #cbd5e1;
+        letter-spacing: 0.4px;
+        padding: 8px 10px;
+        border-top: 1px solid #e2e8f0;
+        border-bottom: 1px solid #cbd5e1;
         text-align: left;
     }
 
     .sheet-table td {
-        padding: 8px 12px;
-        border: 1px solid #e2e8f0;
+        padding: 7px 10px;
+        border-bottom: 1px solid #f1f5f9;
         color: #334155;
     }
 
-    .sheet-table tr:nth-child(even) td {
-        background: #f8fafc;
+    .sheet-table tr:last-child td {
+        border-bottom: 1px solid #e2e8f0;
     }
 
     .sheet-badge {
         display: inline-block;
-        padding: 2px 7px;
-        border-radius: 4px;
+        padding: 2px 8px;
+        border-radius: 9999px;
         font-size: 0.68rem;
-        font-weight: 750;
-        text-transform: uppercase;
+        font-weight: 650;
     }
 
     .sheet-badge-green {
-        background: #dcfce7;
+        background: #f0fdf4;
         color: #166534;
         border: 1px solid #bbf7d0;
     }
 
     .sheet-badge-blue {
-        background: #e0e7ff;
-        color: #3730a3;
-        border: 1px solid #c7d2fe;
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #cbd5e1;
     }
 
     .sheet-badge-amber {
-        background: #fef3c7;
-        color: #92400e;
-        border: 1px solid #fde68a;
+        background: #fefce8;
+        color: #854d0e;
+        border: 1px solid #fef08a;
     }
 
     .sheet-badge-red {
-        background: #fee2e2;
+        background: #fef2f2;
         color: #991b1b;
         border: 1px solid #fecaca;
     }
@@ -562,86 +524,20 @@
     /* Print Two-Column Tables Grid */
     .sheet-tables-row {
         display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 20px;
-        margin-bottom: 22px;
-    }
-
-    /* Executive Observations Box */
-    .sheet-notes-card {
-        background: #f8fafc;
-        border: 1px solid #cbd5e1;
-        border-left: 3px solid #4f46e5;
-        border-radius: 6px;
-        padding: 12px 16px;
-        margin-bottom: 24px;
-        font-size: 0.78rem;
-        color: #334155;
-        line-height: 1.55;
-    }
-
-    .sheet-notes-card strong {
-        color: #0f172a;
-        display: block;
-        margin-bottom: 4px;
-    }
-
-    /* Signature & Legal Verification Block */
-    .sheet-signatures-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-        padding-top: 18px;
-        border-top: 1px dashed #cbd5e1;
-        margin-bottom: 20px;
-    }
-
-    .sign-box {
-        text-align: center;
-    }
-
-    .sign-label {
-        font-size: 0.68rem;
-        text-transform: uppercase;
-        font-weight: 700;
-        color: #64748b;
-        margin-bottom: 30px;
-    }
-
-    .sign-line {
-        border-bottom: 1px solid #0f172a;
-        margin-bottom: 5px;
-    }
-
-    .sign-name {
-        font-size: 0.74rem;
-        font-weight: 750;
-        color: #0f172a;
-    }
-
-    .stamp-box {
-        border: 2px dashed #94a3b8;
-        border-radius: 8px;
-        padding: 10px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        height: 75px;
-        color: #64748b;
-        font-size: 0.68rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 18px;
+        margin-bottom: 16px;
     }
 
     .sheet-footer-legal {
-        text-align: center;
-        font-size: 0.68rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.7rem;
         color: #94a3b8;
         border-top: 1px solid #e2e8f0;
         padding-top: 10px;
-        line-height: 1.4;
+        margin-top: 8px;
     }
 </style>
 @endsection
@@ -804,55 +700,50 @@
 
 
 <!-- ==========================================================================
-     2. OFFICIAL EXECUTIVE PRINT REPORT SHEET (RENDERED FOR PRINT & MODAL)
+     2. CLEAN EXECUTIVE PRINT REPORT SHEET (RENDERED FOR PRINT & MODAL)
      ========================================================================== -->
 <div class="print-report-sheet" id="officialReportSheet">
     <!-- Letterhead -->
     <div class="sheet-letterhead print-header-block">
         <div class="sheet-brand-left">
-            <div class="sheet-logo-badge">🧵</div>
+            <div class="sheet-logo-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
+                </svg>
+            </div>
             <div class="sheet-brand-title">
-                <h1>T-SHIRT ONLINE STUDIO</h1>
-                <p>Modern Apparel Atelier • Performance & Revenue Audit</p>
-                <div style="font-size:0.72rem; color:#64748b; margin-top:3px;">
-                    Studio 4A, Phnom Penh, Cambodia • contact@tshirtonline.store
-                </div>
+                <h1>T-Shirt Online</h1>
+                <p>Sales &amp; Performance Report</p>
             </div>
         </div>
 
         <div class="sheet-meta-right">
-            <div><span class="sheet-audit-badge">OFFICIAL FINANCIAL AUDIT</span></div>
-            <div><strong>Audit Ref:</strong> TC-REP-{{ date('Ymd') }}-{{ strtoupper(substr(md5($totalRevenue . $totalOrders), 0, 6)) }}</div>
+            <div><strong>Report ID:</strong> TC-REP-{{ date('Ymd') }}-{{ strtoupper(substr(md5($totalRevenue . $totalOrders), 0, 6)) }}</div>
             <div><strong>Generated:</strong> {{ now()->format('M d, Y • h:i A') }}</div>
-            <div><strong>Auditor:</strong> {{ Auth::user()->name ?? 'Administrator' }} (Store Director)</div>
-            <div><strong>Scope:</strong> All-Time Store Operations</div>
+            <div><strong>Prepared by:</strong> {{ Auth::user()->name ?? 'Admin' }}</div>
         </div>
     </div>
 
     <!-- Executive Metrics Strip -->
     <div class="sheet-metrics-row print-card-break-avoid">
-        <div class="sheet-metric-box revenue-box">
+        <div class="sheet-metric-box">
             <div class="sheet-metric-label">Gross Revenue</div>
             <div class="sheet-metric-val">${{ number_format($totalRevenue, 2) }}</div>
-            <div class="sheet-metric-note">100% verified sales volume</div>
-        </div>
-
-        <div class="sheet-metric-box aov-box">
-            <div class="sheet-metric-label">Average Order Value</div>
-            <div class="sheet-metric-val">${{ number_format($averageOrderValue, 2) }}</div>
-            <div class="sheet-metric-note">Mean basket size per checkout</div>
-        </div>
-
-        <div class="sheet-metric-box units-box">
-            <div class="sheet-metric-label">Total Units Fulfilled</div>
-            <div class="sheet-metric-val">{{ number_format($totalUnitsSold ?? 0) }} pcs</div>
-            <div class="sheet-metric-note">Physical apparel items shipped</div>
         </div>
 
         <div class="sheet-metric-box">
-            <div class="sheet-metric-label">Active Customer Accounts</div>
-            <div class="sheet-metric-val">{{ number_format($totalCustomers) }} buyers</div>
-            <div class="sheet-metric-note">{{ $totalOrders }} lifetime orders recorded</div>
+            <div class="sheet-metric-label">Avg. Order Value</div>
+            <div class="sheet-metric-val">${{ number_format($averageOrderValue, 2) }}</div>
+        </div>
+
+        <div class="sheet-metric-box">
+            <div class="sheet-metric-label">Units Sold</div>
+            <div class="sheet-metric-val">{{ number_format($totalUnitsSold ?? 0) }} pcs</div>
+        </div>
+
+        <div class="sheet-metric-box">
+            <div class="sheet-metric-label">Customers</div>
+            <div class="sheet-metric-val">{{ number_format($totalCustomers) }}</div>
         </div>
     </div>
 
@@ -861,25 +752,25 @@
         <!-- Top Products Table -->
         <div>
             <div class="sheet-section-title">
-                <span>Top Selling Designs & Products</span>
-                <span>By Gross Revenue</span>
+                <span>Top Selling Products</span>
+                <span>By Revenue</span>
             </div>
             <table class="sheet-table">
                 <thead>
                     <tr>
-                        <th style="width:30px;">#</th>
-                        <th>Product Title</th>
-                        <th style="text-align:center;">Units</th>
-                        <th style="text-align:right;">Total Revenue</th>
+                        <th style="width:28px;">#</th>
+                        <th>Product</th>
+                        <th style="text-align:center; white-space:nowrap;">Units</th>
+                        <th style="text-align:right; white-space:nowrap;">Revenue</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($topProducts as $index => $tp)
                         <tr>
-                            <td style="font-weight:750; color:#64748b;">{{ $index + 1 }}</td>
-                            <td style="font-weight:750; color:#0f172a;">{{ $tp->product_name }}</td>
-                            <td style="text-align:center;">{{ $tp->total_qty }} pcs</td>
-                            <td style="text-align:right; font-weight:800; color:#16a34a;">${{ number_format($tp->total_revenue, 2) }}</td>
+                            <td style="color:#64748b; font-weight:600;">{{ $index + 1 }}</td>
+                            <td style="font-weight:650; color:#0f172a;">{{ $tp->product_name }}</td>
+                            <td style="text-align:center; white-space:nowrap;">{{ $tp->total_qty }} pcs</td>
+                            <td style="text-align:right; font-weight:700; color:#0f172a; white-space:nowrap;">${{ number_format($tp->total_revenue, 2) }}</td>
                         </tr>
                     @empty
                         <tr>
@@ -893,15 +784,15 @@
         <!-- Order Fulfillment Status Table -->
         <div>
             <div class="sheet-section-title">
-                <span>Pipeline Breakdown</span>
-                <span>{{ $totalOrders }} Total Orders</span>
+                <span>Order Pipeline</span>
+                <span>{{ $totalOrders }} Orders</span>
             </div>
             <table class="sheet-table">
                 <thead>
                     <tr>
-                        <th>Status Stage</th>
+                        <th>Status</th>
                         <th style="text-align:center;">Orders</th>
-                        <th style="text-align:right;">Stage Value</th>
+                        <th style="text-align:right;">Value</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -915,10 +806,10 @@
                         @endphp
                         <tr>
                             <td>
-                                <span class="sheet-badge {{ $badgeStyle }}">{{ strtoupper($obs->status) }}</span>
+                                <span class="sheet-badge {{ $badgeStyle }}">{{ ucfirst($obs->status) }}</span>
                             </td>
                             <td style="text-align:center; font-weight:600;">{{ $obs->count }}</td>
-                            <td style="text-align:right; font-weight:750; color:#0f172a;">${{ number_format($obs->revenue, 2) }}</td>
+                            <td style="text-align:right; font-weight:700; color:#0f172a; white-space:nowrap;">${{ number_format($obs->revenue, 2) }}</td>
                         </tr>
                     @empty
                         <tr>
@@ -933,27 +824,27 @@
     <!-- VIP Customers Table -->
     <div class="print-table-wrap print-card-break-avoid">
         <div class="sheet-section-title">
-            <span>High Lifetime Value (LTV) Customer Accounts</span>
-            <span>Top Registered Buyers</span>
+            <span>Top Customers</span>
+            <span>By Total Spend</span>
         </div>
         <table class="sheet-table">
             <thead>
                 <tr>
-                    <th style="width:30px;">#</th>
-                    <th>Customer Name</th>
-                    <th>Account Email</th>
-                    <th style="text-align:center;">Completed Checkouts</th>
-                    <th style="text-align:right;">Lifetime Spend</th>
+                    <th style="width:28px;">#</th>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th style="text-align:center; white-space:nowrap;">Orders</th>
+                    <th style="text-align:right; white-space:nowrap;">Total Spend</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse ($topCustomers as $index => $tc)
                     <tr>
-                        <td style="font-weight:750; color:#64748b;">{{ $index + 1 }}</td>
-                        <td style="font-weight:750; color:#0f172a;">{{ $tc->customer_name }}</td>
-                        <td>{{ $tc->customer_email }}</td>
-                        <td style="text-align:center; font-weight:600;">{{ $tc->order_count }} purchases</td>
-                        <td style="text-align:right; font-weight:800; color:#16a34a;">${{ number_format($tc->spend, 2) }}</td>
+                        <td style="color:#64748b; font-weight:600;">{{ $index + 1 }}</td>
+                        <td style="font-weight:650; color:#0f172a;">{{ $tc->customer_name }}</td>
+                        <td style="color:#475569;">{{ $tc->customer_email }}</td>
+                        <td style="text-align:center; font-weight:600;">{{ $tc->order_count }}</td>
+                        <td style="text-align:right; font-weight:700; color:#0f172a; white-space:nowrap;">${{ number_format($tc->spend, 2) }}</td>
                     </tr>
                 @empty
                     <tr>
@@ -964,41 +855,10 @@
         </table>
     </div>
 
-    <!-- Executive Observation Notes -->
-    <div class="sheet-notes-card print-card-break-avoid">
-        <strong>Audit Observations & Operational Summary:</strong>
-        <div>• Store operations have achieved a cumulative gross revenue throughput of <strong>${{ number_format($totalRevenue, 2) }}</strong> across <strong>{{ $totalOrders }}</strong> customer transactions.</div>
-        <div>• Average basket size stands at <strong>${{ number_format($averageOrderValue, 2) }}</strong> with <strong>{{ number_format($totalUnitsSold) }}</strong> total physical garments fulfilled to date.</div>
-        <div>• Financial ledger reflects verified transaction settlement records extracted directly from the THREADCRAFT relational database.</div>
-    </div>
-
-    <!-- Sign-off & Verification Block -->
-    <div class="sheet-signatures-grid print-sign-block">
-        <div class="sign-box">
-            <div class="sign-label">Prepared & Exported By</div>
-            <div class="sign-line"></div>
-            <div class="sign-name">{{ Auth::user()->name ?? 'Store Administrator' }}</div>
-            <div style="font-size:0.68rem; color:#64748b;">Store Manager / Lead Auditor</div>
-        </div>
-
-        <div class="sign-box">
-            <div class="sign-label">Audited & Approved By</div>
-            <div class="sign-line"></div>
-            <div class="sign-name">Chief Financial Officer</div>
-            <div style="font-size:0.68rem; color:#64748b;">Executive Leadership Review</div>
-        </div>
-
-        <div class="stamp-box">
-            <div style="font-size:1.1rem; margin-bottom:2px;">🛡️</div>
-            <div>T-SHIRT ONLINE APPAREL</div>
-            <div style="font-size:0.6rem; color:#94a3b8;">VERIFIED AUDIT RECORD</div>
-        </div>
-    </div>
-
     <!-- Document Footer -->
     <div class="sheet-footer-legal">
-        CONFIDENTIAL & PROPRIETARY — FOR INTERNAL AUDIT AND MANAGEMENT DIRECTIVES ONLY.<br>
-        T-SHIRT ONLINE STUDIO • PHNOM PENH, CAMBODIA • REPORT GENERATED VIA CERTIFIED ADMIN CONSOLE • PAGE 1 OF 1
+        <span>T-Shirt Online • Sales &amp; Performance Report</span>
+        <span>Generated {{ now()->format('M d, Y') }}</span>
     </div>
 </div>
 
@@ -1009,21 +869,17 @@
 <div class="print-modal-backdrop" id="printPreviewModal" onclick="handleBackdropClick(event);">
     <div class="print-modal-box">
         <div class="print-modal-toolbar">
-            <div style="display:flex; align-items:center; gap:10px;">
-                <span style="font-size:1.2rem;">📄</span>
-                <div>
-                    <h4 style="font-size:0.95rem; font-weight:800; margin:0;">Print / PDF Document Preview</h4>
-                    <span style="font-size:0.75rem; color:#94a3b8;">Format: Standard A4 Portrait • Executive Financial Report</span>
-                </div>
+            <div>
+                <h4 style="font-size:0.95rem; font-weight:700; margin:0; color:#ffffff;">PDF Report Preview</h4>
+                <span style="font-size:0.75rem; color:#94a3b8;">A4 Portrait</span>
             </div>
 
             <div style="display:flex; align-items:center; gap:10px;">
-                <button type="button" class="btn-print-primary" onclick="window.print();" style="padding:8px 16px; font-size:0.85rem;">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-                    <span>Print Document Now</span>
+                <button type="button" class="btn-print-primary" onclick="window.print();" style="padding:7px 14px; font-size:0.82rem; background:#ffffff; color:#0f172a; border-color:#ffffff;">
+                    <span>Print / Save PDF</span>
                 </button>
-                <button type="button" class="btn-action-outline" onclick="closePrintPreview();" style="padding:8px 14px; font-size:0.85rem; color:#ffffff;">
-                    ✕ Close
+                <button type="button" class="btn-action-outline" onclick="closePrintPreview();" style="padding:7px 12px; font-size:0.82rem; background:transparent; color:#e2e8f0; border-color:#475569;">
+                    Close
                 </button>
             </div>
         </div>
