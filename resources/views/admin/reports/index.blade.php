@@ -2,6 +2,7 @@
 
 @section('title', 'Analytics & Reports')
 @section('page-title', 'Store Performance Reports')
+@section('fixed-page', '1')
 
 @section('styles')
 <style>
@@ -66,74 +67,82 @@
         color: #0f172a;
     }
 
+    .screen-dashboard {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .reports-body-scroll {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding-right: 4px;
+        scrollbar-width: thin;
+        scrollbar-color: #cbd5e1 transparent;
+    }
+
+    .reports-body-scroll::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .reports-body-scroll::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 9999px;
+    }
+
+    @media (max-width: 900px) {
+        .screen-dashboard {
+            overflow: visible;
+        }
+        .reports-body-scroll {
+            overflow: visible;
+            padding-right: 0;
+        }
+    }
+
     /* Screen Metrics Cards */
     .screen-metrics-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-        gap: 20px;
-        margin-bottom: 32px;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+        margin-bottom: 16px;
+        flex-shrink: 0;
     }
 
     .screen-metric-card {
         background: #ffffff;
-        border: 1.5px solid #e2e8f0;
-        border-radius: 14px;
-        padding: 22px 24px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 16px 18px;
         position: relative;
         overflow: hidden;
-        transition: all 0.25s ease;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02);
-    }
-
-    .screen-metric-card:hover {
-        transform: translateY(-2px);
-        border-color: #cbd5e1;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-    }
-
-    .metric-icon-bubble {
-        position: absolute;
-        top: 20px;
-        right: 20px;
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
-        background: #f8fafc;
-        border: 1.5px solid #e2e8f0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.35rem;
     }
 
     .metric-top-label {
-        font-size: 0.78rem;
+        font-size: 0.72rem;
         text-transform: uppercase;
-        letter-spacing: 0.6px;
-        color: #475569;
-        font-weight: 800;
-        margin-bottom: 6px;
+        letter-spacing: 0.5px;
+        color: #64748b;
+        font-weight: 700;
+        margin-bottom: 4px;
     }
 
     .metric-main-value {
-        font-size: 2.1rem;
-        font-weight: 850;
-        line-height: 1.1;
-        margin-bottom: 6px;
-    }
-
-    .metric-sub-detail {
-        font-size: 0.82rem;
-        color: #64748b;
-        font-weight: 600;
+        font-size: 1.65rem;
+        font-weight: 800;
+        line-height: 1.15;
     }
 
     /* Screen Tables Layout */
     .screen-reports-two-col {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 28px;
-        margin-bottom: 30px;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 16px;
+        margin-bottom: 16px;
+        align-items: stretch;
     }
 
     @media (max-width: 960px) {
@@ -144,15 +153,15 @@
 
     .table-card {
         background: #ffffff;
-        border: 1.5px solid #e2e8f0;
-        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
         overflow: hidden;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 6px 18px rgba(0, 0, 0, 0.02);
+        height: 100%;
     }
 
     .table-card-header {
-        padding: 18px 22px;
-        border-bottom: 1.5px solid #e2e8f0;
+        padding: 12px 18px;
+        border-bottom: 1px solid #e2e8f0;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -160,8 +169,8 @@
     }
 
     .table-card-header h3 {
-        font-size: 1.1rem;
-        font-weight: 850;
+        font-size: 0.92rem;
+        font-weight: 750;
         color: #0f172a;
         margin: 0;
     }
@@ -174,18 +183,18 @@
 
     .custom-table th {
         background: #f8fafc;
-        padding: 14px 22px;
-        font-size: 0.8rem;
+        padding: 10px 18px;
+        font-size: 0.72rem;
         text-transform: uppercase;
-        letter-spacing: 0.6px;
-        color: #334155;
-        font-weight: 800;
-        border-bottom: 1.5px solid #e2e8f0;
+        letter-spacing: 0.5px;
+        color: #64748b;
+        font-weight: 700;
+        border-bottom: 1px solid #e2e8f0;
     }
 
     .custom-table td {
-        padding: 16px 22px;
-        font-size: 0.92rem;
+        padding: 10px 18px;
+        font-size: 0.86rem;
         border-bottom: 1px solid #f1f5f9;
         color: #1e293b;
     }
@@ -199,37 +208,35 @@
     }
 
     .badge-status {
-        padding: 4px 10px;
+        padding: 3px 9px;
         border-radius: var(--radius-full);
-        font-size: 0.75rem;
-        font-weight: 850;
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
+        font-size: 0.72rem;
+        font-weight: 650;
         display: inline-block;
     }
 
     .badge-blue {
-        background: #e0e7ff;
-        color: #4338ca;
-        border: 1.5px solid #c7d2fe;
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #e2e8f0;
     }
 
     .badge-green {
-        background: #dcfce7;
-        color: #15803d;
-        border: 1.5px solid #bbf7d0;
+        background: #f0fdf4;
+        color: #166534;
+        border: 1px solid #bbf7d0;
     }
 
     .badge-amber {
-        background: #fef3c7;
-        color: #b45309;
-        border: 1.5px solid #fde68a;
+        background: #fefce8;
+        color: #854d0e;
+        border: 1px solid #fef08a;
     }
 
     .badge-red {
-        background: #fee2e2;
-        color: #b91c1c;
-        border: 1.5px solid #fecaca;
+        background: #fef2f2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
     }
 
     /* ==========================================================================
@@ -548,8 +555,8 @@
      1. SCREEN-ONLY ANALYTICS DASHBOARD
      ========================================================================== -->
 <div class="screen-dashboard">
-    <div class="reports-action-bar" style="margin-bottom:20px;">
-        <h2 style="font-size:1.35rem; font-weight:800; color:#0f172a; letter-spacing:-0.4px; margin:0;">Performance & Financial Reports</h2>
+    <div class="reports-action-bar" style="margin-bottom:14px; flex-shrink:0;">
+        <h2 style="font-size:1.3rem; font-weight:800; color:#0f172a; letter-spacing:-0.4px; margin:0;">Reports Overview</h2>
 
         <div class="report-btn-group">
             <button type="button" class="btn-action-outline" onclick="openPrintPreview();">
@@ -567,134 +574,137 @@
     </div>
 
     <!-- Summary Metrics -->
-    <div class="screen-metrics-grid" style="gap:16px; margin-bottom:24px;">
-        <div class="screen-metric-card" style="border:1px solid #e2e8f0; border-radius:12px; padding:18px 20px; box-shadow:none;">
-            <div class="metric-top-label" style="color:#64748b; font-size:0.74rem;">Gross Revenue</div>
-            <div class="metric-main-value" style="color:#0f172a; font-size:1.75rem; margin-bottom:0;">${{ number_format($totalRevenue, 2) }}</div>
+    <div class="screen-metrics-grid">
+        <div class="screen-metric-card">
+            <div class="metric-top-label">Gross Revenue</div>
+            <div class="metric-main-value">${{ number_format($totalRevenue, 2) }}</div>
         </div>
 
-        <div class="screen-metric-card" style="border:1px solid #e2e8f0; border-radius:12px; padding:18px 20px; box-shadow:none;">
-            <div class="metric-top-label" style="color:#64748b; font-size:0.74rem;">Average Order Value</div>
-            <div class="metric-main-value" style="color:#0f172a; font-size:1.75rem; margin-bottom:0;">${{ number_format($averageOrderValue, 2) }}</div>
+        <div class="screen-metric-card">
+            <div class="metric-top-label">Average Order Value</div>
+            <div class="metric-main-value">${{ number_format($averageOrderValue, 2) }}</div>
         </div>
 
-        <div class="screen-metric-card" style="border:1px solid #e2e8f0; border-radius:12px; padding:18px 20px; box-shadow:none;">
-            <div class="metric-top-label" style="color:#64748b; font-size:0.74rem;">Units Sold</div>
-            <div class="metric-main-value" style="color:#0f172a; font-size:1.75rem; margin-bottom:0;">{{ number_format($totalUnitsSold ?? 0) }}</div>
+        <div class="screen-metric-card">
+            <div class="metric-top-label">Units Sold</div>
+            <div class="metric-main-value">{{ number_format($totalUnitsSold ?? 0) }}</div>
         </div>
 
-        <div class="screen-metric-card" style="border:1px solid #e2e8f0; border-radius:12px; padding:18px 20px; box-shadow:none;">
-            <div class="metric-top-label" style="color:#64748b; font-size:0.74rem;">Customers</div>
-            <div class="metric-main-value" style="color:#0f172a; font-size:1.75rem; margin-bottom:0;">{{ number_format($totalCustomers) }}</div>
+        <div class="screen-metric-card">
+            <div class="metric-top-label">Customers</div>
+            <div class="metric-main-value">{{ number_format($totalCustomers) }}</div>
         </div>
     </div>
 
-    <!-- Two-Column Reports Layout -->
-    <div class="screen-reports-two-col">
-        <!-- 1. Top Selling Products -->
-        <div class="table-card" style="border:1px solid #e2e8f0; border-radius:12px; box-shadow:none;">
-            <div class="table-card-header" style="padding:14px 20px; border-bottom:1px solid #e2e8f0;">
-                <h3 style="font-size:0.95rem;">Top Selling Products</h3>
+    <!-- Scrollable Tables Body -->
+    <div class="reports-body-scroll">
+        <!-- Two-Column Reports Layout -->
+        <div class="screen-reports-two-col">
+            <!-- 1. Top Selling Products -->
+            <div class="table-card">
+                <div class="table-card-header">
+                    <h3>Top Selling Products</h3>
+                </div>
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Units</th>
+                            <th style="text-align:right;">Revenue</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($topProducts as $tp)
+                            <tr>
+                                <td style="font-weight:600; color:#0f172a;">{{ $tp->product_name }}</td>
+                                <td style="color:#475569; white-space:nowrap;">{{ $tp->total_qty }} pcs</td>
+                                <td style="text-align:right; font-weight:700; color:#0f172a; white-space:nowrap;">${{ number_format($tp->total_revenue, 2) }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="3" style="text-align:center; padding:24px; color:#64748b;">No product sales recorded yet.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
-            <table class="custom-table">
-                <thead>
-                    <tr>
-                        <th>Product</th>
-                        <th>Units</th>
-                        <th style="text-align:right;">Revenue</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse ($topProducts as $tp)
+
+            <!-- 2. Order Pipeline By Status -->
+            <div class="table-card">
+                <div class="table-card-header">
+                    <h3>Order Pipeline ({{ $totalOrders }})</h3>
+                </div>
+                <table class="custom-table">
+                    <thead>
                         <tr>
-                            <td style="font-weight:650; color:#0f172a;">{{ $tp->product_name }}</td>
-                            <td style="color:#475569;">{{ $tp->total_qty }} pcs</td>
-                            <td style="text-align:right; font-weight:750; color:#0f172a;">${{ number_format($tp->total_revenue, 2) }}</td>
+                            <th>Status</th>
+                            <th>Orders</th>
+                            <th style="text-align:right;">Value</th>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="3" style="text-align:center; padding:24px; color:#64748b;">No product sales recorded yet.</td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        @forelse ($ordersByStatus as $obs)
+                            <tr>
+                                <td>
+                                    @php
+                                        $st = strtolower($obs->status);
+                                        $badgeClass = 'badge-blue';
+                                        if(in_array($st, ['delivered', 'completed', 'paid'])) $badgeClass = 'badge-green';
+                                        elseif(in_array($st, ['processing', 'pending'])) $badgeClass = 'badge-amber';
+                                        elseif(in_array($st, ['cancelled', 'failed', 'refunded'])) $badgeClass = 'badge-red';
+                                    @endphp
+                                    <span class="badge-status {{ $badgeClass }}">{{ ucfirst($obs->status) }}</span>
+                                </td>
+                                <td style="color:#475569;">{{ $obs->count }}</td>
+                                <td style="text-align:right; font-weight:700; color:#0f172a; white-space:nowrap;">${{ number_format($obs->revenue, 2) }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="3" style="text-align:center; padding:24px; color:#64748b;">No orders in pipeline.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
 
-        <!-- 2. Order Pipeline By Status -->
-        <div class="table-card" style="border:1px solid #e2e8f0; border-radius:12px; box-shadow:none;">
-            <div class="table-card-header" style="padding:14px 20px; border-bottom:1px solid #e2e8f0;">
-                <h3 style="font-size:0.95rem;">Order Pipeline ({{ $totalOrders }})</h3>
+        <!-- 3. Top VIP Customers -->
+        <div class="table-card" style="height:auto;">
+            <div class="table-card-header">
+                <h3>Top Customers</h3>
             </div>
             <table class="custom-table">
                 <thead>
                     <tr>
-                        <th>Status</th>
+                        <th>Customer</th>
+                        <th>Email</th>
                         <th>Orders</th>
-                        <th style="text-align:right;">Value</th>
+                        <th style="text-align:right;">Total Spend</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($ordersByStatus as $obs)
+                    @forelse ($topCustomers as $tc)
                         <tr>
-                            <td>
-                                @php
-                                    $st = strtolower($obs->status);
-                                    $badgeClass = 'badge-blue';
-                                    if(in_array($st, ['delivered', 'completed', 'paid'])) $badgeClass = 'badge-green';
-                                    elseif(in_array($st, ['processing', 'pending'])) $badgeClass = 'badge-amber';
-                                    elseif(in_array($st, ['cancelled', 'failed', 'refunded'])) $badgeClass = 'badge-red';
-                                @endphp
-                                <span class="badge-status {{ $badgeClass }}">{{ ucfirst($obs->status) }}</span>
+                            <td style="font-weight:600; color:#0f172a;">
+                                <div style="display:flex; align-items:center; gap:10px;">
+                                    <div style="width:28px; height:28px; border-radius:50%; background:#f1f5f9; border:1px solid #e2e8f0; display:flex; align-items:center; justify-content:center; color:#334155; font-size:0.74rem; font-weight:700;">
+                                        {{ strtoupper(substr($tc->customer_name, 0, 1)) }}
+                                    </div>
+                                    <span>{{ $tc->customer_name }}</span>
+                                </div>
                             </td>
-                            <td style="color:#475569;">{{ $obs->count }}</td>
-                            <td style="text-align:right; font-weight:750; color:#0f172a;">${{ number_format($obs->revenue, 2) }}</td>
+                            <td style="font-family:ui-monospace,SFMono-Regular,Consolas,monospace; color:#475569; font-size:0.82rem;">{{ $tc->customer_email }}</td>
+                            <td style="color:#475569;">{{ $tc->order_count }}</td>
+                            <td style="text-align:right; font-weight:700; color:#0f172a;">${{ number_format($tc->spend, 2) }}</td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="3" style="text-align:center; padding:24px; color:#64748b;">No orders in pipeline.</td>
+                            <td colspan="4" style="text-align:center; padding:24px; color:#64748b;">No customer purchase history yet.</td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
-    </div>
-
-    <!-- 3. Top VIP Customers -->
-    <div class="table-card" style="border:1px solid #e2e8f0; border-radius:12px; box-shadow:none;">
-        <div class="table-card-header" style="padding:14px 20px; border-bottom:1px solid #e2e8f0;">
-            <h3 style="font-size:0.95rem;">Top Customers</h3>
-        </div>
-        <table class="custom-table">
-            <thead>
-                <tr>
-                    <th>Customer</th>
-                    <th>Email</th>
-                    <th>Orders</th>
-                    <th style="text-align:right;">Total Spend</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse ($topCustomers as $tc)
-                    <tr>
-                        <td style="font-weight:650; color:#0f172a;">
-                            <div style="display:flex; align-items:center; gap:10px;">
-                                <div style="width:30px; height:30px; border-radius:50%; background:#f1f5f9; border:1px solid #e2e8f0; display:flex; align-items:center; justify-content:center; color:#334155; font-size:0.75rem; font-weight:700;">
-                                    {{ strtoupper(substr($tc->customer_name, 0, 1)) }}
-                                </div>
-                                <span>{{ $tc->customer_name }}</span>
-                            </div>
-                        </td>
-                        <td style="font-family:ui-monospace,SFMono-Regular,Consolas,monospace; color:#475569; font-size:0.84rem;">{{ $tc->customer_email }}</td>
-                        <td style="color:#475569;">{{ $tc->order_count }}</td>
-                        <td style="text-align:right; font-weight:750; color:#0f172a;">${{ number_format($tc->spend, 2) }}</td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="4" style="text-align:center; padding:24px; color:#64748b;">No customer purchase history yet.</td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
     </div>
 </div>
 
