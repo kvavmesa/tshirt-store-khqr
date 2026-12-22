@@ -249,43 +249,6 @@
         border-color: #cbd5e1;
     }
 
-    .showcase-badge-top {
-        position: absolute;
-        top: 20px;
-        left: 20px;
-        z-index: 5;
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        color: #0f172a;
-        font-size: 0.72rem;
-        font-weight: 800;
-        padding: 6px 14px;
-        border-radius: var(--radius-full);
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        letter-spacing: 0.5px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    }
-
-    .showcase-badge-rating {
-        position: absolute;
-        top: 20px;
-        right: 20px;
-        z-index: 5;
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        color: #b45309;
-        font-size: 0.78rem;
-        font-weight: 800;
-        padding: 6px 12px;
-        border-radius: var(--radius-full);
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    }
-
     .showcase-media {
         position: relative;
         width: 100%;
@@ -309,62 +272,6 @@
 
     .showcase-card:hover .showcase-img {
         transform: scale(1.05);
-    }
-
-    /* Floating Micro-Card 1: 240 GSM Luxury Cotton */
-    .floating-card-gsm {
-        position: absolute;
-        top: 240px;
-        left: -18px;
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 14px;
-        padding: 9px 14px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-        z-index: 6;
-        animation: float-slow 5s infinite alternate ease-in-out;
-    }
-
-    @keyframes float-slow {
-        0% { transform: translateY(0); }
-        100% { transform: translateY(-8px); }
-    }
-
-    .floating-icon-wrap {
-        width: 32px;
-        height: 32px;
-        border-radius: 8px;
-        background: #eff6ff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #2563eb;
-    }
-
-    /* Floating Micro-Card 2: Ready to Dispatch */
-    .floating-card-dispatch {
-        position: absolute;
-        top: 75px;
-        right: -18px;
-        background: #ffffff;
-        border: 1px solid rgba(16, 185, 129, 0.4);
-        border-radius: 14px;
-        padding: 8px 14px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-        z-index: 6;
-        animation: float-slow 6s 1s infinite alternate ease-in-out;
-    }
-
-    @media (max-width: 992px) {
-        .floating-card-gsm, .floating-card-dispatch {
-            display: none !important;
-        }
     }
 
     /* Showcase Bottom Details */
@@ -1471,35 +1378,8 @@
         <!-- Right: Interactive 3D Showcase Card -->
         <div class="hero-showcase">
             <div class="showcase-card">
-                <div class="showcase-badge-top">
-                    <span>🔥 #1 BESTSELLER</span>
-                </div>
-                <div class="showcase-badge-rating">
-                    <span>★ 5.0 (56 Reviews)</span>
-                </div>
-
                 <div class="showcase-media">
                     <img id="heroShowcaseImg" src="{{ asset('/images/products/tee-cyberpunk.jpg') }}" alt="Neo Cybernetics Tee" class="showcase-img">
-                </div>
-
-                <!-- Floating Micro-Card: 240 GSM -->
-                <div class="floating-card-gsm">
-                    <div class="floating-icon-wrap">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
-                    </div>
-                    <div>
-                        <div style="font-size:0.8rem; font-weight:800; color:#0f172a;">240 GSM Luxury</div>
-                        <div style="font-size:0.7rem; color:var(--text-muted);">Combed Organic Weave</div>
-                    </div>
-                </div>
-
-                <!-- Floating Micro-Card: Fast Shipping -->
-                <div class="floating-card-dispatch">
-                    <span style="font-size:0.9rem;">⚡</span>
-                    <div>
-                        <div style="font-size:0.78rem; font-weight:800; color:#059669;">In Stock & Ready</div>
-                        <div style="font-size:0.68rem; color:var(--text-muted);">Ships Tomorrow</div>
-                    </div>
                 </div>
 
                 <div class="showcase-info">
