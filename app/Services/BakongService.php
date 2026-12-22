@@ -157,7 +157,7 @@ class BakongService
             throw new \RuntimeException('KHQR generation failed: ' . $msg);
         }
 
-        $qrString = $this->withDynamicExpiration((string) $response->data['qr'], 15);
+        $qrString = $this->withDynamicExpiration((string) $response->data['qr'], 5);
         if (!BakongKHQR::verify($qrString)->isValid) {
             throw new \RuntimeException('Generated KHQR failed CRC/EMVCo validation.');
         }
@@ -195,7 +195,7 @@ class BakongService
      * Ensure Tag 99 contains both creationTimestamp (00) and expirationTimestamp (01)
      * as required by NBC Bakong Dynamic KHQR & ABA Mobile scanner, then recompute CRC16.
      */
-    public function withDynamicExpiration(string $qrString, int $ttlMinutes = 15): string
+    public function withDynamicExpiration(string $qrString, int $ttlMinutes = 5): string
     {
         $nowMs = (int) floor(microtime(true) * 1000);
         $expMs = $nowMs + ($ttlMinutes * 60 * 1000);
