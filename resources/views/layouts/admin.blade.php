@@ -15,21 +15,21 @@
             --bg-body: #f8fafc;
             --bg-sidebar: #ffffff;
             --bg-card: #ffffff;
-            --bg-card-hover: #f1f5f9;
+            --bg-card-hover: #f8fafc;
             --bg-input: #ffffff;
-            --accent-primary: #4f46e5;
-            --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #c026d3 100%);
+            --accent-primary: #0f172a;
+            --accent-gradient: #0f172a;
             --text-main: #0f172a;
             --text-muted: #64748b;
             --text-sub: #334155;
             --border-subtle: #e2e8f0;
-            --border-active: rgba(79, 70, 229, 0.4);
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 16px;
+            --border-active: #cbd5e1;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 12px;
             --radius-full: 9999px;
-            --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.05), 0 6px 16px rgba(0, 0, 0, 0.03);
-            --shadow-card-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+            --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-card-hover: 0 4px 12px rgba(15, 23, 42, 0.06);
         }
 
         * {
@@ -91,10 +91,10 @@
         }
 
         .sidebar-brand {
-            padding: 20px 20px 18px;
+            padding: 18px 20px;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 11px;
             border-bottom: 1px solid #f1f5f9;
             background: #ffffff;
             flex-shrink: 0;
@@ -107,34 +107,32 @@
         }
 
         .brand-badge {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 50%, #7c3aed 100%);
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: #0f172a;
             display: flex;
             align-items: center;
             justify-content: center;
             color: #ffffff;
-            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
             flex-shrink: 0;
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s;
+            transition: background 0.15s ease;
         }
 
         .sidebar-brand:hover .brand-badge {
-            transform: scale(1.06) rotate(-2deg);
-            box-shadow: 0 8px 22px rgba(79, 70, 229, 0.45);
+            background: #1e293b;
         }
 
         .brand-badge svg {
-            width: 22px;
-            height: 22px;
-            stroke-width: 2.2;
+            width: 18px;
+            height: 18px;
+            stroke-width: 2;
         }
 
         .brand-info {
             display: flex;
             flex-direction: column;
-            line-height: 1.25;
+            line-height: 1.2;
         }
 
         .brand-title-row {
@@ -144,34 +142,21 @@
         }
 
         .brand-name {
-            font-size: 1.18rem;
-            font-weight: 900;
-            letter-spacing: -0.5px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: -0.4px;
             color: #0f172a;
         }
 
         .brand-pro-badge {
-            font-size: 0.62rem;
-            font-weight: 850;
-            background: #eff6ff;
-            color: #2563eb;
-            border: 1px solid #bfdbfe;
-            padding: 1.5px 6px;
-            border-radius: 6px;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
+            display: none;
         }
 
         .brand-subtitle {
-            font-size: 0.68rem;
-            font-weight: 750;
-            letter-spacing: 0.8px;
-            color: #64748b;
-            text-transform: uppercase;
-            margin-top: 2px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-top: 1px;
         }
 
         .status-pulse-dot {
@@ -221,77 +206,68 @@
             align-items: center;
             justify-content: space-between;
             padding: 8px 12px;
-            border-radius: 11px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: #334155;
-            transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 8px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: #475569;
+            transition: background 0.15s ease, color 0.15s ease;
             position: relative;
-            margin-bottom: 2px;
+            margin-bottom: 1px;
         }
 
         .sidebar-link:hover {
             background: #f8fafc;
             color: #0f172a;
-            transform: translateX(2.5px);
         }
 
         .sidebar-link.active {
-            background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
-            color: #1d4ed8;
-            font-weight: 750;
-            box-shadow: inset 0 0 0 1px #dbeafe;
+            background: #f1f5f9;
+            color: #0f172a;
+            font-weight: 650;
         }
 
         .sidebar-link.active::before {
             content: '';
             position: absolute;
             left: 0;
-            top: 7px;
-            bottom: 7px;
-            width: 3.5px;
-            border-radius: 0 4px 4px 0;
-            background: linear-gradient(180deg, #2563eb, #4f46e5);
+            top: 8px;
+            bottom: 8px;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: #0f172a;
         }
 
         .link-left {
             display: flex;
             align-items: center;
-            gap: 11px;
+            gap: 10px;
         }
 
         /* Modern Crisp Vector Nav Icons */
         .nav-icon {
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #64748b;
-            transition: all 0.18s ease;
+            color: #94a3b8;
+            transition: color 0.15s ease;
             flex-shrink: 0;
         }
 
         .nav-icon svg {
-            width: 19px;
-            height: 19px;
+            width: 17px;
+            height: 17px;
             stroke: currentColor;
             fill: none;
-            stroke-width: 1.95;
+            stroke-width: 1.85;
             stroke-linecap: round;
             stroke-linejoin: round;
-            transition: all 0.18s ease;
         }
 
-        .sidebar-link:hover .nav-icon {
-            color: #0f172a;
-            transform: scale(1.08);
-        }
-
+        .sidebar-link:hover .nav-icon,
         .sidebar-link.active .nav-icon {
-            color: #2563eb;
-            filter: drop-shadow(0 2px 5px rgba(37, 99, 235, 0.3));
-            transform: scale(1.08);
+            color: #0f172a;
         }
 
         /* Nav Pills / Counters */
@@ -404,31 +380,21 @@
         }
 
         .profile-avatar-fallback {
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            color: #ffffff;
-            font-weight: 850;
-            font-size: 0.92rem;
+            background: #e2e8f0;
+            color: #334155;
+            font-weight: 700;
+            font-size: 0.88rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35);
-            border: 2px solid #ffffff;
+            border: 1px solid #cbd5e1;
         }
 
         .profile-online-dot {
-            width: 9.5px;
-            height: 9.5px;
-            border-radius: 50%;
-            background: #10b981;
-            border: 2px solid #ffffff;
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            box-shadow: 0 0 8px rgba(16, 185, 129, 0.9);
-            animation: pulse-dot 2.2s infinite ease-in-out;
+            display: none;
         }
 
         .profile-meta {
@@ -455,14 +421,7 @@
         }
 
         .profile-role-badge {
-            font-size: 0.60rem;
-            font-weight: 800;
-            background: #ecfdf5;
-            color: #059669;
-            border: 1px solid #a7f3d0;
-            padding: 1.5px 5.5px;
-            border-radius: 5px;
-            letter-spacing: 0.4px;
+            display: none;
         }
 
         .profile-email {
@@ -517,22 +476,19 @@
             gap: 6px;
             padding: 6.5px 10px;
             border-radius: 8px;
-            background: #fff1f2;
-            border: 1.5px solid #fecdd3;
-            color: #e11d48;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            color: #64748b;
             font-size: 0.78rem;
-            font-weight: 750;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.18s ease;
-            box-shadow: 0 1px 2px rgba(225, 29, 72, 0.05);
+            transition: all 0.15s ease;
         }
 
         .profile-logout-btn:hover {
-            background: #e11d48;
-            color: #ffffff;
-            border-color: #e11d48;
-            transform: translateY(-1px);
-            box-shadow: 0 3px 8px rgba(225, 29, 72, 0.25);
+            background: #fef2f2;
+            color: #dc2626;
+            border-color: #fecaca;
         }
 
         /* Main Workspace */
@@ -789,31 +745,21 @@
         }
 
         .header-avatar-fallback {
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            color: #ffffff;
-            font-weight: 850;
-            font-size: 0.90rem;
+            background: #e2e8f0;
+            color: #334155;
+            font-weight: 700;
+            font-size: 0.85rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 2px solid #ffffff;
-            box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
+            border: 1px solid #cbd5e1;
         }
 
         .header-online-dot {
-            width: 9.5px;
-            height: 9.5px;
-            border-radius: 50%;
-            background: #10b981;
-            border: 2px solid #ffffff;
-            position: absolute;
-            bottom: -1px;
-            right: -1px;
-            box-shadow: 0 0 6px rgba(16, 185, 129, 0.9);
-            animation: pulse-dot 2.2s infinite ease-in-out;
+            display: none;
         }
 
         .header-user-meta {
@@ -837,15 +783,7 @@
         }
 
         .header-user-badge {
-            font-size: 0.58rem;
-            font-weight: 850;
-            background: #ecfdf5;
-            color: #059669;
-            border: 1px solid #a7f3d0;
-            padding: 1px 5.5px;
-            border-radius: 9999px;
-            letter-spacing: 0.4px;
-            text-transform: uppercase;
+            display: none;
         }
 
         .header-user-email {
@@ -922,62 +860,58 @@
 
         /* Common Elements */
         .btn-primary {
-            background: var(--accent-gradient);
+            background: #0f172a;
             color: #ffffff !important;
-            padding: 9px 20px;
-            border-radius: var(--radius-full);
-            font-size: 0.88rem;
-            font-weight: 700;
-            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            border: 1px solid #0f172a;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35);
-            transition: all 0.2s ease;
+            transition: background 0.15s ease, transform 0.15s ease;
         }
 
         .btn-primary:hover {
-            opacity: 0.95;
+            background: #1e293b;
             transform: translateY(-1px);
-            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.45);
         }
 
         .btn-outline {
-            border: 1px solid var(--border-subtle);
-            color: var(--text-main);
-            padding: 8px 16px;
-            border-radius: var(--radius-full);
-            font-size: 0.88rem;
+            border: 1px solid #e2e8f0;
+            color: #334155;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 0.84rem;
             font-weight: 600;
             background: #ffffff;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
         }
 
         .btn-outline:hover {
             background: #f8fafc;
             border-color: #cbd5e1;
-            color: var(--accent-primary);
+            color: #0f172a;
         }
 
         .badge-status {
-            padding: 4px 10px;
-            border-radius: var(--radius-full);
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
+            padding: 3px 9px;
+            border-radius: 9999px;
+            font-size: 0.72rem;
+            font-weight: 650;
+            letter-spacing: 0.2px;
         }
 
-        .badge-green { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
-        .badge-yellow { background: #fef9c3; color: #a16207; border: 1px solid #fef08a; }
-        .badge-blue { background: #e0e7ff; color: #4338ca; border: 1px solid #c7d2fe; }
-        .badge-red { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+        .badge-green { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+        .badge-yellow { background: #fefce8; color: #854d0e; border: 1px solid #fef08a; }
+        .badge-blue { background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; }
+        .badge-red { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
 
         /* Data Tables */
         .table-card {
@@ -1273,9 +1207,7 @@
         .cool-modal-btn-confirm *,
         .badge-solid,
         .btn-executive-save-settings,
-        .btn-executive-save-settings *,
-        .settings-hero-banner,
-        .settings-hero-banner * {
+        .btn-executive-save-settings * {
             color: #ffffff !important;
         }
 
@@ -1325,9 +1257,8 @@
                     <div class="brand-info">
                         <div class="brand-title-row">
                             <span class="brand-name">T-Shirt Online</span>
-                            <span class="brand-pro-badge">PRO</span>
                         </div>
-                        <span class="brand-subtitle"><span class="status-pulse-dot"></span> STUDIO ADMIN</span>
+                        <span class="brand-subtitle">Admin Panel</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" onclick="closeAdminSidebar()" aria-label="Close menu" style="margin-right:12px;">✕</button>
@@ -1408,7 +1339,6 @@
                             </span>
                             <span>Order Management</span>
                         </span>
-                        <span class="nav-pill nav-pill-live"><span class="pulse-live-dot"></span> Live</span>
                     </a>
                 </li>
 
@@ -1444,7 +1374,7 @@
                             <span>Customer Inquiries</span>
                         </span>
                         @if ($unreadInquiriesNavCount > 0)
-                            <span class="nav-pill nav-pill-rose">{{ $unreadInquiriesNavCount }} New</span>
+                            <span class="nav-pill" style="background:#f1f5f9; color:#0f172a; border:1px solid #e2e8f0; font-weight:700;">{{ $unreadInquiriesNavCount }}</span>
                         @endif
                     </a>
                 </li>
@@ -1493,7 +1423,6 @@
                             </span>
                             <span>Review Management</span>
                         </span>
-                        <span class="nav-pill nav-pill-indigo">⭐ 5.0</span>
                     </a>
                 </li>
 
@@ -1632,7 +1561,7 @@
                         </svg>
                         <span>Inquiries</span>
                         @if (isset($unreadInquiriesNavCount) && $unreadInquiriesNavCount > 0)
-                            <span style="background:#ef4444; color:#ffffff; font-size:0.65rem; font-weight:850; padding:1.5px 6.5px; border-radius:999px; line-height:1.2;">
+                            <span style="background:#0f172a; color:#ffffff; font-size:0.68rem; font-weight:700; padding:1px 6.5px; border-radius:999px; line-height:1.25;">
                                 {{ $unreadInquiriesNavCount }}
                             </span>
                         @endif

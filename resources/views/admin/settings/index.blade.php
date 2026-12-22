@@ -12,26 +12,17 @@
        SETTINGS HERO BANNER & BENTO OVERVIEW
        ========================================================================== */
     .settings-hero-banner {
-        background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4338ca 100%);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: var(--radius-lg);
-        padding: 28px 32px;
-        margin-bottom: 26px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 20px 24px;
+        margin-bottom: 20px;
         position: relative;
         overflow: hidden;
-        box-shadow: 0 8px 30px rgba(49, 46, 129, 0.2);
     }
 
     .settings-hero-banner::before {
-        content: '';
-        position: absolute;
-        top: -90px;
-        right: -60px;
-        width: 280px;
-        height: 280px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(165, 180, 252, 0.25) 0%, rgba(192, 132, 252, 0.1) 50%, transparent 70%);
-        pointer-events: none;
+        display: none;
     }
 
     .settings-hero-flex {
@@ -45,51 +36,45 @@
     }
 
     .settings-hero-title {
-        font-size: 1.65rem;
-        font-weight: 850;
-        color: #ffffff !important;
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: #0f172a !important;
         letter-spacing: -0.4px;
-        margin-bottom: 6px;
+        margin-bottom: 4px;
     }
 
     .settings-hero-sub {
-        font-size: 0.94rem;
-        color: #e0e7ff !important;
-        line-height: 1.55;
-        font-weight: 500;
-        max-width: 580px;
+        display: none;
     }
 
     .settings-metrics-pills {
         display: flex;
-        gap: 12px;
+        gap: 10px;
         flex-wrap: wrap;
     }
 
     .metric-pill-item {
-        background: rgba(255, 255, 255, 0.15);
-        border: 1px solid rgba(255, 255, 255, 0.28);
-        backdrop-filter: blur(10px);
-        border-radius: 12px;
-        padding: 10px 18px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 8px 14px;
         display: flex;
         flex-direction: column;
-        gap: 3px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        gap: 2px;
     }
 
     .metric-pill-label {
-        font-size: 0.72rem;
-        font-weight: 800;
+        font-size: 0.7rem;
+        font-weight: 700;
         text-transform: uppercase;
-        color: #c7d2fe !important;
-        letter-spacing: 0.6px;
+        color: #64748b !important;
+        letter-spacing: 0.5px;
     }
 
     .metric-pill-val {
-        font-size: 0.95rem;
-        font-weight: 800;
-        color: #ffffff !important;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #0f172a !important;
         display: flex;
         align-items: center;
         gap: 6px;
@@ -100,45 +85,42 @@
        ========================================================================== */
     .settings-nav-bar {
         display: flex;
-        gap: 10px;
+        gap: 8px;
         overflow-x: auto;
         padding-bottom: 8px;
-        margin-bottom: 26px;
+        margin-bottom: 20px;
         border-bottom: 1px solid #e2e8f0;
     }
 
     .nav-tab-item {
-        padding: 11px 20px;
+        padding: 8px 16px;
         border-radius: var(--radius-full);
-        font-weight: 700;
-        font-size: 0.88rem;
+        font-weight: 600;
+        font-size: 0.84rem;
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        gap: 6px;
+        transition: all 0.15s ease;
         text-decoration: none;
         white-space: nowrap;
     }
 
     .nav-tab-item.active {
-        background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+        background: #0f172a;
         color: #ffffff !important;
-        box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
-        border: 1.5px solid transparent;
+        border: 1px solid #0f172a;
     }
 
     .nav-tab-item:not(.active) {
         background: #ffffff;
-        color: #334155;
-        border: 1.5px solid #cbd5e1;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        color: #475569;
+        border: 1px solid #e2e8f0;
     }
 
     .nav-tab-item:not(.active):hover {
         background: #f8fafc;
         color: #0f172a;
-        border-color: #94a3b8;
-        transform: translateY(-1px);
+        border-color: #cbd5e1;
     }
 
     /* ==========================================================================

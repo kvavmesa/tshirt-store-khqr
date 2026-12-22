@@ -148,24 +148,24 @@
     .promo-discount-badge {
         display: inline-flex;
         align-items: center;
-        font-weight: 850;
-        font-size: 0.85rem;
-        color: #047857;
-        background: #ecfdf5;
-        border: 1px solid #a7f3d0;
-        padding: 3px 10px;
-        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.8rem;
+        color: #0f172a;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        padding: 3px 9px;
+        border-radius: 6px;
     }
 
     .promo-status-active {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #ecfdf5;
-        border: 1px solid #a7f3d0;
-        color: #059669;
-        font-size: 0.75rem;
-        font-weight: 850;
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        color: #166534;
+        font-size: 0.74rem;
+        font-weight: 650;
         padding: 3px 9px;
         border-radius: 9999px;
     }
@@ -174,11 +174,11 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #fef3c7;
-        border: 1px solid #fde68a;
-        color: #b45309;
-        font-size: 0.75rem;
-        font-weight: 850;
+        background: #fefce8;
+        border: 1px solid #fef08a;
+        color: #854d0e;
+        font-size: 0.74rem;
+        font-weight: 650;
         padding: 3px 9px;
         border-radius: 9999px;
     }
@@ -189,9 +189,9 @@
         gap: 6px;
         background: #fef2f2;
         border: 1px solid #fecaca;
-        color: #dc2626;
-        font-size: 0.75rem;
-        font-weight: 850;
+        color: #991b1b;
+        font-size: 0.74rem;
+        font-weight: 650;
         padding: 3px 9px;
         border-radius: 9999px;
     }
@@ -209,10 +209,10 @@
         align-items: center;
         gap: 4px;
         padding: 5px 10px;
-        border-radius: 8px;
+        border-radius: 7px;
         font-size: 0.75rem;
-        font-weight: 750;
-        border: 1.5px solid #cbd5e1;
+        font-weight: 600;
+        border: 1px solid #e2e8f0;
         background: #ffffff;
         color: #334155;
         cursor: pointer;
@@ -222,45 +222,43 @@
 
     .btn-promo-action:hover {
         background: #f8fafc;
-        border-color: #94a3b8;
+        border-color: #cbd5e1;
         color: #0f172a;
-        transform: translateY(-1px);
     }
 
     .btn-promo-pause {
-        border-color: #fde68a;
-        background: #fffbeb;
-        color: #b45309;
+        border-color: #e2e8f0;
+        background: #ffffff;
+        color: #475569;
     }
 
     .btn-promo-pause:hover {
-        background: #fef3c7;
-        border-color: #f59e0b;
-        color: #92400e;
+        background: #fefce8;
+        border-color: #fde68a;
+        color: #854d0e;
     }
 
     .btn-promo-enable {
-        border-color: #a7f3d0;
-        background: #ecfdf5;
-        color: #059669;
+        border-color: #bbf7d0;
+        background: #ffffff;
+        color: #166534;
     }
 
     .btn-promo-enable:hover {
-        background: #d1fae5;
-        border-color: #10b981;
-        color: #047857;
+        background: #f0fdf4;
+        border-color: #86efac;
     }
 
     .btn-promo-delete {
-        border-color: #fecaca;
-        background: #fff5f5;
-        color: #dc2626;
+        border-color: #e2e8f0;
+        background: #ffffff;
+        color: #64748b;
     }
 
     .btn-promo-delete:hover {
-        background: #fee2e2;
-        border-color: #ef4444;
-        color: #991b1b;
+        background: #fef2f2;
+        border-color: #fecaca;
+        color: #dc2626;
     }
 
     /* Form Card Styling */
@@ -348,39 +346,27 @@
 @section('content')
 
     <!-- Header Box -->
-    <div class="promo-header-box">
+    <div class="promo-header-box" style="margin-bottom:18px;">
         <div class="promo-title-group">
-            <h2>Promotions & Discount Codes (ការបញ្ចុះតម្លៃ)</h2>
-            <p>Create, pause, activate, or remove discount codes for customer checkout.</p>
-        </div>
-    </div>
-
-    <!-- Helpful Tips & Visibility Banner -->
-    <div class="promo-tip-card">
-        <div class="promo-tip-icon">💡</div>
-        <div class="promo-tip-text">
-            <strong>វិធីបិទ/បើកផ្ទាំង Promotion លើ Home Page (How to Hide/Show Promo Banner):</strong><br>
-            នៅថ្ងៃណាដែលហាង<strong>មិនមាន Promotion</strong> ឬអ្នកចង់<strong>លាក់ផ្ទាំងបញ្ចុះតម្លៃពីទំព័រមុខហាង (Home Page)</strong> អ្នកគ្រាន់តែចុចប៊ូតុង <strong>⏸️ Pause (ផ្អាក)</strong> លើកូដបញ្ចុះតម្លៃ នោះផ្ទាំង Banner នៅលើ Home Page និង Top Announcement Bar នឹងត្រូវ<strong>បិទលាក់ដោយស្វ័យប្រវត្តិភ្លាមៗ!</strong><br>
-            នៅពេលចង់ដាក់ Promotion ឡើងវិញ គ្រាន់តែចុចប៊ូតុង <strong>▶️ Enable</strong> នោះផ្ទាំង Banner នឹងបង្ហាញឡើងវិញភ្លាមៗ។
+            <h2 style="font-size:1.35rem; margin:0;">Promotions & Discount Codes</h2>
         </div>
     </div>
 
     <div class="promo-main-grid">
         <!-- 1. All Promotions Table Card -->
-        <div class="promo-studio-card">
-            <div class="promo-card-header">
-                <h3>
-                    <span>🏷️ All Discount Codes</span>
-                    <span class="promo-badge-counter">{{ $promotions->count() }} Codes</span>
+        <div class="promo-studio-card" style="border-width:1px; border-radius:12px;">
+            <div class="promo-card-header" style="border-bottom-width:1px; padding:14px 18px;">
+                <h3 style="font-size:0.95rem;">
+                    <span>Discount Codes</span>
+                    <span class="promo-badge-counter">{{ $promotions->count() }}</span>
                 </h3>
-                <span style="font-size:0.75rem; color:#64748b; font-weight:600;">Syncs live with checkout</span>
             </div>
 
             <div style="overflow-x:auto;">
                 <table class="promo-table">
                     <thead>
                         <tr>
-                            <th>Coupon Code</th>
+                            <th>Code</th>
                             <th>Discount</th>
                             <th>Min Spend</th>
                             <th>Uses</th>
@@ -393,13 +379,12 @@
                             <tr>
                                 <td>
                                     <div class="promo-code-chip">
-                                        <span>🏷️</span>
                                         <span>{{ $promo->code }}</span>
                                     </div>
-                                    <div style="font-size:0.75rem; color:#64748b; margin-top:3px;">
-                                        {{ $promo->description ?: 'General checkout promotion' }}
+                                    <div style="font-size:0.74rem; color:#64748b; margin-top:2px;">
+                                        {{ $promo->description ?: 'Checkout discount' }}
                                         @if ($promo->expires_at)
-                                            • <span style="color:{{ $promo->expires_at->isPast() ? '#dc2626' : '#64748b' }}; font-weight:600;">Exp: {{ $promo->expires_at->format('M d, Y') }}</span>
+                                            • <span style="color:{{ $promo->expires_at->isPast() ? '#dc2626' : '#64748b' }};">Exp: {{ $promo->expires_at->format('M d, Y') }}</span>
                                         @endif
                                     </div>
                                 </td>
@@ -407,64 +392,52 @@
                                     <span class="promo-discount-badge">{{ $promo->discount_percent }}% OFF</span>
                                 </td>
                                 <td>
-                                    <span style="font-weight:700; color:#0f172a;">${{ number_format($promo->min_spend, 2) }}</span>
+                                    <span style="font-weight:650; color:#0f172a;">${{ number_format($promo->min_spend, 2) }}</span>
                                 </td>
                                 <td>
-                                    <span style="font-size:0.82rem; font-weight:600; color:#64748b;">{{ $promo->uses_count }} orders</span>
+                                    <span style="font-size:0.82rem; color:#64748b;">{{ $promo->uses_count }}</span>
                                 </td>
                                 <td>
                                     @if ($promo->status == 'Active')
-                                        <span class="promo-status-active">
-                                            <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#10b981;"></span>
-                                            Active (កំពុងដំណើរការ)
-                                        </span>
+                                        <span class="promo-status-active">Active</span>
                                     @elseif ($promo->status == 'Disabled')
-                                        <span class="promo-status-disabled">
-                                            <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#f59e0b;"></span>
-                                            Disabled (ផ្អាក/បិទ)
-                                        </span>
+                                        <span class="promo-status-disabled">Disabled</span>
                                     @else
-                                        <span class="promo-status-expired">
-                                            <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#ef4444;"></span>
-                                            {{ $promo->status }}
-                                        </span>
+                                        <span class="promo-status-expired">{{ $promo->status }}</span>
                                     @endif
                                 </td>
                                 <td style="text-align:right;">
                                     <div class="promo-actions-group">
-                                        <!-- Edit Button -->
-                                        <button type="button" class="btn-promo-action" onclick='openEditPromo(@json($promo))' title="Edit discount percentage or rules">
-                                            ✏️ Edit
+                                        <button type="button" class="btn-promo-action" onclick='openEditPromo(@json($promo))' title="Edit">
+                                            Edit
                                         </button>
 
-                                        <!-- Quick Pause / Enable Toggle (បិទ ឬ បើក Promotion) -->
                                         <form action="{{ route('admin.promotions.toggle', $promo->id) }}" method="POST" style="display:inline;">
                                             @csrf
                                             @if ($promo->status === 'Active')
-                                                <button type="submit" class="btn-promo-action btn-promo-pause" title="Click to Pause: Hides promo from Homepage & Checkout">
-                                                    ⏸️ Pause (បិទ)
+                                                <button type="submit" class="btn-promo-action btn-promo-pause" title="Pause">
+                                                    Pause
                                                 </button>
                                             @else
-                                                <button type="submit" class="btn-promo-action btn-promo-enable" title="Click to Activate: Shows promo banner on Homepage">
-                                                    ▶️ Enable (បើក)
+                                                <button type="submit" class="btn-promo-action btn-promo-enable" title="Enable">
+                                                    Enable
                                                 </button>
                                             @endif
                                         </form>
 
-                                        <!-- Delete Button with Safety Modal Confirmation -->
                                         <form action="{{ route('admin.promotions.destroy', $promo->id) }}" method="POST"
                                               data-confirm="Are you sure you want to permanently delete this discount code? Customers holding this code will no longer be able to use it."
                                               data-confirm-title="Delete Promotion?"
-                                              data-confirm-item="🏷️ {{ $promo->code }} ({{ $promo->discount_percent }}% OFF)"
+                                              data-confirm-item="{{ $promo->code }} ({{ $promo->discount_percent }}% OFF)"
                                               data-confirm-badge="MARKETING PROMOTION"
                                               data-confirm-btn="Delete Promo"
                                               data-confirm-type="danger"
-                                              data-confirm-icon="🏷️"
+                                              data-confirm-icon="trash"
                                               style="display:inline;">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn-promo-action btn-promo-delete" title="Delete promotion code">
-                                                🗑️
+                                            <button type="submit" class="btn-promo-action btn-promo-delete" title="Delete">
+                                                Delete
                                             </button>
                                         </form>
                                     </div>
@@ -473,7 +446,7 @@
                         @empty
                             <tr>
                                 <td colspan="6" style="text-align:center; padding:36px; color:#64748b;">
-                                    No promotions found. You can create a new promotion using the form on the right.
+                                    No promotions found.
                                 </td>
                             </tr>
                         @endforelse
@@ -483,18 +456,17 @@
         </div>
 
         <!-- 2. Create Promotion Form Card -->
-        <div class="promo-studio-card promo-form-panel">
-            <div style="display:flex; align-items:center; gap:10px; margin-bottom:20px; padding-bottom:12px; border-bottom:1.5px solid #f1f5f9;">
-                <span style="font-size:1.3rem;">✨</span>
-                <h3 style="font-size:1.1rem; font-weight:850; color:#0f172a; margin:0;">Create New Promo Code</h3>
+        <div class="promo-studio-card promo-form-panel" style="border-width:1px; border-radius:12px;">
+            <div style="margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid #f1f5f9;">
+                <h3 style="font-size:1rem; font-weight:750; color:#0f172a; margin:0;">New Promo Code</h3>
             </div>
 
             <form action="{{ route('admin.promotions.store') }}" method="POST">
                 @csrf
 
                 <div class="promo-form-group">
-                    <label class="promo-form-label">Coupon Code (កូដបញ្ចុះតម្លៃ) *</label>
-                    <input type="text" name="code" required class="promo-input-ctrl" style="text-transform:uppercase; font-family:'JetBrains Mono', monospace; font-weight:800;" placeholder="e.g. SUMMER25">
+                    <label class="promo-form-label">Coupon Code *</label>
+                    <input type="text" name="code" required class="promo-input-ctrl" style="text-transform:uppercase; font-family:'JetBrains Mono', monospace; font-weight:700;" placeholder="e.g. SUMMER25">
                 </div>
 
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;" class="promo-form-group">
@@ -510,27 +482,27 @@
                 </div>
 
                 <div class="promo-form-group">
-                    <label class="promo-form-label">Campaign Description (ការពិពណ៌នា)</label>
-                    <input type="text" name="description" class="promo-input-ctrl" placeholder="e.g. Special weekend flash sale">
+                    <label class="promo-form-label">Description</label>
+                    <input type="text" name="description" class="promo-input-ctrl" placeholder="e.g. Weekend flash sale">
                 </div>
 
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;" class="promo-form-group">
                     <div>
-                        <label class="promo-form-label">Initial Status</label>
+                        <label class="promo-form-label">Status</label>
                         <select name="status" class="promo-input-ctrl">
-                            <option value="Active">Active (បើកដំណើរការ)</option>
-                            <option value="Disabled">Disabled (បិទ/ផ្អាក)</option>
+                            <option value="Active">Active</option>
+                            <option value="Disabled">Disabled</option>
                         </select>
                     </div>
 
                     <div>
-                        <label class="promo-form-label">Expiry Date (ថ្ងៃផុតកំណត់)</label>
+                        <label class="promo-form-label">Expiry Date</label>
                         <input type="date" name="expires_at" class="promo-input-ctrl">
                     </div>
                 </div>
 
                 <button type="submit" class="promo-btn-submit">
-                    <span>Create Promotion Code →</span>
+                    <span>Create Code</span>
                 </button>
             </form>
         </div>

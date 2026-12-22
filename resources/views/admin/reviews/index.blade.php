@@ -4,28 +4,25 @@
 @section('page-title', 'Customer Review Moderation')
 
 @section('content')
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:16px;">
-        <div>
-            <h2 style="font-size:1.6rem; font-weight:850; color:#0f172a; letter-spacing:-0.4px;">Customer Reviews & Ratings</h2>
-            <p style="color:#475569; font-size:0.92rem; font-weight:500;">Moderate customer product ratings, approve pending submissions, or hide spam.</p>
-        </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:14px;">
+        <h2 style="font-size:1.35rem; font-weight:800; color:#0f172a; letter-spacing:-0.4px; margin:0;">Customer Reviews</h2>
     </div>
 
     <!-- Status Tabs -->
-    <div style="display:flex; gap:10px; margin-bottom:24px; flex-wrap:wrap;">
+    <div style="display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap;">
         @foreach ($counts as $stName => $stCount)
             @php
                 $isActive = (request('status') == $stName) || (!request('status') && $stName == 'All');
             @endphp
             <a href="{{ route('admin.reviews.index', ['status' => ($stName == 'All' ? null : $stName)]) }}" 
                class="btn-outline" 
-               style="{{ $isActive ? 'background:#4f46e5; border-color:#4f46e5; color:#ffffff; font-weight:750;' : 'background:#ffffff; color:#334155; font-weight:600;' }}">
-                {{ $stName }} Reviews <span style="background:{{ $isActive ? 'rgba(255,255,255,0.25)' : '#f1f5f9' }}; color:{{ $isActive ? '#ffffff' : '#475569' }}; padding:2px 8px; border-radius:10px; font-size:0.75rem; margin-left:4px; font-weight:800;">{{ $stCount }}</span>
+               style="{{ $isActive ? 'background:#0f172a; border-color:#0f172a; color:#ffffff; font-weight:650;' : 'background:#ffffff; border:1px solid #e2e8f0; color:#475569; font-weight:550;' }} border-radius:9999px; padding:6px 14px; font-size:0.82rem;">
+                {{ $stName }} <span style="background:{{ $isActive ? 'rgba(255,255,255,0.2)' : '#f1f5f9' }}; color:{{ $isActive ? '#ffffff' : '#475569' }}; padding:1px 7px; border-radius:9999px; font-size:0.74rem; margin-left:4px; font-weight:700;">{{ $stCount }}</span>
             </a>
         @endforeach
     </div>
 
-    <div class="table-card">
+    <div class="table-card" style="border-radius:12px;">
         <table class="custom-table">
             <thead>
                 <tr>
@@ -42,27 +39,21 @@
                 @forelse ($reviews as $review)
                     <tr>
                         <td>
-                            <strong style="color:#0f172a; font-size:0.95rem; font-weight:800;">{{ $review->reviewer_name }}</strong>
-                            <div style="font-size:0.78rem; color:#64748b; font-weight:600;">{{ $review->reviewer_email }}</div>
+                            <strong style="color:#0f172a; font-size:0.9rem; font-weight:700;">{{ $review->reviewer_name }}</strong>
+                            <div style="font-size:0.76rem; color:#64748b;">{{ $review->reviewer_email }}</div>
                         </td>
                         <td>
                             @if ($review->product)
-                                <div>
-                                    <a href="{{ route('admin.products.edit', $review->product->id) }}" style="color:#0f172a; font-weight:800; text-decoration:none; display:block;" title="Edit Product in Admin">
-                                        {{ $review->product->name }}
-                                    </a>
-                                    <a href="{{ route('product.detail', $review->product->id) }}" target="_blank" style="display:inline-flex; align-items:center; gap:4px; font-size:0.75rem; color:#4f46e5; font-weight:700; text-decoration:none; margin-top:3px;">
-                                        <span>View on Storefront</span>
-                                        <span style="font-size:0.8rem;">↗</span>
-                                    </a>
-                                </div>
+                                <a href="{{ route('admin.products.edit', $review->product->id) }}" style="color:#0f172a; font-weight:650; text-decoration:none; display:block;" title="Edit Product">
+                                    {{ $review->product->name }}
+                                </a>
                             @else
-                                <span style="color:#64748b; font-weight:600;">Deleted Product</span>
+                                <span style="color:#64748b;">Deleted Product</span>
                             @endif
                         </td>
-                        <td><span style="display:inline-flex; align-items:center; gap:3px; background:#fef3c7; color:#b45309; border:1px solid #fde68a; padding:2px 8px; border-radius:9999px; font-weight:800; font-size:0.8rem;">★ {{ $review->rating }}</span></td>
+                        <td><span style="display:inline-flex; align-items:center; gap:3px; background:#f1f5f9; color:#0f172a; border:1px solid #e2e8f0; padding:2px 8px; border-radius:6px; font-weight:700; font-size:0.78rem;">★ {{ $review->rating }}</span></td>
                         <td>
-                            <div style="max-width:320px; font-size:0.9rem; color:#1e293b; line-height:1.5; font-weight:500;">
+                            <div style="max-width:320px; font-size:0.86rem; color:#334155; line-height:1.45;">
                                 "{{ $review->comment }}"
                             </div>
                         </td>
@@ -75,14 +66,14 @@
                                 <span class="badge-status badge-red">Hidden</span>
                             @endif
                         </td>
-                        <td style="font-size:0.82rem; color:#64748b; font-weight:600;">{{ $review->created_at->format('M d, Y') }}</td>
+                        <td style="font-size:0.8rem; color:#64748b;">{{ $review->created_at->format('M d, Y') }}</td>
                         <td style="text-align:right;">
                             <div style="display:flex; justify-content:flex-end; gap:6px;">
                                 @if ($review->status !== 'Approved')
                                     <form action="{{ route('admin.reviews.status', $review->id) }}" method="POST">
                                         @csrf
                                         <input type="hidden" name="status" value="Approved">
-                                        <button type="submit" style="background:#ecfdf5; color:#15803d; border:1px solid #86efac; padding:5px 12px; font-size:0.78rem; font-weight:750; border-radius:6px; cursor:pointer;">Approve</button>
+                                        <button type="submit" style="background:#ffffff; color:#166534; border:1px solid #bbf7d0; padding:5px 10px; font-size:0.76rem; font-weight:600; border-radius:6px; cursor:pointer;">Approve</button>
                                     </form>
                                 @endif
 
@@ -90,7 +81,7 @@
                                     <form action="{{ route('admin.reviews.status', $review->id) }}" method="POST">
                                         @csrf
                                         <input type="hidden" name="status" value="Hidden">
-                                        <button type="submit" style="background:#fef3c7; color:#b45309; border:1px solid #fde68a; padding:5px 12px; font-size:0.78rem; font-weight:750; border-radius:6px; cursor:pointer;">Hide</button>
+                                        <button type="submit" style="background:#ffffff; color:#475569; border:1px solid #e2e8f0; padding:5px 10px; font-size:0.76rem; font-weight:600; border-radius:6px; cursor:pointer;">Hide</button>
                                     </form>
                                 @endif
 
@@ -104,7 +95,7 @@
                                       data-confirm-icon="🗑️">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn-outline" style="padding:4px 8px; font-size:0.75rem; color:#f87171; transition:all 0.2s;">Delete</button>
+                                    <button type="submit" style="background:#ffffff; color:#64748b; border:1px solid #e2e8f0; padding:5px 10px; font-size:0.76rem; font-weight:600; border-radius:6px; cursor:pointer;" onmouseover="this.style.background='#fef2f2'; this.style.color='#dc2626'; this.style.borderColor='#fecaca';" onmouseout="this.style.background='#ffffff'; this.style.color='#64748b'; this.style.borderColor='#e2e8f0';">Delete</button>
                                 </form>
                             </div>
                         </td>

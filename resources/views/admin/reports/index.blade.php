@@ -26,48 +26,44 @@
     }
 
     .btn-print-primary {
-        background: var(--accent-gradient);
+        background: #0f172a;
         color: #ffffff;
-        font-weight: 700;
-        font-size: 0.9rem;
-        padding: 10px 20px;
-        border-radius: var(--radius-md);
+        font-weight: 600;
+        font-size: 0.84rem;
+        padding: 8px 16px;
+        border-radius: 8px;
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        border: none;
+        gap: 6px;
+        border: 1px solid #0f172a;
         cursor: pointer;
-        box-shadow: 0 4px 18px rgba(99, 102, 241, 0.4);
-        transition: all 0.2s ease;
+        transition: background 0.15s ease;
     }
 
     .btn-print-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 24px rgba(99, 102, 241, 0.6);
+        background: #1e293b;
         color: #ffffff;
     }
 
     .btn-action-outline {
         background: #ffffff;
-        border: 1.5px solid #cbd5e1;
-        color: #1e293b;
-        font-weight: 700;
-        font-size: 0.88rem;
-        padding: 9px 18px;
-        border-radius: var(--radius-md);
+        border: 1px solid #e2e8f0;
+        color: #334155;
+        font-weight: 600;
+        font-size: 0.84rem;
+        padding: 8px 14px;
+        border-radius: 8px;
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
         cursor: pointer;
-        transition: all 0.2s ease;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        transition: all 0.15s ease;
     }
 
     .btn-action-outline:hover {
         background: #f8fafc;
-        border-color: #94a3b8;
-        color: #4f46e5;
-        transform: translateY(-1px);
+        border-color: #cbd5e1;
+        color: #0f172a;
     }
 
     /* Screen Metrics Cards */
@@ -656,102 +652,68 @@
      1. SCREEN-ONLY ANALYTICS DASHBOARD
      ========================================================================== -->
 <div class="screen-dashboard">
-    <div class="reports-action-bar">
-        <div>
-            <div style="display:flex; align-items:center; gap:10px;">
-                <h2 style="font-size:1.6rem; font-weight:850; color:#0f172a; letter-spacing:-0.4px; margin:0;">Performance & Financial Reports</h2>
-                <span style="background:#eef2ff; color:#4f46e5; font-size:0.75rem; font-weight:800; padding:3px 10px; border-radius:9999px; border:1px solid #c7d2fe;">
-                    Analytics
-                </span>
-            </div>
-            <p style="color:#475569; font-size:0.92rem; font-weight:500; margin-top:4px; margin-bottom:0;">Analyze sales volume, best-performing t-shirts, order throughput, and top customers.</p>
-        </div>
+    <div class="reports-action-bar" style="margin-bottom:20px;">
+        <h2 style="font-size:1.35rem; font-weight:800; color:#0f172a; letter-spacing:-0.4px; margin:0;">Performance & Financial Reports</h2>
 
         <div class="report-btn-group">
-            <!-- Print Preview Modal Trigger -->
             <button type="button" class="btn-action-outline" onclick="openPrintPreview();">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                    <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-                <span>Preview Document Sheet</span>
+                <span>Preview Sheet</span>
             </button>
 
-            <!-- CSV Exporter Button -->
-            <button type="button" class="btn-action-outline" onclick="exportReportToCSV();" title="Download raw report as Excel / CSV">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="7 10 12 15 17 10"></polyline>
-                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
+            <button type="button" class="btn-action-outline" onclick="exportReportToCSV();" title="Download CSV">
                 <span>Export CSV</span>
             </button>
 
-            <!-- Export / Print PDF Button (Triggers window.print with our clean @media print stylesheet) -->
             <button type="button" class="btn-print-primary" onclick="window.print();">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-                    <rect x="6" y="14" width="12" height="8"></rect>
-                </svg>
-                <span>Export / Print PDF</span>
+                <span>Export PDF</span>
             </button>
         </div>
     </div>
 
     <!-- Summary Metrics -->
-    <div class="screen-metrics-grid">
-        <div class="screen-metric-card" style="border-color:#bbf7d0;">
-            <div class="metric-icon-bubble" style="background:#dcfce7; border-color:#86efac;">💵</div>
-            <div class="metric-top-label" style="color:#15803d;">Gross Revenue</div>
-            <div class="metric-main-value" style="color:#15803d;">${{ number_format($totalRevenue, 2) }}</div>
-            <div class="metric-sub-detail">Total verified store sales</div>
+    <div class="screen-metrics-grid" style="gap:16px; margin-bottom:24px;">
+        <div class="screen-metric-card" style="border:1px solid #e2e8f0; border-radius:12px; padding:18px 20px; box-shadow:none;">
+            <div class="metric-top-label" style="color:#64748b; font-size:0.74rem;">Gross Revenue</div>
+            <div class="metric-main-value" style="color:#0f172a; font-size:1.75rem; margin-bottom:0;">${{ number_format($totalRevenue, 2) }}</div>
         </div>
 
-        <div class="screen-metric-card">
-            <div class="metric-icon-bubble">📊</div>
-            <div class="metric-top-label">Average Order Value</div>
-            <div class="metric-main-value" style="color:#0f172a;">${{ number_format($averageOrderValue, 2) }}</div>
-            <div class="metric-sub-detail">Per transaction checkout</div>
+        <div class="screen-metric-card" style="border:1px solid #e2e8f0; border-radius:12px; padding:18px 20px; box-shadow:none;">
+            <div class="metric-top-label" style="color:#64748b; font-size:0.74rem;">Average Order Value</div>
+            <div class="metric-main-value" style="color:#0f172a; font-size:1.75rem; margin-bottom:0;">${{ number_format($averageOrderValue, 2) }}</div>
         </div>
 
-        <div class="screen-metric-card" style="border-color:#c7d2fe;">
-            <div class="metric-icon-bubble" style="background:#eef2ff; border-color:#c7d2fe;">👕</div>
-            <div class="metric-top-label" style="color:#4338ca;">Total Units Sold</div>
-            <div class="metric-main-value" style="color:#4338ca;">{{ number_format($totalUnitsSold ?? 0) }} <span style="font-size:1.1rem; color:#64748b; font-weight:600;">pcs</span></div>
-            <div class="metric-sub-detail">Across all catalog categories</div>
+        <div class="screen-metric-card" style="border:1px solid #e2e8f0; border-radius:12px; padding:18px 20px; box-shadow:none;">
+            <div class="metric-top-label" style="color:#64748b; font-size:0.74rem;">Units Sold</div>
+            <div class="metric-main-value" style="color:#0f172a; font-size:1.75rem; margin-bottom:0;">{{ number_format($totalUnitsSold ?? 0) }}</div>
         </div>
 
-        <div class="screen-metric-card">
-            <div class="metric-icon-bubble">👥</div>
-            <div class="metric-top-label">Customer Accounts</div>
-            <div class="metric-main-value" style="color:#0f172a;">{{ number_format($totalCustomers) }} <span style="font-size:1.1rem; color:#64748b; font-weight:600;">buyers</span></div>
-            <div class="metric-sub-detail">Registered shoppers database</div>
+        <div class="screen-metric-card" style="border:1px solid #e2e8f0; border-radius:12px; padding:18px 20px; box-shadow:none;">
+            <div class="metric-top-label" style="color:#64748b; font-size:0.74rem;">Customers</div>
+            <div class="metric-main-value" style="color:#0f172a; font-size:1.75rem; margin-bottom:0;">{{ number_format($totalCustomers) }}</div>
         </div>
     </div>
 
     <!-- Two-Column Reports Layout -->
     <div class="screen-reports-two-col">
         <!-- 1. Top Selling Products -->
-        <div class="table-card">
-            <div class="table-card-header">
-                <h3>Top Selling Designs & Products</h3>
-                <span style="font-size:0.75rem; color:#4338ca; background:#eef2ff; border:1px solid #c7d2fe; padding:3px 9px; border-radius:9999px; font-weight:800;">BY QUANTITY</span>
+        <div class="table-card" style="border:1px solid #e2e8f0; border-radius:12px; box-shadow:none;">
+            <div class="table-card-header" style="padding:14px 20px; border-bottom:1px solid #e2e8f0;">
+                <h3 style="font-size:0.95rem;">Top Selling Products</h3>
             </div>
             <table class="custom-table">
                 <thead>
                     <tr>
-                        <th>T-Shirt Design</th>
+                        <th>Product</th>
                         <th>Units</th>
-                        <th style="text-align:right;">Generated Revenue</th>
+                        <th style="text-align:right;">Revenue</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($topProducts as $tp)
                         <tr>
-                            <td style="font-weight:800; color:#0f172a;">{{ $tp->product_name }}</td>
-                            <td style="font-weight:650; color:#334155;">{{ $tp->total_qty }} pcs</td>
-                            <td style="text-align:right; font-weight:850; color:#0f172a;">${{ number_format($tp->total_revenue, 2) }}</td>
+                            <td style="font-weight:650; color:#0f172a;">{{ $tp->product_name }}</td>
+                            <td style="color:#475569;">{{ $tp->total_qty }} pcs</td>
+                            <td style="text-align:right; font-weight:750; color:#0f172a;">${{ number_format($tp->total_revenue, 2) }}</td>
                         </tr>
                     @empty
                         <tr>
@@ -763,17 +725,16 @@
         </div>
 
         <!-- 2. Order Pipeline By Status -->
-        <div class="table-card">
-            <div class="table-card-header">
-                <h3>Order Fulfillment Pipeline</h3>
-                <span style="font-size:0.75rem; color:#334155; background:#f1f5f9; border:1px solid #e2e8f0; padding:3px 9px; border-radius:9999px; font-weight:800;">{{ $totalOrders }} TOTAL ORDERS</span>
+        <div class="table-card" style="border:1px solid #e2e8f0; border-radius:12px; box-shadow:none;">
+            <div class="table-card-header" style="padding:14px 20px; border-bottom:1px solid #e2e8f0;">
+                <h3 style="font-size:0.95rem;">Order Pipeline ({{ $totalOrders }})</h3>
             </div>
             <table class="custom-table">
                 <thead>
                     <tr>
-                        <th>Status Stage</th>
-                        <th>Volume</th>
-                        <th style="text-align:right;">Stage Value</th>
+                        <th>Status</th>
+                        <th>Orders</th>
+                        <th style="text-align:right;">Value</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -787,10 +748,10 @@
                                     elseif(in_array($st, ['processing', 'pending'])) $badgeClass = 'badge-amber';
                                     elseif(in_array($st, ['cancelled', 'failed', 'refunded'])) $badgeClass = 'badge-red';
                                 @endphp
-                                <span class="badge-status {{ $badgeClass }}">{{ strtoupper($obs->status) }}</span>
+                                <span class="badge-status {{ $badgeClass }}">{{ ucfirst($obs->status) }}</span>
                             </td>
-                            <td style="font-weight:650; color:#334155;">{{ $obs->count }} orders</td>
-                            <td style="text-align:right; font-weight:850; color:#0f172a;">${{ number_format($obs->revenue, 2) }}</td>
+                            <td style="color:#475569;">{{ $obs->count }}</td>
+                            <td style="text-align:right; font-weight:750; color:#0f172a;">${{ number_format($obs->revenue, 2) }}</td>
                         </tr>
                     @empty
                         <tr>
@@ -803,34 +764,33 @@
     </div>
 
     <!-- 3. Top VIP Customers -->
-    <div class="table-card">
-        <div class="table-card-header">
-            <h3>VIP Customers by Lifetime Value (LTV)</h3>
-            <span style="font-size:0.75rem; color:#15803d; background:#dcfce7; border:1px solid #86efac; padding:3px 9px; border-radius:9999px; font-weight:800;">TOP ACCOUNTS</span>
+    <div class="table-card" style="border:1px solid #e2e8f0; border-radius:12px; box-shadow:none;">
+        <div class="table-card-header" style="padding:14px 20px; border-bottom:1px solid #e2e8f0;">
+            <h3 style="font-size:0.95rem;">Top Customers</h3>
         </div>
         <table class="custom-table">
             <thead>
                 <tr>
-                    <th>Customer Name</th>
-                    <th>Email Address</th>
-                    <th>Completed Orders</th>
-                    <th style="text-align:right;">Lifetime Spend</th>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Orders</th>
+                    <th style="text-align:right;">Total Spend</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse ($topCustomers as $tc)
                     <tr>
-                        <td style="font-weight:800; color:#0f172a;">
+                        <td style="font-weight:650; color:#0f172a;">
                             <div style="display:flex; align-items:center; gap:10px;">
-                                <div style="width:32px; height:32px; border-radius:50%; background:var(--accent-gradient); display:flex; align-items:center; justify-content:center; color:#ffffff; font-size:0.78rem; font-weight:800; box-shadow:0 2px 6px rgba(79,70,229,0.25);">
+                                <div style="width:30px; height:30px; border-radius:50%; background:#f1f5f9; border:1px solid #e2e8f0; display:flex; align-items:center; justify-content:center; color:#334155; font-size:0.75rem; font-weight:700;">
                                     {{ strtoupper(substr($tc->customer_name, 0, 1)) }}
                                 </div>
                                 <span>{{ $tc->customer_name }}</span>
                             </div>
                         </td>
-                        <td style="font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-weight:650; color:#1e293b; font-size:0.88rem;">{{ $tc->customer_email }}</td>
-                        <td style="font-weight:650; color:#334155;">{{ $tc->order_count }} purchases</td>
-                        <td style="text-align:right; font-weight:850; color:#0f172a; font-size:1rem;">${{ number_format($tc->spend, 2) }}</td>
+                        <td style="font-family:ui-monospace,SFMono-Regular,Consolas,monospace; color:#475569; font-size:0.84rem;">{{ $tc->customer_email }}</td>
+                        <td style="color:#475569;">{{ $tc->order_count }}</td>
+                        <td style="text-align:right; font-weight:750; color:#0f172a;">${{ number_format($tc->spend, 2) }}</td>
                     </tr>
                 @empty
                     <tr>

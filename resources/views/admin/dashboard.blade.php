@@ -63,10 +63,14 @@
         stroke-linejoin: round;
     }
 
-    .icon-sales { background: #eef2ff; color: #4f46e5; }
-    .icon-orders { background: #f5f3ff; color: #7c3aed; }
-    .icon-customers { background: #ecfdf5; color: #059669; }
-    .icon-products { background: #fdf2f8; color: #db2777; }
+    .icon-sales,
+    .icon-orders,
+    .icon-customers,
+    .icon-products {
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #e2e8f0;
+    }
 
     .kpi-value {
         font-size: 2rem;
@@ -295,17 +299,16 @@
 
         <!-- Sales Overview & Order Pipeline -->
         <div class="section-card">
-            <h3 style="font-size:1.15rem; font-weight:800; color:var(--text-main); margin-bottom:14px;">Sales Overview & Pipeline</h3>
-            <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:20px;">Breakdown of current orders progressing through fulfillment stages.</p>
+            <h3 style="font-size:1.1rem; font-weight:750; color:var(--text-main); margin-bottom:16px;">Order Pipeline</h3>
 
             <div class="status-bars">
                 @php
                     $colors = [
-                        'Pending' => '#f59e0b',
-                        'Processing' => '#6366f1',
-                        'Shipped' => '#0ea5e9',
-                        'Delivered' => '#10b981',
-                        'Cancelled' => '#ef4444',
+                        'Pending' => '#94a3b8',
+                        'Processing' => '#475569',
+                        'Shipped' => '#334155',
+                        'Delivered' => '#16a34a',
+                        'Cancelled' => '#dc2626',
                     ];
                 @endphp
 

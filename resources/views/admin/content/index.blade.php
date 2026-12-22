@@ -5,9 +5,8 @@
 
 @section('content')
     <div style="max-width:900px; margin:0 auto;">
-        <div style="margin-bottom:24px;">
-            <h2 style="font-size:1.6rem; font-weight:800; color:#ffffff;">Storefront Content & Homepage Banners</h2>
-            <p style="color:var(--text-muted); font-size:0.9rem;">Modify top announcements, hero taglines, featured collection items, and about/contact info.</p>
+        <div style="margin-bottom:20px;">
+            <h2 style="font-size:1.35rem; font-weight:800; color:#0f172a; margin:0;">Storefront Content</h2>
         </div>
 
         <form action="{{ route('admin.content.update') }}" method="POST" enctype="multipart/form-data">
@@ -30,16 +29,8 @@
 
             <!-- 2. Lookbook Editorial Campaign Banner (The Concrete Canvas) -->
             <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:28px; margin-bottom:24px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                    <div>
-                        <h3 style="font-size:1.25rem; font-weight:800; color:#ffffff; display:flex; align-items:center; gap:8px;">
-                            <span>📸 2. Lookbook Editorial Campaign Banner (ផ្ទាំងរូបភាព Banner ទំព័រដើម)</span>
-                            <span style="font-size:0.72rem; background:rgba(99,102,241,0.2); color:#a5b4fc; padding:2px 8px; border-radius:9999px; font-weight:700;">HOMEPAGE SPOTLIGHT</span>
-                        </h3>
-                        <p style="color:var(--text-muted); font-size:0.85rem; margin-top:3px;">
-                            Change the large middle banner picture ("The Concrete Canvas") and customize its editorial text.
-                        </p>
-                    </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                    <h3 style="font-size:1.1rem; font-weight:750; color:#0f172a; margin:0;">2. Lookbook Campaign Banner</h3>
                 </div>
 
                 <!-- Current Banner Preview with Live Overlay -->
@@ -66,25 +57,22 @@
 
                 <!-- Picture Upload Controls -->
                 <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:16px; margin-bottom:18px;">
-                    <!-- Upload From Computer -->
+                    <!-- Upload From Device -->
                     <div onclick="document.getElementById('lookbook_image_file').click()" 
-                         style="border:2px dashed rgba(99,102,241,0.45); background:rgba(99,102,241,0.05); border-radius:var(--radius-md); padding:16px; text-align:center; cursor:pointer; transition:all 0.2s;"
-                         onmouseover="this.style.borderColor='#818cf8'; this.style.background='rgba(99,102,241,0.1)';"
-                         onmouseout="this.style.borderColor='rgba(99,102,241,0.45)'; this.style.background='rgba(99,102,241,0.05)';">
+                         style="border:1.5px dashed #cbd5e1; background:#f8fafc; border-radius:var(--radius-md); padding:16px; text-align:center; cursor:pointer; transition:all 0.2s;"
+                         onmouseover="this.style.borderColor='#0f172a'; this.style.background='#f1f5f9';"
+                         onmouseout="this.style.borderColor='#cbd5e1'; this.style.background='#f8fafc';">
                         <input type="file" id="lookbook_image_file" name="lookbook_image_file" accept="image/*" style="display:none;" onchange="previewBannerFile(this)">
-                        <div style="width:38px; height:38px; border-radius:50%; background:rgba(99,102,241,0.18); display:inline-flex; align-items:center; justify-content:center; color:#818cf8; margin-bottom:8px;">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                        </div>
-                        <div style="font-size:0.88rem; font-weight:700; color:#fff; margin-bottom:3px;">Upload New Banner Picture from Device</div>
-                        <div style="font-size:0.72rem; color:var(--text-muted); margin-bottom:6px;">Click or Drag & Drop (PNG, JPG, WEBP)</div>
-                        <span class="btn-primary" style="font-size:0.72rem; padding:4px 14px; pointer-events:none; border-radius:9999px;">Browse Computer...</span>
+                        <div style="font-size:0.86rem; font-weight:700; color:#0f172a; margin-bottom:3px;">Upload Banner Image</div>
+                        <div style="font-size:0.72rem; color:var(--text-muted); margin-bottom:8px;">PNG, JPG, WEBP</div>
+                        <span class="btn-outline" style="font-size:0.74rem; padding:4px 12px; pointer-events:none;">Browse File</span>
                     </div>
 
                     <!-- Presets or Image Path URL -->
                     <div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:14px; display:flex; flex-direction:column; justify-content:space-between;">
                         <div>
-                            <label style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Or Paste Image URL / Path</label>
-                            <input type="text" id="lookbook_banner_image_input" name="lookbook_banner_image" class="form-control" style="width:100%; background:#0a0e17; border:1px solid var(--border-subtle); color:#fff; padding:8px 10px; border-radius:var(--radius-md); font-size:0.82rem; margin-bottom:8px;" value="{{ $settings['lookbook_banner_image'] }}" oninput="previewBannerUrl(this.value)">
+                            <label style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Image URL / Path</label>
+                            <input type="text" id="lookbook_banner_image_input" name="lookbook_banner_image" class="form-control" style="width:100%; padding:8px 10px; border-radius:var(--radius-md); font-size:0.82rem; margin-bottom:8px;" value="{{ $settings['lookbook_banner_image'] }}" oninput="previewBannerUrl(this.value)">
                         </div>
                         
                         <div>

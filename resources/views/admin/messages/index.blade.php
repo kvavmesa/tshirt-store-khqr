@@ -89,24 +89,13 @@
         height: 24px;
     }
 
-    .stat-icon-all {
-        background: #eff6ff;
-        color: #2563eb;
-    }
-
-    .stat-icon-unread {
-        background: #fff1f2;
-        color: #e11d48;
-    }
-
-    .stat-icon-replied {
-        background: #ecfdf5;
-        color: #059669;
-    }
-
+    .stat-icon-all,
+    .stat-icon-unread,
+    .stat-icon-replied,
     .stat-icon-telegram {
-        background: #f0f9ff;
-        color: #0284c7;
+        background: #f1f5f9;
+        color: #475569;
+        border: 1px solid #e2e8f0;
     }
 
     /* Filter & Search Bar */
@@ -318,20 +307,20 @@
     .subject-pill {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
         padding: 3px 9px;
-        border-radius: 8px;
-        font-size: 0.76rem;
-        font-weight: 800;
-        letter-spacing: 0.2px;
+        border-radius: 6px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        background: #f1f5f9 !important;
+        color: #334155 !important;
+        border: 1px solid #e2e8f0 !important;
     }
 
-    .pill-order { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
-    .pill-sizing { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
-    .pill-custom { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
-    .pill-returns { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
-    .pill-wholesale { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
-    .pill-default { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .pill-order, .pill-sizing, .pill-custom, .pill-returns, .pill-wholesale, .pill-default {
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #e2e8f0;
+    }
 
     /* Message Preview */
     .msg-preview-text {
@@ -420,27 +409,17 @@
         transform: translateY(-1px);
     }
 
-    .action-btn-primary {
-        background: #eff6ff;
-        border-color: #bfdbfe;
-        color: #2563eb;
-    }
-
-    .action-btn-primary:hover {
-        background: #2563eb;
-        border-color: #2563eb;
-        color: #ffffff;
-    }
-
+    .action-btn-primary,
     .action-btn-reply {
-        background: #f5f3ff;
-        border-color: #ddd6fe;
-        color: #6d28d9;
+        background: #ffffff;
+        border-color: #e2e8f0;
+        color: #475569;
     }
 
+    .action-btn-primary:hover,
     .action-btn-reply:hover {
-        background: #6d28d9;
-        border-color: #6d28d9;
+        background: #0f172a;
+        border-color: #0f172a;
         color: #ffffff;
     }
 
@@ -560,22 +539,15 @@
     <!-- Header -->
     <div class="inquiries-header">
         <div class="inquiries-title-block">
-            <h2>
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                </svg>
-                <span>Customer Inquiries & Messages</span>
-            </h2>
-            <p>គ្រប់គ្រងសារ និងសំណួរដែលអតិថិជនបានផ្ញើតាមរយៈទំព័រ Contact Page • ឆ្លើយតបអតិថិជនតាម Email ផ្ទាល់</p>
+            <h2 style="font-size:1.35rem; margin:0;">Customer Inquiries</h2>
         </div>
 
-        <div style="display:flex; align-items:center; gap:10px;">
-            <a href="{{ route('admin.settings.index') }}#telegram" class="btn-outline" style="font-size:0.84rem; padding:8px 14px; display:inline-flex; align-items:center; gap:6px;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2"><path d="M22 2L11 13"></path><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-                <span>Telegram Bot Alerts</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+            <a href="{{ route('admin.settings.index') }}#telegram" class="btn-outline" style="font-size:0.82rem; padding:7px 14px;">
+                Telegram Alerts
             </a>
-            <a href="{{ route('contact') }}" target="_blank" class="btn-outline" style="font-size:0.84rem; padding:8px 14px; display:inline-flex; align-items:center; gap:6px;">
-                <span>View Contact Page ↗</span>
+            <a href="{{ route('contact') }}" target="_blank" class="btn-outline" style="font-size:0.82rem; padding:7px 14px;">
+                Contact Page ↗
             </a>
         </div>
     </div>
@@ -696,18 +668,13 @@
                 <tbody>
                     @php
                         $avatarGradients = [
-                            'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)',
-                            'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%)',
-                            'linear-gradient(135deg, #ec4899 0%, #be185d 100%)',
-                            'linear-gradient(135deg, #10b981 0%, #047857 100%)',
-                            'linear-gradient(135deg, #f59e0b 0%, #b45309 100%)',
-                            'linear-gradient(135deg, #06b6d4 0%, #0e7490 100%)',
+                            '#e2e8f0',
                         ];
                     @endphp
 
                     @forelse ($messages as $idx => $msg)
                         @php
-                            $grad = $avatarGradients[$idx % count($avatarGradients)];
+                            $grad = $avatarGradients[0];
                             $initial = strtoupper(substr($msg->name ?: 'C', 0, 1));
                             $subj = strtolower($msg->subject ?: '');
                             $pillClass = 'pill-default';
@@ -743,7 +710,7 @@
                         <tr class="{{ $msg->status === 'unread' ? 'is-unread' : '' }}" id="message-row-{{ $msg->id }}">
                             <td>
                                 <div class="sender-cell">
-                                    <div class="sender-avatar" style="background: {{ $grad }};">
+                                    <div class="sender-avatar" style="background: {{ $grad }}; color:#334155; box-shadow:none; border:1px solid #cbd5e1;">
                                         {{ $initial }}
                                     </div>
                                     <div class="sender-meta">

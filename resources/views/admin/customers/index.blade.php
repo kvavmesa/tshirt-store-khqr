@@ -75,24 +75,22 @@
     }
 
     .search-submit-btn {
-        background: var(--accent-gradient);
+        background: #0f172a;
         color: #ffffff;
-        border: none;
-        padding: 9px 20px;
+        border: 1px solid #0f172a;
+        padding: 8px 18px;
         border-radius: var(--radius-full);
-        font-size: 0.88rem;
-        font-weight: 750;
+        font-size: 0.84rem;
+        font-weight: 600;
         cursor: pointer;
-        box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
-        transition: all 0.2s ease;
+        transition: background 0.15s ease;
         display: inline-flex;
         align-items: center;
         gap: 6px;
     }
 
     .search-submit-btn:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 6px 18px rgba(79, 70, 229, 0.45);
+        background: #1e293b;
     }
 
     .search-results-pill {
@@ -161,75 +159,72 @@
     }
 
     .avatar-sm {
-        width: 38px;
-        height: 38px;
+        width: 34px;
+        height: 34px;
         border-radius: 50%;
-        background: var(--accent-gradient);
+        background: #f1f5f9 !important;
+        border: 1px solid #e2e8f0;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #ffffff;
-        font-weight: 800;
-        font-size: 0.85rem;
+        color: #334155 !important;
+        font-weight: 700;
+        font-size: 0.82rem;
         flex-shrink: 0;
-        box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
     }
 
     .badge-status {
-        padding: 4px 10px;
+        padding: 3px 9px;
         border-radius: var(--radius-full);
-        font-size: 0.75rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
+        font-size: 0.72rem;
+        font-weight: 650;
+        letter-spacing: 0.2px;
         display: inline-flex;
         align-items: center;
         gap: 5px;
     }
 
     .badge-blue {
-        background: #e0e7ff;
-        color: #4338ca;
-        border: 1.5px solid #c7d2fe;
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #e2e8f0;
     }
 
     .badge-spend {
         color: #0f172a;
-        font-weight: 850;
-        font-size: 1rem;
+        font-weight: 750;
+        font-size: 0.94rem;
     }
 
     .btn-profile {
         background: #ffffff;
-        border: 1.5px solid #cbd5e1;
-        color: #1e293b;
-        padding: 6px 14px;
-        border-radius: 8px;
-        font-size: 0.82rem;
-        font-weight: 750;
+        border: 1px solid #e2e8f0;
+        color: #334155;
+        padding: 5px 12px;
+        border-radius: 7px;
+        font-size: 0.78rem;
+        font-weight: 600;
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 5px;
         transition: all 0.15s ease;
         text-decoration: none;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
     }
 
     .btn-profile:hover {
-        background: #eef2ff;
-        border-color: #c7d2fe;
-        color: #4f46e5;
-        transform: translateY(-1px);
+        background: #f8fafc;
+        border-color: #cbd5e1;
+        color: #0f172a;
     }
 
     .btn-delete-customer {
-        background: #fff1f2;
-        border: 1.5px solid #fecdd3;
-        color: #be123c;
-        padding: 6px 12px;
-        border-radius: 8px;
-        font-size: 0.82rem;
-        font-weight: 750;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        color: #64748b;
+        padding: 5px 10px;
+        border-radius: 7px;
+        font-size: 0.78rem;
+        font-weight: 600;
         display: inline-flex;
         align-items: center;
         gap: 5px;
@@ -238,20 +233,19 @@
     }
 
     .btn-delete-customer:hover {
-        background: #e11d48;
-        border-color: #e11d48;
-        color: #ffffff;
-        transform: translateY(-1px);
+        background: #fef2f2;
+        border-color: #fecaca;
+        color: #dc2626;
     }
 
     .btn-block-customer {
-        background: #fff7ed;
-        border: 1.5px solid #fed7aa;
-        color: #c2410c;
-        padding: 6px 12px;
-        border-radius: 8px;
-        font-size: 0.82rem;
-        font-weight: 750;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        color: #64748b;
+        padding: 5px 10px;
+        border-radius: 7px;
+        font-size: 0.78rem;
+        font-weight: 600;
         display: inline-flex;
         align-items: center;
         gap: 5px;
@@ -260,20 +254,19 @@
     }
 
     .btn-block-customer:hover {
-        background: #ea580c;
-        border-color: #ea580c;
-        color: #ffffff;
-        transform: translateY(-1px);
+        background: #fff7ed;
+        border-color: #fed7aa;
+        color: #c2410c;
     }
 
     .btn-unblock-customer {
-        background: #ecfdf5;
-        border: 1.5px solid #a7f3d0;
-        color: #047857;
-        padding: 6px 12px;
-        border-radius: 8px;
-        font-size: 0.82rem;
-        font-weight: 750;
+        background: #ffffff;
+        border: 1px solid #bbf7d0;
+        color: #166534;
+        padding: 5px 10px;
+        border-radius: 7px;
+        font-size: 0.78rem;
+        font-weight: 600;
         display: inline-flex;
         align-items: center;
         gap: 5px;
@@ -282,10 +275,8 @@
     }
 
     .btn-unblock-customer:hover {
-        background: #059669;
-        border-color: #059669;
-        color: #ffffff;
-        transform: translateY(-1px);
+        background: #f0fdf4;
+        border-color: #86efac;
     }
 
     .badge-banned {
@@ -317,17 +308,9 @@
 
     <div class="customers-header-bar">
         <div>
-            <div style="display:flex; align-items:center; gap:10px;">
-                <h2 style="font-size:1.6rem; font-weight:850; color:#0f172a; letter-spacing:-0.4px; margin:0;">
-                    User & Admin Accounts ({{ $customers->total() }})
-                </h2>
-                <span style="background:#eef2ff; color:#4f46e5; font-size:0.75rem; font-weight:800; padding:3px 10px; border-radius:9999px; border:1px solid #c7d2fe;">
-                    Directory
-                </span>
-            </div>
-            <p style="color:#475569; font-size:0.92rem; font-weight:500; margin-top:4px; margin-bottom:0;">
-                Search and manage customer profiles, admin emails, total orders, and user accounts.
-            </p>
+            <h2 style="font-size:1.35rem; font-weight:800; color:#0f172a; letter-spacing:-0.4px; margin:0;">
+                Accounts ({{ $customers->total() }})
+            </h2>
 
             @if(request('search'))
                 <div class="search-results-pill">
@@ -370,96 +353,60 @@
     </div>
 
     <!-- OVERVIEW KPI CARDS -->
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:18px; margin-bottom:24px;">
-        <!-- Card 1: All Accounts -->
-        <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:14px; padding:18px 20px; box-shadow:0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.02); display:flex; flex-direction:column; justify-content:space-between;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <span style="background:#f1f5f9; color:#334155; font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; padding:3px 9px; border-radius:6px; border:1px solid #e2e8f0;">
-                    Total Accounts
-                </span>
-                <span style="font-size:1.1rem;">👥</span>
-            </div>
-            <div>
-                <div style="font-size:1.9rem; font-weight:850; color:#0f172a; line-height:1.1;">
-                    {{ number_format($roleCounts['all'] ?? 0) }}
-                    <span style="font-size:0.88rem; color:#64748b; font-weight:600;">registered</span>
-                </div>
-                <div style="font-size:0.78rem; color:#475569; font-weight:600; margin-top:4px;">All platform users & admins</div>
-            </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:16px; margin-bottom:20px;">
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:18px 20px;">
+            <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:#64748b; margin-bottom:6px;">Total Accounts</div>
+            <div style="font-size:1.75rem; font-weight:800; color:#0f172a; line-height:1.1;">{{ number_format($roleCounts['all'] ?? 0) }}</div>
         </div>
 
-        <!-- Card 2: Customers -->
-        <div style="background:#ffffff; border:1.5px solid #bbf7d0; border-radius:14px; padding:18px 20px; box-shadow:0 1px 3px rgba(16,185,129,0.06), 0 4px 12px rgba(16,185,129,0.04); display:flex; flex-direction:column; justify-content:space-between;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <span style="background:#dcfce7; color:#15803d; font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; padding:3px 9px; border-radius:6px; border:1px solid #86efac;">
-                    Store Shoppers
-                </span>
-                <span style="font-size:1.1rem;">🛍️</span>
-            </div>
-            <div>
-                <div style="font-size:1.9rem; font-weight:850; color:#15803d; line-height:1.1;">
-                    {{ number_format($roleCounts['user'] ?? 0) }}
-                    <span style="font-size:0.88rem; color:#166534; font-weight:600;">customers</span>
-                </div>
-                <div style="font-size:0.78rem; color:#15803d; font-weight:600; margin-top:4px;">Buying & browsing accounts</div>
-            </div>
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:18px 20px;">
+            <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:#64748b; margin-bottom:6px;">Customers</div>
+            <div style="font-size:1.75rem; font-weight:800; color:#0f172a; line-height:1.1;">{{ number_format($roleCounts['user'] ?? 0) }}</div>
         </div>
 
-        <!-- Card 3: Admins -->
-        <div style="background:#ffffff; border:1.5px solid #d8b4fe; border-radius:14px; padding:18px 20px; box-shadow:0 1px 3px rgba(168,85,247,0.06), 0 4px 12px rgba(168,85,247,0.04); display:flex; flex-direction:column; justify-content:space-between;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <span style="background:#f3e8ff; color:#7e22ce; font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; padding:3px 9px; border-radius:6px; border:1px solid #d8b4fe;">
-                    Admin Accounts
-                </span>
-                <span style="font-size:1.1rem;">🛡️</span>
-            </div>
-            <div>
-                <div style="font-size:1.9rem; font-weight:850; color:#7e22ce; line-height:1.1;">
-                    {{ number_format($roleCounts['admin'] ?? 0) }}
-                    <span style="font-size:0.88rem; color:#6b21a8; font-weight:600;">managers</span>
-                </div>
-                <div style="font-size:0.78rem; color:#7e22ce; font-weight:600; margin-top:4px;">Store operations & staff</div>
-            </div>
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:18px 20px;">
+            <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:#64748b; margin-bottom:6px;">Admins</div>
+            <div style="font-size:1.75rem; font-weight:800; color:#0f172a; line-height:1.1;">{{ number_format($roleCounts['admin'] ?? 0) }}</div>
         </div>
     </div>
 
     <!-- ROLE FILTER TABS -->
-    <div style="display:flex; gap:10px; margin-bottom:22px; flex-wrap:wrap; align-items:center;">
+    <div style="display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; align-items:center;">
         @php
             $currentRole = request('role', 'all');
         @endphp
         <a href="{{ route('admin.customers.index', array_merge(request()->except(['page', 'role']), ['role' => 'all'])) }}" 
            class="btn-outline" 
-           style="{{ $currentRole === 'all' ? 'background:#4f46e5; border-color:#4f46e5; color:#ffffff; font-weight:750; box-shadow:0 2px 6px rgba(79,70,229,0.25);' : 'background:#ffffff; border:1.5px solid #cbd5e1; color:#334155; font-weight:650;' }}">
-            👥 All Accounts
-            <span style="background:{{ $currentRole === 'all' ? 'rgba(255,255,255,0.25)' : '#f1f5f9' }}; color:{{ $currentRole === 'all' ? '#ffffff' : '#475569' }}; padding:2px 8px; border-radius:10px; font-size:0.75rem; margin-left:6px; font-weight:800; border:{{ $currentRole === 'all' ? 'none' : '1px solid #e2e8f0' }};">
+           style="{{ $currentRole === 'all' ? 'background:#0f172a; border-color:#0f172a; color:#ffffff; font-weight:650;' : 'background:#ffffff; border:1px solid #e2e8f0; color:#475569; font-weight:550;' }} border-radius:9999px; padding:6px 14px; font-size:0.82rem;">
+            All
+            <span style="background:{{ $currentRole === 'all' ? 'rgba(255,255,255,0.2)' : '#f1f5f9' }}; color:{{ $currentRole === 'all' ? '#ffffff' : '#475569' }}; padding:1px 7px; border-radius:9999px; font-size:0.74rem; margin-left:4px; font-weight:700;">
                 {{ $roleCounts['all'] ?? 0 }}
             </span>
         </a>
 
         <a href="{{ route('admin.customers.index', array_merge(request()->except(['page', 'role']), ['role' => 'admin'])) }}" 
            class="btn-outline" 
-           style="{{ $currentRole === 'admin' ? 'background:#7e22ce; border-color:#7e22ce; color:#ffffff; font-weight:750; box-shadow:0 2px 6px rgba(126,34,206,0.25);' : 'background:#ffffff; border:1.5px solid #cbd5e1; color:#334155; font-weight:650;' }}">
-            🛡️ Admin Accounts (អ៊ីមែល Admin)
-            <span style="background:{{ $currentRole === 'admin' ? 'rgba(255,255,255,0.25)' : '#f3e8ff' }}; color:{{ $currentRole === 'admin' ? '#ffffff' : '#7e22ce' }}; padding:2px 8px; border-radius:10px; font-size:0.75rem; margin-left:6px; font-weight:800; border:{{ $currentRole === 'admin' ? 'none' : '1px solid #d8b4fe' }};">
+           style="{{ $currentRole === 'admin' ? 'background:#0f172a; border-color:#0f172a; color:#ffffff; font-weight:650;' : 'background:#ffffff; border:1px solid #e2e8f0; color:#475569; font-weight:550;' }} border-radius:9999px; padding:6px 14px; font-size:0.82rem;">
+            Admins
+            <span style="background:{{ $currentRole === 'admin' ? 'rgba(255,255,255,0.2)' : '#f1f5f9' }}; color:{{ $currentRole === 'admin' ? '#ffffff' : '#475569' }}; padding:1px 7px; border-radius:9999px; font-size:0.74rem; margin-left:4px; font-weight:700;">
                 {{ $roleCounts['admin'] ?? 0 }}
             </span>
         </a>
 
         <a href="{{ route('admin.customers.index', array_merge(request()->except(['page', 'role']), ['role' => 'user'])) }}" 
            class="btn-outline" 
-           style="{{ $currentRole === 'user' ? 'background:#0284c7; border-color:#0284c7; color:#ffffff; font-weight:750; box-shadow:0 2px 6px rgba(2,132,199,0.25);' : 'background:#ffffff; border:1.5px solid #cbd5e1; color:#334155; font-weight:650;' }}">
-            👤 Customers (អតិថិជន)
-            <span style="background:{{ $currentRole === 'user' ? 'rgba(255,255,255,0.25)' : '#f0f9ff' }}; color:{{ $currentRole === 'user' ? '#ffffff' : '#0369a1' }}; padding:2px 8px; border-radius:10px; font-size:0.75rem; margin-left:6px; font-weight:800; border:{{ $currentRole === 'user' ? 'none' : '1px solid #bae6fd' }};">
+           style="{{ $currentRole === 'user' ? 'background:#0f172a; border-color:#0f172a; color:#ffffff; font-weight:650;' : 'background:#ffffff; border:1px solid #e2e8f0; color:#475569; font-weight:550;' }} border-radius:9999px; padding:6px 14px; font-size:0.82rem;">
+            Customers
+            <span style="background:{{ $currentRole === 'user' ? 'rgba(255,255,255,0.2)' : '#f1f5f9' }}; color:{{ $currentRole === 'user' ? '#ffffff' : '#475569' }}; padding:1px 7px; border-radius:9999px; font-size:0.74rem; margin-left:4px; font-weight:700;">
                 {{ $roleCounts['user'] ?? 0 }}
             </span>
         </a>
 
         <a href="{{ route('admin.customers.index', array_merge(request()->except(['page', 'role']), ['role' => 'banned'])) }}" 
            class="btn-outline" 
-           style="{{ $currentRole === 'banned' ? 'background:#dc2626; border-color:#dc2626; color:#ffffff; font-weight:750; box-shadow:0 2px 6px rgba(220,38,38,0.25);' : 'background:#ffffff; border:1.5px solid #fca5a5; color:#991b1b; font-weight:650;' }}">
-            🚫 Blocked / Banned (គណនីផ្អាក)
-            <span style="background:{{ $currentRole === 'banned' ? 'rgba(255,255,255,0.25)' : '#fee2e2' }}; color:{{ $currentRole === 'banned' ? '#ffffff' : '#b91c1c' }}; padding:2px 8px; border-radius:10px; font-size:0.75rem; margin-left:6px; font-weight:800; border:{{ $currentRole === 'banned' ? 'none' : '1px solid #fecdd3' }};">
+           style="{{ $currentRole === 'banned' ? 'background:#dc2626; border-color:#dc2626; color:#ffffff; font-weight:650;' : 'background:#ffffff; border:1px solid #e2e8f0; color:#64748b; font-weight:550;' }} border-radius:9999px; padding:6px 14px; font-size:0.82rem;">
+            Blocked
+            <span style="background:{{ $currentRole === 'banned' ? 'rgba(255,255,255,0.2)' : '#f1f5f9' }}; color:{{ $currentRole === 'banned' ? '#ffffff' : '#475569' }}; padding:1px 7px; border-radius:9999px; font-size:0.74rem; margin-left:4px; font-weight:700;">
                 {{ $roleCounts['banned'] ?? 0 }}
             </span>
         </a>
@@ -470,12 +417,12 @@
         <table class="custom-table" id="customersTable">
             <thead>
                 <tr>
-                    <th>Account / Name</th>
-                    <th>Email Address (អ៊ីមែល)</th>
-                    <th>Account Role</th>
-                    <th>Orders Placed</th>
-                    <th>Lifetime Spend</th>
-                    <th>Member Since</th>
+                    <th>Account</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Orders</th>
+                    <th>Spend</th>
+                    <th>Joined</th>
                     <th style="text-align:right;">Action</th>
                 </tr>
             </thead>
@@ -523,21 +470,21 @@
                         <td>
                             <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start;">
                                 @if ($customer->role === 'admin')
-                                    <span class="badge-status" style="background:#f3e8ff; color:#7e22ce; border:1.5px solid #d8b4fe; font-weight:850; padding:3px 9px; border-radius:9999px; font-size:0.75rem;">
-                                        🛡️ Admin
+                                    <span class="badge-status" style="background:#0f172a; color:#ffffff; border:1px solid #0f172a; padding:2px 9px; font-size:0.72rem;">
+                                        Admin
                                     </span>
                                 @else
-                                    <span class="badge-status badge-blue" style="padding:3px 9px; font-size:0.75rem;">
-                                        👤 Customer
+                                    <span class="badge-status badge-blue" style="padding:2px 9px; font-size:0.72rem;">
+                                        Customer
                                     </span>
                                 @endif
 
                                 @if ($customer->isBanned())
                                     <span class="badge-banned" title="This account is currently blocked / banned">
-                                        🚫 Blocked
+                                        Blocked
                                     </span>
                                 @else
-                                    <span style="font-size:0.7rem; color:#16a34a; font-weight:750; display:inline-flex; align-items:center;">
+                                    <span style="font-size:0.7rem; color:#16a34a; font-weight:600; display:inline-flex; align-items:center;">
                                         <span class="badge-active-dot"></span> Active
                                     </span>
                                 @endif
