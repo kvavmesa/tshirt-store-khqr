@@ -2,9 +2,25 @@
 
 @section('title', 'Content Management')
 @section('page-title', 'Storefront Content Management')
+@section('fixed-page', '1')
 
 @section('styles')
 <style>
+    @media (min-width: 901px) {
+        #contentStudioForm {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .studio-grid {
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent;
+        }
+    }
+
     .content-studio-header {
         display: flex;
         align-items: center;
@@ -14,8 +30,9 @@
         background: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 14px;
-        padding: 18px 24px;
-        margin-bottom: 20px;
+        padding: 14px 22px;
+        margin-bottom: 16px;
+        flex-shrink: 0;
     }
 
     .studio-title {
@@ -84,8 +101,32 @@
     .studio-grid {
         display: grid;
         grid-template-columns: 1.25fr 1fr;
-        gap: 20px;
+        gap: 18px;
         align-items: start;
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    @media (min-width: 1121px) {
+        .studio-grid {
+            overflow: hidden;
+            align-items: stretch;
+        }
+        .studio-stack {
+            height: 100%;
+            min-height: 0;
+            overflow-y: auto;
+            padding-right: 4px;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent;
+        }
+        .studio-stack::-webkit-scrollbar {
+            width: 5px;
+        }
+        .studio-stack::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
     }
 
     @media (max-width: 1120px) {
@@ -97,7 +138,7 @@
     .studio-stack {
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        gap: 16px;
     }
 
     .studio-card {
@@ -105,6 +146,7 @@
         border: 1px solid #e2e8f0;
         border-radius: 14px;
         overflow: hidden;
+        flex-shrink: 0;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
 
@@ -209,11 +251,11 @@
     .lookbook-preview-stage {
         position: relative;
         width: 100%;
-        height: 245px;
+        height: 205px;
         border-radius: 12px;
         overflow: hidden;
         border: 1px solid #e2e8f0;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
         background: #0f172a;
     }
 
