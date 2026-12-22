@@ -5,15 +5,14 @@
 @section('styles')
 <style>
     /* -------------------------------------------------------------
-       LUXURY CHECKOUT STYLING
+       CLEAN MINIMALIST CHECKOUT UI
     ------------------------------------------------------------- */
     .checkout-wrap {
-        max-width: 1240px;
-        margin: 14px auto 24px;
-        padding: 0 20px;
+        max-width: 1180px;
+        margin: 20px auto 56px;
+        padding: 0 24px;
     }
 
-    /* Stepper Progress Bar (Compact inline breadcrumb) */
     .checkout-stepper {
         display: inline-flex;
         align-items: center;
@@ -26,81 +25,78 @@
         align-items: center;
         gap: 6px;
         font-size: 0.78rem;
-        font-weight: 750;
+        font-weight: 600;
         color: #64748b;
-        letter-spacing: 0.1px;
-        transition: color 0.2s;
     }
 
     .step-item.active {
         color: #0f172a;
+        font-weight: 700;
     }
 
     .step-number-circle {
         width: 22px;
         height: 22px;
         border-radius: 50%;
-        background: #f1f5f9;
-        border: 1.5px solid #cbd5e1;
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 0.72rem;
-        font-weight: 850;
+        font-size: 0.7rem;
+        font-weight: 750;
         color: #475569;
-        transition: all 0.2s;
     }
 
     .step-item.active .step-number-circle {
         background: #0f172a;
         border-color: #0f172a;
         color: #ffffff;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
     }
 
     .step-divider {
         width: 18px;
-        height: 2px;
-        background: #e2e8f0;
-        border-radius: 2px;
+        height: 1px;
+        background: #cbd5e1;
     }
 
     .page-header-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 12px;
+        margin-bottom: 16px;
         flex-wrap: wrap;
-        gap: 10px;
+        gap: 12px;
     }
 
     .checkout-page-title {
         font-size: 1.45rem;
-        font-weight: 900;
+        font-weight: 850;
         color: #0f172a;
-        letter-spacing: -0.5px;
+        letter-spacing: -0.025em;
+        margin: 0;
     }
 
     .checkout-secure-pill {
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        background: #eff6ff;
-        border: 1px solid #bfdbfe;
-        color: #1d4ed8;
-        padding: 4px 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        color: #475569;
+        padding: 3px 10px;
         border-radius: 9999px;
-        font-size: 0.70rem;
-        font-weight: 800;
-        letter-spacing: 0.35px;
+        font-size: 0.68rem;
+        font-weight: 650;
+        letter-spacing: 0.04em;
         text-transform: uppercase;
     }
 
     /* Main Grid */
     .checkout-grid {
         display: grid;
-        grid-template-columns: 1.8fr 1.2fr;
-        gap: 20px;
+        grid-template-columns: 1.65fr 1fr;
+        gap: 22px;
         align-items: start;
     }
 
@@ -114,23 +110,19 @@
     /* Panels */
     .card-panel {
         background: #ffffff;
-        border: 1.5px solid #e2e8f0;
+        border: 1px solid #e2e8f0;
         border-radius: 14px;
-        padding: 14px 18px;
-        margin-bottom: 12px;
-        box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.03);
-        transition: box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .card-panel:hover {
-        border-color: #cbd5e1;
+        padding: 20px 22px;
+        margin-bottom: 14px;
     }
 
     .compact-panel-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 10px;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #f1f5f9;
         flex-wrap: wrap;
         gap: 8px;
     }
@@ -138,52 +130,50 @@
     .user-quick-chip {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 7px;
         background: #f8fafc;
         border: 1px solid #e2e8f0;
         border-radius: 9999px;
-        padding: 4px 12px;
-        font-size: 0.78rem;
-        font-weight: 750;
+        padding: 3px 11px;
+        font-size: 0.76rem;
+        font-weight: 600;
         color: #334155;
     }
 
     .user-chip-dot {
-        width: 7px;
-        height: 7px;
+        width: 6px;
+        height: 6px;
         border-radius: 50%;
-        background: #10b981;
+        background: #16a34a;
     }
 
     .verified-tag {
-        color: #059669;
-        font-size: 0.72rem;
-        font-weight: 800;
+        color: #15803d;
+        font-size: 0.7rem;
+        font-weight: 700;
     }
 
     .panel-heading {
-        font-size: 1.08rem;
-        font-weight: 850;
+        font-size: 1rem;
+        font-weight: 750;
         margin-bottom: 14px;
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 9px;
         color: #0f172a;
-        letter-spacing: -0.2px;
     }
 
     .step-badge-num {
-        width: 26px;
-        height: 26px;
+        width: 24px;
+        height: 24px;
         border-radius: 50%;
         background: #0f172a;
         color: #ffffff;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 0.78rem;
-        font-weight: 850;
-        box-shadow: 0 2px 5px rgba(15, 23, 42, 0.2);
+        font-size: 0.74rem;
+        font-weight: 750;
         flex-shrink: 0;
     }
 
@@ -191,8 +181,8 @@
     .form-grid-2 {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 12px;
-        margin-bottom: 12px;
+        gap: 14px;
+        margin-bottom: 14px;
     }
 
     @media (max-width: 620px) {
@@ -206,90 +196,80 @@
         display: flex;
         flex-direction: column;
         gap: 5px;
-        margin-bottom: 12px;
+        margin-bottom: 14px;
+    }
+
+    .form-grid-2 .form-group {
+        margin-bottom: 0;
     }
 
     .form-label {
-        font-size: 0.76rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.35px;
+        font-size: 0.74rem;
+        font-weight: 650;
         color: #334155;
     }
 
     .form-control {
-        background: #f8fafc !important;
-        border: 1.5px solid #cbd5e1 !important;
+        height: 40px;
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
         color: #0f172a !important;
-        padding: 9px 14px;
-        border-radius: 10px;
-        font-size: 0.88rem;
-        font-weight: 600;
+        padding: 0 12px;
+        border-radius: 8px;
+        font-size: 0.87rem;
+        font-weight: 500;
         outline: none;
-        transition: all 0.2s ease;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    textarea.form-control {
+        height: auto;
+        padding: 9px 12px;
     }
 
     .channels-compact-row {
         display: flex;
         align-items: center;
         gap: 8px;
-        min-height: 38px;
+        min-height: 40px;
     }
 
     .channel-pill-compact {
         display: inline-flex;
         align-items: center;
         gap: 6px;
+        height: 40px;
         background: #f8fafc;
-        border: 1.5px solid #cbd5e1;
+        border: 1px solid #cbd5e1;
         border-radius: 8px;
-        padding: 6px 11px;
+        padding: 0 12px;
         font-size: 0.78rem;
-        font-weight: 750;
+        font-weight: 600;
         color: #334155;
         cursor: pointer;
         user-select: none;
-        transition: all 0.15s;
+        transition: border-color 0.15s, background 0.15s;
     }
 
     .channel-pill-compact:hover {
-        background: #eff6ff;
-        border-color: #93c5fd;
+        background: #f1f5f9;
+        border-color: #94a3b8;
     }
 
     .channel-pill-compact input[type="checkbox"] {
-        accent-color: #2563eb;
+        accent-color: #0f172a;
         width: 14px;
         height: 14px;
         cursor: pointer;
     }
 
-    .deliv-price-badge {
-        color: #059669;
-        font-weight: 850;
-        background: #ecfdf5;
-        border: 1px solid #a7f3d0;
-        padding: 2px 8px;
-        border-radius: 9999px;
-        font-size: 0.74rem;
-    }
-
-    .deliv-price-badge.express {
-        color: #854d0e;
-        background: #fef9c3;
-        border-color: #fef08a;
-    }
-    }
-
     .form-control::placeholder {
         color: #94a3b8;
-        font-weight: 450;
     }
 
     .form-control:focus {
-        border-color: #2563eb !important;
-        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12) !important;
+        border-color: #0f172a !important;
+        box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08) !important;
         background: #ffffff !important;
     }
 
@@ -427,36 +407,32 @@
     }
 
     .payment-tile {
-        border: 2px solid #e2e8f0;
+        border: 1.5px solid #e2e8f0;
         background: #ffffff;
-        border-radius: 13px;
-        padding: 11px 14px;
+        border-radius: 12px;
+        padding: 13px 15px;
         cursor: pointer;
         display: flex;
         flex-direction: column;
         justify-content: center;
         gap: 4px;
         position: relative;
-        transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .payment-tile:hover {
         border-color: #94a3b8;
         background: #f8fafc;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
     }
 
     .payment-tile.active {
-        border-color: #2563eb;
-        background: #eff6ff;
-        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.12);
+        border-color: #0f172a;
+        background: #f8fafc;
     }
 
     .payment-tile.khqr-tile.active {
-        border-color: #e11d48;
-        background: #fff1f2;
-        box-shadow: 0 6px 20px rgba(225, 29, 72, 0.12);
+        border-color: #d91b42;
+        background: #fffafb;
     }
 
     .tile-top-row {
@@ -903,21 +879,21 @@
     ------------------------------------------------------------- */
     .order-summary-panel {
         background: #ffffff;
-        border: 1.5px solid #e2e8f0;
-        border-radius: 16px;
-        padding: 18px 20px;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 20px;
         position: sticky;
-        top: 76px;
-        box-shadow: 0 6px 25px -4px rgba(15, 23, 42, 0.06);
+        top: 84px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
 
     .summary-heading-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 12px;
-        padding-bottom: 10px;
-        border-bottom: 1.5px solid #e2e8f0;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #f1f5f9;
     }
 
     .item-preview {
@@ -926,7 +902,7 @@
         justify-content: space-between;
         margin-bottom: 10px;
         padding-bottom: 10px;
-        border-bottom: 1px dashed #e2e8f0;
+        border-bottom: 1px solid #f1f5f9;
         gap: 10px;
     }
 
@@ -938,17 +914,17 @@
 
     .place-order-btn {
         width: 100%;
+        height: 44px;
         background: #0f172a;
         color: #ffffff;
-        border: none;
-        padding: 13px 20px;
-        border-radius: 9999px;
-        font-size: 0.96rem;
-        font-weight: 850;
+        border: 1px solid #0f172a;
+        padding: 0 18px;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-weight: 650;
         cursor: pointer;
         margin-top: 14px;
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
-        transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: background 0.15s ease, transform 0.15s ease;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -956,97 +932,88 @@
     }
 
     .place-order-btn:hover {
-        background: #000000;
-        transform: translateY(-2px);
-        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.35);
+        background: #1e293b;
+        transform: translateY(-1px);
     }
 
     .place-order-btn:active {
         transform: translateY(0);
     }
 
-    .place-order-btn svg {
-        transition: transform 0.2s ease;
-    }
-
-    .place-order-btn:hover svg {
-        transform: translateX(4px);
-    }
-
     /* Promo Code Field inside Summary */
     .summary-coupon-box {
-        margin-top: 14px;
-        margin-bottom: 14px;
+        margin-top: 12px;
+        margin-bottom: 12px;
     }
 
     .coupon-inline-row {
         display: flex;
-        gap: 8px;
+        gap: 6px;
     }
 
     .coupon-inline-input {
         flex: 1;
-        height: 40px;
+        height: 38px;
         background: #f8fafc;
-        border: 1.5px solid #cbd5e1;
-        border-radius: 10px;
-        padding: 0 12px;
-        font-size: 0.85rem;
-        font-weight: 750;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 0 11px;
+        font-size: 0.82rem;
+        font-weight: 600;
         text-transform: uppercase;
         color: #0f172a;
         outline: none;
-        transition: all 0.2s;
+        transition: border-color 0.15s, background 0.15s;
     }
 
     .coupon-inline-input:focus {
         background: #ffffff;
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        border-color: #0f172a;
+        box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
     }
 
     .coupon-inline-btn {
-        height: 40px;
-        padding: 0 16px;
+        height: 38px;
+        padding: 0 14px;
         background: #0f172a;
         color: #ffffff;
-        border: none;
-        border-radius: 10px;
-        font-size: 0.84rem;
-        font-weight: 800;
+        border: 1px solid #0f172a;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        font-weight: 600;
         cursor: pointer;
-        transition: background 0.2s;
+        transition: background 0.15s;
     }
 
     .coupon-inline-btn:hover {
-        background: #000000;
+        background: #1e293b;
     }
 
     /* -------------------------------------------------------------
-       2-STEP CHECKOUT WIZARD STYLES (MOBILE-FIRST)
+       2-STEP CHECKOUT WIZARD STYLES
     ------------------------------------------------------------- */
     .checkout-wizard-bar {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 8px;
+        gap: 6px;
         background: #f8fafc;
-        border: 1.5px solid #e2e8f0;
-        border-radius: 13px;
-        padding: 5px;
-        margin-bottom: 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 4px;
+        margin-bottom: 16px;
     }
 
     .wizard-tab {
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 7px 14px;
+        padding: 8px 14px;
         border-radius: 9px;
-        border: 1.5px solid transparent;
+        border: 1px solid transparent;
         background: transparent;
         cursor: pointer;
         text-align: left;
-        transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: background 0.15s ease, border-color 0.15s ease;
         font-family: inherit;
         width: 100%;
     }
@@ -1057,8 +1024,8 @@
 
     .wizard-tab.active {
         background: #ffffff;
-        border-color: #cbd5e1;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+        border-color: #e2e8f0;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
 
     .wizard-tab.completed {
@@ -1067,28 +1034,26 @@
     }
 
     .wizard-tab-num {
-        width: 34px;
-        height: 34px;
+        width: 26px;
+        height: 26px;
         border-radius: 50%;
         background: #e2e8f0;
         color: #64748b;
-        font-weight: 850;
-        font-size: 0.90rem;
+        font-weight: 750;
+        font-size: 0.78rem;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        transition: all 0.2s ease;
     }
 
     .wizard-tab.active .wizard-tab-num {
         background: #0f172a;
         color: #ffffff;
-        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
     }
 
     .wizard-tab.completed .wizard-tab-num {
-        background: #059669;
+        background: #16a34a;
         color: #ffffff;
     }
 
@@ -1099,24 +1064,24 @@
     }
 
     .wizard-tab-sub {
-        font-size: 0.70rem;
-        font-weight: 800;
+        font-size: 0.66rem;
+        font-weight: 700;
         color: #64748b;
         text-transform: uppercase;
         letter-spacing: 0.4px;
     }
 
     .wizard-tab.active .wizard-tab-sub {
-        color: #2563eb;
+        color: #334155;
     }
 
     .wizard-tab.completed .wizard-tab-sub {
-        color: #059669;
+        color: #15803d;
     }
 
     .wizard-tab-title {
-        font-size: 0.92rem;
-        font-weight: 850;
+        font-size: 0.85rem;
+        font-weight: 700;
         color: #334155;
         white-space: nowrap;
         overflow: hidden;
@@ -1128,7 +1093,7 @@
     }
 
     .wizard-tab.completed .wizard-tab-title {
-        color: #065f46;
+        color: #15803d;
     }
 
     @media (max-width: 600px) {
@@ -1399,15 +1364,15 @@
                 <button type="button" class="wizard-tab active" id="tabStep1" onclick="goToStep(1)">
                     <span class="wizard-tab-num" id="badgeStep1">1</span>
                     <div class="wizard-tab-info">
-                        <span class="wizard-tab-sub">ជំហានទី ១</span>
-                        <strong class="wizard-tab-title">ព័ត៌មានដឹកជញ្ជូន (Delivery)</strong>
+                        <span class="wizard-tab-sub">Step 1</span>
+                        <strong class="wizard-tab-title">Delivery &amp; Contact</strong>
                     </div>
                 </button>
                 <button type="button" class="wizard-tab" id="tabStep2" onclick="validateAndGoToStep(2)">
                     <span class="wizard-tab-num" id="badgeStep2">2</span>
                     <div class="wizard-tab-info">
-                        <span class="wizard-tab-sub">ជំហានទី ២</span>
-                        <strong class="wizard-tab-title">ការទូទាត់ប្រាក់ (Payment & Review)</strong>
+                        <span class="wizard-tab-sub">Step 2</span>
+                        <strong class="wizard-tab-title">Payment &amp; Review</strong>
                     </div>
                 </button>
             </div>
@@ -1496,15 +1461,15 @@
                     <!-- Step 1 Mobile Continue Action Footer -->
                     <div class="step-footer-actions">
                         <div class="step-price-hint">
-                            <span class="hint-label">សរុបបណ្តោះអាសន្ន (Est. Total):</span>
+                            <span class="hint-label">Estimated Total</span>
                             <div style="display:flex; align-items:baseline; gap:8px;">
                                 <span class="hint-price">${{ number_format($total, 2) }}</span>
                                 <span class="hint-khr">(@khr($total))</span>
                             </div>
                         </div>
                         <button type="button" class="btn-wizard-next" onclick="validateAndGoToStep(2)">
-                            <span>បន្តទៅការទូទាត់ប្រាក់ (Continue to Payment)</span>
-                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            <span>Continue to Payment</span>
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                         </button>
                     </div>
                 </div> <!-- End checkoutStep1 -->
@@ -1570,39 +1535,35 @@
                         @if (!empty($qrSettings['enabled']))
                             <div class="payment-detail-container" id="detailKHQR" style="display:block;">
                                 @if (!empty($bakongConfigured))
-                                    <div class="khqr-luxury-card" style="background:linear-gradient(145deg, #ffffff 0%, #fff1f2 100%); border:1.5px solid #fecdd3;">
-                                        <div class="khqr-card-header">
-                                            <div class="khqr-header-left">
-                                                <div class="khqr-logo-icon">KHQR</div>
+                                    <div class="khqr-luxury-card" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 18px; box-shadow:none;">
+                                        <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:12px; border-bottom:1px solid #f1f5f9; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+                                            <div style="display:flex; align-items:center; gap:10px;">
+                                                <div class="khqr-logo-icon" style="background:#d91b42; box-shadow:none; width:38px; height:32px; border-radius:8px; font-size:0.74rem;">KHQR</div>
                                                 <div>
-                                                    <div style="font-weight:850; font-size:1.12rem; color:#0f172a;">Bakong Dynamic KHQR</div>
-                                                    <div style="font-size:0.78rem; color:#059669; font-weight:750;">✓ Instant Auto-Verify • National Bank of Cambodia</div>
+                                                    <div style="font-weight:750; font-size:0.98rem; color:#0f172a;">Bakong Dynamic KHQR</div>
+                                                    <div style="font-size:0.76rem; color:#15803d; font-weight:600;">Instant Auto-Verify • National Bank of Cambodia</div>
                                                 </div>
                                             </div>
-                                            <div class="khqr-amount-box">
-                                                <div class="khqr-amount-label">Order Total</div>
-                                                <div class="khqr-amount-val">${{ number_format($total, 2) }} USD <span style="font-size:0.85rem; font-weight:700; color:#059669; display:block;">(~ @khr($total))</span></div>
+                                            <div style="text-align:right;">
+                                                <div style="font-size:0.66rem; color:#64748b; text-transform:uppercase; font-weight:700; letter-spacing:0.4px;">Order Total</div>
+                                                <div style="font-size:1.15rem; font-weight:800; color:#0f172a; line-height:1.15;">${{ number_format($total, 2) }} <span style="font-size:0.76rem; font-weight:600; color:#64748b; display:block;">≈ @khr($total)</span></div>
                                             </div>
                                         </div>
 
-                                        <div style="padding:20px; background:#ffffff; border:1px solid #ffe4e6; border-radius:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
-                                            <div style="flex:1; min-width:240px;">
-                                                <div style="display:inline-flex; align-items:center; gap:6px; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:0.74rem; font-weight:800; padding:4px 10px; border-radius:9999px; margin-bottom:10px;">
-                                                    <span>⚡</span>
-                                                    <span>REAL-TIME PAYMENT GATEWAY ACTIVE</span>
+                                        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+                                            <div style="flex:1; min-width:220px;">
+                                                <div style="font-size:0.88rem; font-weight:700; color:#0f172a; margin-bottom:4px;">
+                                                    Instant Dynamic QR Verification
                                                 </div>
-                                                <div style="font-size:0.96rem; font-weight:800; color:#0f172a; margin-bottom:6px;">
-                                                    ចុច «Place Order» ដើម្បីបង្កើត KHQR Code បង់ប្រាក់ភ្លាមៗ
-                                                </div>
-                                                <div style="font-size:0.83rem; color:#475569; line-height:1.55;">
-                                                    ប្រព័ន្ធនឹងបង្កើត Dynamic KHQR ជាប់ចំនួនទឹកប្រាក់ពិតសម្រាប់ Order របស់អ្នក។ ពេលអ្នកស្កេនបង់តាម Bakong, ABA, ACLEDA, ឬ Wing ប្រព័ន្ធនឹងបញ្ជាក់ជោគជ័យដោយស្វ័យប្រវត្តិ (មិនបាច់ Upload វិក្កយបត្រទេ)។
+                                                <div style="font-size:0.81rem; color:#64748b; line-height:1.5;">
+                                                    Click <strong style="color:#0f172a;">Pay with Bakong KHQR</strong> to generate your exact-amount QR code. Scan with Bakong, ABA, ACLEDA, or Wing—no receipt upload needed.
                                                 </div>
                                             </div>
-                                            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px 18px; min-width:210px;">
-                                                <div style="font-size:0.7rem; text-transform:uppercase; color:#64748b; font-weight:800;">Receiving Account</div>
-                                                <div style="font-size:0.95rem; font-weight:850; color:#0f172a; margin-top:2px;">{{ $bakongConfig['merchant_name'] }}</div>
-                                                <div style="font-size:0.8rem; color:#2563eb; font-weight:700; margin-top:2px;">{{ $bakongConfig['account_id'] }}</div>
-                                                <div style="font-size:0.74rem; color:#059669; font-weight:750; margin-top:6px;">Currency: {{ $bakongConfig['currency'] }}</div>
+                                            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 16px; min-width:200px;">
+                                                <div style="font-size:0.68rem; text-transform:uppercase; color:#64748b; font-weight:700; letter-spacing:0.4px;">Receiving Account</div>
+                                                <div style="font-size:0.9rem; font-weight:750; color:#0f172a; margin-top:2px;">{{ $bakongConfig['merchant_name'] }}</div>
+                                                <div style="font-size:0.78rem; color:#475569; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; margin-top:2px;">{{ $bakongConfig['account_id'] }}</div>
+                                                <div style="font-size:0.72rem; color:#15803d; font-weight:650; margin-top:4px;">Currency: {{ $bakongConfig['currency'] }}</div>
                                             </div>
                                         </div>
                                     </div>
@@ -1722,12 +1683,12 @@
                         </div>
 
                         <!-- Order Notes & Back to Delivery Row -->
-                        <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #e2e8f0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-                            <a href="javascript:void(0)" onclick="toggleOrderNotes()" id="toggleNotesLink" style="font-size:0.80rem; font-weight:750; color:#2563eb; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
-                                <span>📝 + Add Delivery Notes (Optional)</span>
+                        <div style="margin-top:14px; padding-top:12px; border-top:1px solid #f1f5f9; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                            <a href="javascript:void(0)" onclick="toggleOrderNotes()" id="toggleNotesLink" style="font-size:0.8rem; font-weight:600; color:#475569; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                                <span>+ Add Delivery Notes (Optional)</span>
                             </a>
-                            <button type="button" class="btn-wizard-back" onclick="goToStep(1)" style="padding:6px 14px; font-size:0.80rem;">
-                                <span>⬅ Back to Delivery</span>
+                            <button type="button" class="btn-wizard-back" onclick="goToStep(1)" style="height:34px; padding:0 12px; font-size:0.78rem; border-radius:8px; background:#ffffff; border:1px solid #cbd5e1; color:#334155;">
+                                <span>← Back to Delivery</span>
                             </button>
                         </div>
                         <div id="orderNotesWrap" style="display:none; margin-top:8px;">
@@ -1825,13 +1786,13 @@
 
                         <!-- Place Order / Continue Button -->
                         <button type="submit" class="place-order-btn" id="placeOrderBtn">
-                            <span>បន្តទៅការទូទាត់ប្រាក់ (Continue to Payment)</span>
-                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            <span>Continue to Payment</span>
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                         </button>
 
-                        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:11px 14px; text-align:center; margin-top:18px; font-size:0.78rem; font-weight:600; color:#475569; display:flex; align-items:center; justify-content:center; gap:8px;">
-                            <span>🔒</span>
-                            <span>256-Bit SSL Encrypted & Secure Checkout</span>
+                        <div style="margin-top:12px; text-align:center; font-size:0.75rem; font-weight:500; color:#64748b; display:flex; align-items:center; justify-content:center; gap:6px;">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            <span>256-Bit SSL Encrypted Checkout</span>
                         </div>
                     </div>
                 </div>
@@ -2043,7 +2004,7 @@
             }
 
             if (placeOrderBtn && window.innerWidth > 980) {
-                placeOrderBtn.innerHTML = '<span>បន្តទៅការទូទាត់ប្រាក់ (Continue to Payment)</span> <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
+                placeOrderBtn.innerHTML = '<span>Continue to Payment</span> <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
             }
         } else if (step === 2) {
             if (step1) step1.style.display = 'none';
@@ -2245,7 +2206,7 @@
                 } else {
                     summaryCol.classList.remove('hide-on-mobile-step1');
                     if (placeOrderBtn) {
-                        placeOrderBtn.innerHTML = '<span>បន្តទៅការទូទាត់ប្រាក់ (Continue to Payment)</span> <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
+                        placeOrderBtn.innerHTML = '<span>Continue to Payment</span> <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
                     }
                 }
             } else {
