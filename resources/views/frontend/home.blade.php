@@ -5,49 +5,22 @@
 @section('styles')
 <style>
     /* -------------------------------------------------------------
-       HERO SECTION (High-Fashion Dynamic Split Showcase - Light Luxury)
+       CLEAN LUXURY HERO SECTION
     ------------------------------------------------------------- */
     .hero-split {
         position: relative;
-        max-width: 1320px;
+        max-width: 1260px;
         margin: 0 auto;
-        padding: 60px 24px 80px;
+        padding: 40px 24px 56px;
         display: grid;
         grid-template-columns: 1.15fr 0.85fr;
-        gap: 50px;
+        gap: 44px;
         align-items: center;
-        overflow: visible;
     }
 
-    /* Ambient Background Aura Lights */
-    .hero-glow-1 {
-        position: absolute;
-        top: -60px;
-        left: 10%;
-        width: 600px;
-        height: 450px;
-        background: radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, rgba(99, 102, 241, 0.02) 50%, transparent 70%);
-        filter: blur(80px);
-        pointer-events: none;
-        z-index: 0;
-        animation: pulse-slow 8s infinite alternate ease-in-out;
-    }
-
+    .hero-glow-1,
     .hero-glow-2 {
-        position: absolute;
-        top: 20%;
-        right: 5%;
-        width: 500px;
-        height: 450px;
-        background: radial-gradient(circle, rgba(139, 92, 246, 0.04) 0%, transparent 65%);
-        filter: blur(90px);
-        pointer-events: none;
-        z-index: 0;
-    }
-
-    @keyframes pulse-slow {
-        0% { transform: scale(1) translateY(0); opacity: 0.8; }
-        100% { transform: scale(1.1) translateY(-20px); opacity: 1; }
+        display: none;
     }
 
     .hero-content {
@@ -55,208 +28,183 @@
         z-index: 2;
     }
 
-    .hero-badge-live {
+    .hero-eyebrow {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
-        background: #f1f5f9;
+        gap: 7px;
+        background: #f8fafc;
         border: 1px solid #e2e8f0;
-        color: #0f172a;
-        padding: 7px 18px;
-        border-radius: var(--radius-full);
-        font-size: 0.78rem;
+        color: #334155;
+        padding: 5px 12px;
+        border-radius: 9999px;
+        font-size: 0.72rem;
         font-weight: 700;
-        letter-spacing: 0.8px;
-        margin-bottom: 22px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
     }
 
-    .pulse-dot {
-        width: 8px;
-        height: 8px;
+    .hero-eyebrow-dot {
+        width: 6px;
+        height: 6px;
         border-radius: 50%;
-        background: #10b981;
-        box-shadow: 0 0 10px #10b981;
-        animation: pulse-green 2s infinite ease-in-out;
-    }
-
-    @keyframes pulse-green {
-        0%, 100% { transform: scale(1); opacity: 1; }
-        50% { transform: scale(1.4); opacity: 0.6; }
+        background: #16a34a;
     }
 
     .hero-headline {
-        font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+        font-size: clamp(2.35rem, 4.6vw, 3.65rem);
         font-weight: 850;
-        line-height: 1.1;
-        letter-spacing: -1.8px;
-        margin-bottom: 22px;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        margin: 0 0 16px 0;
         color: #0f172a;
     }
 
-    .hero-description {
-        font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+    .hero-headline-muted {
         color: #475569;
-        line-height: 1.65;
-        max-width: 580px;
-        margin-bottom: 34px;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+        color: #64748b;
+        line-height: 1.6;
+        max-width: 520px;
+        margin: 0 0 26px 0;
     }
 
     .hero-actions {
         display: flex;
         align-items: center;
-        gap: 16px;
+        gap: 12px;
         flex-wrap: wrap;
-        margin-bottom: 40px;
+        margin-bottom: 30px;
     }
 
     .btn-hero-primary {
+        height: 44px;
         background: #0f172a;
-        color: #ffffff;
-        font-weight: 800;
-        font-size: 1.02rem;
-        padding: 15px 34px;
-        border-radius: var(--radius-full);
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
-        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        border: none;
-        cursor: pointer;
-    }
-
-    .btn-hero-primary:hover {
-        transform: translateY(-3px) scale(1.02);
-        box-shadow: 0 16px 35px rgba(15, 23, 42, 0.25);
-        background: #000000;
-        color: #ffffff;
-    }
-
-    .btn-hero-secondary {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        color: #0f172a;
-        font-weight: 700;
-        font-size: 1.02rem;
-        padding: 15px 28px;
-        border-radius: var(--radius-full);
+        color: #ffffff !important;
+        font-weight: 650;
+        font-size: 0.88rem;
+        padding: 0 22px;
+        border-radius: 10px;
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-        transition: all 0.25s ease;
+        transition: background 0.15s ease, transform 0.15s ease;
+        border: 1px solid #0f172a;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .btn-hero-primary:hover {
+        transform: translateY(-1px);
+        background: #1e293b;
+        color: #ffffff !important;
+    }
+
+    .btn-hero-secondary {
+        height: 44px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        color: #0f172a !important;
+        font-weight: 600;
+        font-size: 0.88rem;
+        padding: 0 20px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.15s ease, border-color 0.15s ease;
+        text-decoration: none;
     }
 
     .btn-hero-secondary:hover {
         background: #f8fafc;
         border-color: #94a3b8;
-        transform: translateY(-2px);
-        color: #0f172a;
+        color: #0f172a !important;
     }
 
     /* Trust Proof Bar */
     .hero-trust-bar {
         display: flex;
         align-items: center;
-        gap: 24px;
+        gap: 18px;
         flex-wrap: wrap;
-        padding-top: 26px;
-        border-top: 1px solid #e2e8f0;
-    }
-
-    .trust-avatars {
-        display: flex;
-        align-items: center;
-    }
-
-    .trust-avatar {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        border: 2px solid #ffffff;
-        margin-left: -10px;
-        object-fit: cover;
-        background: #e2e8f0;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    }
-
-    .trust-avatar:first-child {
-        margin-left: 0;
+        padding-top: 20px;
+        border-top: 1px solid #f1f5f9;
     }
 
     .trust-rating-info {
         display: flex;
-        flex-direction: column;
-        line-height: 1.25;
+        align-items: center;
+        gap: 8px;
     }
 
     .trust-stars {
-        color: #fbbf24;
-        font-size: 0.88rem;
+        color: #f59e0b;
+        font-size: 0.84rem;
         letter-spacing: 1px;
     }
 
     .trust-text {
-        font-size: 0.8rem;
-        color: #64748b;
+        font-size: 0.78rem;
+        color: #475569;
         font-weight: 600;
     }
 
     .trust-divider {
         width: 1px;
-        height: 32px;
+        height: 18px;
         background: #e2e8f0;
     }
 
     .trust-pills-wrap {
         display: flex;
-        gap: 12px;
+        gap: 14px;
         flex-wrap: wrap;
     }
 
     .trust-pill {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        font-size: 0.78rem;
-        color: #334155;
+        gap: 5px;
+        font-size: 0.76rem;
+        color: #475569;
         font-weight: 600;
     }
 
     /* -------------------------------------------------------------
-       HERO RIGHT: INTERACTIVE 3D PRODUCT SHOWCASE CARD (Light Luxury)
+       HERO RIGHT: CLEAN SHOWCASE CARD
     ------------------------------------------------------------- */
     .hero-showcase {
         position: relative;
         z-index: 2;
-        perspective: 1000px;
     }
 
     .showcase-card {
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-radius: 28px;
-        padding: 24px;
-        box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.08), 0 0 1px 1px rgba(0, 0, 0, 0.04);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
         position: relative;
-        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .showcase-card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.12);
         border-color: #cbd5e1;
+        box-shadow: 0 18px 38px -12px rgba(15, 23, 42, 0.12);
     }
 
     .showcase-media {
         position: relative;
         width: 100%;
         aspect-ratio: 1/1;
-        border-radius: 20px;
+        border-radius: 12px;
         overflow: hidden;
         background: #f8fafc;
-        margin-bottom: 20px;
+        margin-bottom: 16px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -267,76 +215,95 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        transition: transform 0.5s ease, opacity 0.25s ease;
     }
 
     .showcase-card:hover .showcase-img {
-        transform: scale(1.05);
+        transform: scale(1.03);
     }
 
-    /* Showcase Bottom Details */
     .showcase-info {
         display: flex;
         flex-direction: column;
-        gap: 14px;
+        gap: 12px;
     }
 
     .showcase-title-row {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: space-between;
+        gap: 12px;
     }
 
     .showcase-product-name {
-        font-size: 1.25rem;
-        font-weight: 850;
+        font-size: 1.06rem;
+        font-weight: 750;
         color: #0f172a;
-        letter-spacing: -0.3px;
+        letter-spacing: -0.015em;
     }
 
     .showcase-price-tag {
-        font-size: 1.45rem;
-        font-weight: 850;
+        font-size: 1.15rem;
+        font-weight: 800;
         color: #0f172a;
+        white-space: nowrap;
     }
 
     .showcase-price-original {
-        font-size: 0.88rem;
+        font-size: 0.8rem;
         color: #94a3b8;
         text-decoration: line-through;
-        margin-left: 6px;
+        margin-left: 4px;
+        font-weight: 500;
     }
 
-    /* Interactive Color Switcher Dots */
     .showcase-switcher {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding-top: 14px;
+        padding-top: 12px;
         border-top: 1px solid #f1f5f9;
     }
 
     .color-dots-list {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 7px;
     }
 
     .color-dot-btn {
-        width: 24px;
-        height: 24px;
+        width: 20px;
+        height: 20px;
         border-radius: 50%;
-        border: 2px solid #cbd5e1;
+        border: 1.5px solid #cbd5e1;
         cursor: pointer;
         padding: 2px;
         background-clip: content-box;
-        transition: all 0.2s ease;
+        transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
     .color-dot-btn.active {
         border-color: #0f172a;
         transform: scale(1.15);
-        box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.2);
+    }
+
+    .btn-showcase-shop {
+        height: 34px;
+        padding: 0 14px;
+        border-radius: 8px;
+        background: #0f172a;
+        color: #ffffff !important;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: background 0.15s ease;
+    }
+
+    .btn-showcase-shop:hover {
+        background: #1e293b;
     }
 
     /* -------------------------------------------------------------
@@ -386,67 +353,64 @@
        CURATED CATEGORIES BENTO GRID (Light Theme)
     ------------------------------------------------------------- */
     .section-wrap-premium {
-        max-width: 1320px;
+        max-width: 1260px;
         margin: 0 auto;
-        padding: 70px 24px;
+        padding: 52px 24px;
     }
 
     .section-header-modern {
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
-        margin-bottom: 34px;
+        margin-bottom: 24px;
         flex-wrap: wrap;
-        gap: 18px;
+        gap: 14px;
     }
 
     .header-tag {
-        font-size: 0.78rem;
-        font-weight: 800;
-        letter-spacing: 1.2px;
-        color: #2563eb;
+        font-size: 0.72rem;
+        font-weight: 750;
+        letter-spacing: 0.08em;
+        color: #64748b;
         text-transform: uppercase;
-        margin-bottom: 6px;
-        display: flex;
-        align-items: center;
-        gap: 6px;
+        margin-bottom: 5px;
     }
 
     .header-title-lg {
-        font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+        font-size: clamp(1.55rem, 2.8vw, 2.05rem);
         font-weight: 850;
         color: #0f172a;
-        letter-spacing: -0.8px;
+        letter-spacing: -0.025em;
+        margin: 0;
     }
 
     .header-sub-text {
-        font-size: 0.95rem;
+        font-size: 0.88rem;
         color: #64748b;
-        margin-top: 4px;
+        margin: 4px 0 0 0;
     }
 
     /* Bento Grid */
     .bento-categories {
         display: grid;
         grid-template-columns: repeat(12, 1fr);
-        grid-auto-rows: 240px;
-        gap: 20px;
-        margin-bottom: 30px;
+        grid-auto-rows: 225px;
+        gap: 16px;
+        margin-bottom: 20px;
     }
 
     .bento-card {
         position: relative;
-        border-radius: 20px;
+        border-radius: 16px;
         overflow: hidden;
         border: 1px solid #e2e8f0;
         background: #0f172a;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
-        padding: 26px;
-        transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        padding: 22px;
+        transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
         text-decoration: none;
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
     }
 
     .bento-card:hover {
@@ -529,31 +493,29 @@
     }
 
     /* -------------------------------------------------------------
-       FEATURED PRODUCTS CARDS WITH INTERACTIVE SIZES & QUICK CART
+       CLEAN PRODUCT CARDS
     ------------------------------------------------------------- */
     .products-grid-modern {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-        gap: 26px;
+        grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+        gap: 20px;
     }
 
     .product-card-modern {
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-radius: var(--radius-lg);
+        border-radius: 14px;
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
         position: relative;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
     }
 
     .product-card-modern:hover {
-        transform: translateY(-6px);
+        transform: translateY(-3px);
         border-color: #cbd5e1;
-        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
-        background: #ffffff;
+        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.06);
     }
 
     .product-media-wrap {
@@ -755,57 +717,53 @@
 
     .btn-quick-cart-modern {
         width: 100%;
-        height: 40px;
-        background: #0f172a;
-        color: #ffffff;
-        border: none;
+        height: 38px;
+        background: #f8fafc;
+        color: #0f172a;
+        border: 1px solid #cbd5e1;
         padding: 0 12px;
-        border-radius: var(--radius-full);
-        font-size: 0.84rem;
-        font-weight: 800;
+        border-radius: 9px;
+        font-size: 0.82rem;
+        font-weight: 600;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 6px;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: background 0.15s ease, border-color 0.15s ease;
         white-space: nowrap;
         box-sizing: border-box;
     }
 
     .btn-quick-cart-modern:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
-        background: #000000;
-        color: #ffffff;
+        background: #f1f5f9;
+        border-color: #94a3b8;
+        color: #0f172a;
     }
 
     .btn-quick-buynow-modern {
         width: 100%;
-        height: 40px;
-        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        height: 38px;
+        background: #0f172a;
         color: #ffffff;
-        border: none;
+        border: 1px solid #0f172a;
         padding: 0 14px;
-        border-radius: var(--radius-full);
-        font-size: 0.84rem;
-        font-weight: 850;
+        border-radius: 9px;
+        font-size: 0.82rem;
+        font-weight: 650;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 6px;
-        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: background 0.15s ease;
         white-space: nowrap;
         box-sizing: border-box;
     }
 
     .btn-quick-buynow-modern:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
-        background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+        background: #1e293b;
+        border-color: #1e293b;
         color: #ffffff;
     }
 
@@ -851,44 +809,40 @@
     .craft-card {
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-radius: var(--radius-lg);
-        padding: 30px 24px;
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+        border-radius: 14px;
+        padding: 24px 22px;
+        transition: border-color 0.15s ease;
     }
 
     .craft-card:hover {
-        transform: translateY(-5px);
         border-color: #cbd5e1;
-        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
     }
 
     .craft-icon-box {
-        width: 52px;
-        height: 52px;
-        border-radius: 14px;
-        background: #eff6ff;
-        border: 1px solid #bfdbfe;
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #2563eb;
-        margin-bottom: 20px;
+        color: #0f172a;
+        margin-bottom: 14px;
     }
 
     .craft-title {
-        font-size: 1.2rem;
-        font-weight: 800;
+        font-size: 1rem;
+        font-weight: 750;
         color: #0f172a;
-        margin-bottom: 10px;
+        margin: 0 0 6px 0;
     }
 
     .craft-desc {
-        font-size: 0.88rem;
-        color: #475569;
-        line-height: 1.6;
+        font-size: 0.84rem;
+        color: #64748b;
+        line-height: 1.55;
+        margin: 0;
     }
 
     /* -------------------------------------------------------------
@@ -896,32 +850,26 @@
     ------------------------------------------------------------- */
     .lookbook-banner {
         position: relative;
-        border-radius: 28px;
+        border-radius: 18px;
         overflow: hidden;
         border: 1px solid #e2e8f0;
-        margin: 40px 0;
-        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+        margin: 12px 0;
     }
 
     .lookbook-img {
         width: 100%;
-        height: 480px;
+        height: 420px;
         object-fit: cover;
         display: block;
-        transition: transform 0.8s ease;
-    }
-
-    .lookbook-banner:hover .lookbook-img {
-        transform: scale(1.03);
     }
 
     .lookbook-overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(90deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.7) 50%, rgba(15, 23, 42, 0.2) 100%);
+        background: linear-gradient(90deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.65) 52%, rgba(15, 23, 42, 0.2) 100%);
         display: flex;
         align-items: center;
-        padding: 50px 60px;
+        padding: 40px 48px;
     }
 
     .lookbook-content {
@@ -1323,59 +1271,54 @@
 
 @section('content')
 
-    <!-- 1. HIGH-FASHION DYNAMIC SPLIT HERO -->
+    <!-- 1. CLEAN SPLIT HERO -->
     <section class="hero-split">
-        <div class="hero-glow-1"></div>
-        <div class="hero-glow-2"></div>
-
-        <!-- Left Content -->
         <div class="hero-content">
+            <div class="hero-eyebrow">
+                <span class="hero-eyebrow-dot"></span>
+                <span>240 GSM Heavyweight Cotton</span>
+            </div>
+
             <h1 class="hero-headline">
                 Architectural Streetwear.<br>
-                <span class="gradient-text">Engineered for Life.</span>
+                <span class="hero-headline-muted">Engineered for Life.</span>
             </h1>
 
             <p class="hero-description">
-                Crafted from 240 GSM GOTS-certified organic combed cotton, relaxed tailored cuts, and archival screen prints designed for everyday modern street luxury.
+                Crafted from GOTS-certified organic combed cotton, relaxed tailored cuts, and archival screen prints built for everyday wear.
             </p>
 
             <div class="hero-actions">
                 <a href="{{ route('shop.index') }}" class="btn-hero-primary">
                     <span>Explore Collection</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    <span>→</span>
                 </a>
                 <a href="#featuredSection" class="btn-hero-secondary">
-                    <span>Discover Craftsmanship ✦</span>
+                    <span>View Featured Drops</span>
                 </a>
             </div>
 
-            <!-- Social Proof & Trust Bar -->
+            <!-- Clean Trust Proof Bar -->
             <div class="hero-trust-bar">
-                <div class="trust-avatars">
-                    <img src="{{ asset('/images/products/tee-cyberpunk.jpg') }}" alt="Buyer" class="trust-avatar">
-                    <img src="{{ asset('/images/products/tee-cream.jpg') }}" alt="Buyer" class="trust-avatar">
-                    <img src="{{ asset('/images/products/tee-sage.jpg') }}" alt="Buyer" class="trust-avatar">
-                    <img src="{{ asset('/images/products/tee-black.jpg') }}" alt="Buyer" class="trust-avatar">
-                </div>
                 <div class="trust-rating-info">
                     <div class="trust-stars">★★★★★</div>
-                    <div class="trust-text">4.9 / 5 from 1,850+ verified buyers</div>
+                    <div class="trust-text">4.9 / 5 (1,850+ reviews)</div>
                 </div>
                 <div class="trust-divider"></div>
                 <div class="trust-pills-wrap">
                     <span class="trust-pill">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                         100% Organic Cotton
                     </span>
                     <span class="trust-pill">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
-                        24h Express Dispatch
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+                        24h Dispatch
                     </span>
                 </div>
             </div>
         </div>
 
-        <!-- Right: Interactive 3D Showcase Card -->
+        <!-- Right: Clean Product Showcase Card -->
         <div class="hero-showcase">
             <div class="showcase-card">
                 <div class="showcase-media">
@@ -1386,7 +1329,7 @@
                     <div class="showcase-title-row">
                         <div>
                             <div class="showcase-product-name" id="heroProductName">Neo Cybernetics Futuristic Tee</div>
-                            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;" id="heroProductColor">Onyx Black • Drop-Shoulder Fit</div>
+                            <div style="font-size:0.78rem; color:#64748b; margin-top:2px;" id="heroProductColor">Onyx Black • Drop-Shoulder Fit</div>
                         </div>
                         <div style="text-align:right;">
                             <div class="showcase-price-tag">
@@ -1396,10 +1339,9 @@
                         </div>
                     </div>
 
-                    <!-- Color Swatches & Quick Add -->
                     <div class="showcase-switcher">
                         <div style="display:flex; align-items:center; gap:8px;">
-                            <span style="font-size:0.74rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Color:</span>
+                            <span style="font-size:0.72rem; font-weight:650; color:#64748b; text-transform:uppercase;">Color</span>
                             <div class="color-dots-list">
                                 <button type="button" class="color-dot-btn active" style="background:#0a0a0a;" onclick="switchHeroTee('/images/products/tee-cyberpunk.jpg', 'Neo Cybernetics Futuristic Tee', 'Onyx Black • Drop-Shoulder Fit', '$38.00', '$45.00', this)" title="Onyx Black"></button>
                                 <button type="button" class="color-dot-btn" style="background:#f3eedf;" onclick="switchHeroTee('/images/products/tee-cream.jpg', 'Soul & Sea Vintage Graphic Tee', 'Vintage Coastal Cream • 240 GSM', '$34.50', '$42.00', this)" title="Coastal Cream"></button>
@@ -1408,8 +1350,9 @@
                             </div>
                         </div>
 
-                        <a href="{{ route('shop.index') }}" class="btn-quick-cart" style="font-size:0.82rem; padding:8px 18px;">
-                            <span>Shop Drop →</span>
+                        <a href="{{ route('shop.index') }}" class="btn-showcase-shop">
+                            <span>Shop Drop</span>
+                            <span>→</span>
                         </a>
                     </div>
                 </div>
@@ -1620,34 +1563,34 @@
             <div class="craftsmanship-grid">
                 <div class="craft-card">
                     <div class="craft-icon-box">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                     </div>
                     <h3 class="craft-title">240 GSM Heavy Cotton</h3>
-                    <p class="craft-desc">Substantial heavyweight combed cotton offering exceptional structure, zero transparency, and a tailored drape that holds its shape all day long.</p>
+                    <p class="craft-desc">Substantial heavyweight combed cotton offering structure, zero transparency, and a tailored drape all day long.</p>
                 </div>
 
                 <div class="craft-card">
-                    <div class="craft-icon-box" style="background:rgba(16,185,129,0.15); border-color:rgba(16,185,129,0.3); color:#34d399;">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <div class="craft-icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                     </div>
-                    <h3 class="craft-title">GOTS Organic & Eco-Dyes</h3>
-                    <p class="craft-desc">Certified 100% organic fibers dyed with non-toxic, eco-conscious water-based pigments. Gentle on sensitive skin, soft on the planet.</p>
+                    <h3 class="craft-title">GOTS Organic &amp; Eco-Dyes</h3>
+                    <p class="craft-desc">Certified 100% organic fibers dyed with non-toxic water-based pigments—gentle on skin and the environment.</p>
                 </div>
 
                 <div class="craft-card">
-                    <div class="craft-icon-box" style="background:rgba(245,158,11,0.15); border-color:rgba(245,158,11,0.3); color:#fbbf24;">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>
+                    <div class="craft-icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>
                     </div>
                     <h3 class="craft-title">Zero-Crack Screen Prints</h3>
-                    <p class="craft-desc">Permeable inks infused directly into the yarn rather than sitting on top as rubber. Breathable and soft, aging into a vintage patina without peeling.</p>
+                    <p class="craft-desc">Permeable water-based inks infused directly into the yarn—breathable, soft, and built not to peel.</p>
                 </div>
 
                 <div class="craft-card">
-                    <div class="craft-icon-box" style="background:rgba(236,72,153,0.15); border-color:rgba(236,72,153,0.3); color:#f472b6;">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    <div class="craft-icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
                     </div>
-                    <h3 class="craft-title">Twin-Needle Lay-Flat Collar</h3>
-                    <p class="craft-desc">Dense 1x1 ribbed collar reinforced with interior herringbone neck taping that never sags, bacon-collars, or stretches out over time.</p>
+                    <h3 class="craft-title">Twin-Needle Collar</h3>
+                    <p class="craft-desc">Dense 1x1 ribbed collar with interior neck taping that stays crisp and flat wash after wash.</p>
                 </div>
             </div>
         </div>
@@ -1668,18 +1611,18 @@
             <img src="{{ str_starts_with($lookbookImg, 'http') ? $lookbookImg : asset($lookbookImg) }}" alt="Streetwear Lookbook Editorial" class="lookbook-img">
             <div class="lookbook-overlay">
                 <div class="lookbook-content">
-                    <span class="bento-badge" style="background:rgba(99,102,241,0.3); border:1px solid #6366f1; font-size:0.75rem;">
+                    <span class="bento-badge" style="background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.24); font-size:0.7rem;">
                         {{ $lookbookBadge }}
                     </span>
-                    <h2 style="font-size:clamp(2rem, 3.8vw, 3rem); font-weight:850; color:#fff; line-height:1.15; margin-bottom:14px; letter-spacing:-1px;">
+                    <h2 style="font-size:clamp(1.8rem, 3.4vw, 2.6rem); font-weight:850; color:#fff; line-height:1.15; margin-bottom:12px; letter-spacing:-0.025em;">
                         {{ $lookbookTitle }}<br>
-                        <span class="gradient-text">{{ $lookbookSubtitle }}</span>
+                        <span style="color:#cbd5e1;">{{ $lookbookSubtitle }}</span>
                     </h2>
-                    <p style="color:#cbd5e1; font-size:1.05rem; line-height:1.6; margin-bottom:28px;">
+                    <p style="color:#cbd5e1; font-size:0.96rem; line-height:1.6; margin-bottom:24px; max-width:500px;">
                         {{ $lookbookDesc }}
                     </p>
-                    <div style="display:flex; gap:16px; flex-wrap:wrap;">
-                        <a href="{{ $lookbookBtnUrl }}" class="btn-hero-primary" style="padding:13px 30px; font-size:0.95rem;">
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <a href="{{ $lookbookBtnUrl }}" class="btn-hero-primary" style="background:#ffffff; border-color:#ffffff; color:#0f172a !important;">
                             <span>{{ $lookbookBtnText }}</span>
                         </a>
                     </div>
@@ -1769,7 +1712,7 @@
                     <span>Real Customer Feedback</span>
                 </div>
                 <h2 class="header-title-lg">Worn By Creators Worldwide</h2>
-                <p class="header-sub-text">Read authentic reviews from customers who live in Threadcraft daily.</p>
+                <p class="header-sub-text">Read authentic reviews from customers who wear T-Shirt Online daily.</p>
             </div>
             <div style="font-size:0.9rem; color:var(--text-muted); font-weight:700;">
                 ★ 4.9 Average Rating (1,850+ Reviews)
@@ -1813,7 +1756,7 @@
                 <div>
                     <div class="review-stars">★★★★★</div>
                     <p class="review-quote">
-                        "Threadcraft is on par with luxury streetwear labels charging $150+ for basic graphic tees. The collar lays perfectly flat and the eco-packaging was a super nice touch."
+                        "T-Shirt Online is on par with luxury streetwear labels charging $150+ for basic graphic tees. The collar lays perfectly flat and the eco-packaging was a super nice touch."
                     </p>
                 </div>
                 <div class="review-user-row">
