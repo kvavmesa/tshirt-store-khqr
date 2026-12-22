@@ -7,7 +7,7 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:16px;">
         <div>
             <h2 style="font-size:1.35rem; font-weight:800; color:#0f172a;">{{ $customer->name }}</h2>
-            <p style="color:var(--text-muted); font-size:0.86rem;">Member since {{ $customer->created_at->format('F d, Y') }}</p>
+            <p style="color:var(--text-muted); font-size:0.86rem;">Member since {{ $customer->created_at?->format('F d, Y') ?? 'N/A' }}</p>
         </div>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <a href="{{ route('admin.customers.statement', $customer->id) }}" target="_blank" class="btn-primary" style="padding:8px 14px; font-size:0.84rem;">
@@ -51,7 +51,7 @@
                       onsubmit="return confirm('Are you sure you want to delete this customer? (តើអ្នកប្រាកដថាចង់លុបគណនីអតិថិជននេះទេ?)');">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="btn-outline" style="padding:8px 14px; font-size:0.85rem; color:#f87171; border-color:rgba(239,68,68,0.4); display:inline-flex; align-items:center; gap:6px; cursor:pointer;" title="Delete customer account">
+                    <button type="submit" class="btn-outline" style="padding:8px 14px; font-size:0.85rem; color:#dc2626; border-color:#fecaca; background:#fef2f2; display:inline-flex; align-items:center; gap:6px; cursor:pointer;" title="Delete customer account">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="3 6 5 6 21 6"></polyline>
                             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
@@ -94,8 +94,8 @@
                 @endif
             </div>
             @if($customer->isBanned() && $customer->banned_at)
-                <div style="font-size:0.75rem; color:#f87171; margin-top:6px;">
-                    Blocked on {{ $customer->banned_at->format('M d, Y h:i A') }}
+                <div style="font-size:0.75rem; color:#dc2626; font-weight:600; margin-top:6px;">
+                    Blocked on {{ \Illuminate\Support\Carbon::parse($customer->banned_at)->format('M d, Y h:i A') }}
                 </div>
             @endif
         </div>
@@ -128,8 +128,8 @@
                         <td><span class="badge-status badge-blue">{{ $order->status }}</span></td>
                         <td style="text-align:right;">
                             <div style="display:flex; justify-content:flex-end; align-items:center; gap:6px;">
-                                <a href="{{ route('admin.orders.invoice', $order->id) }}" target="_blank" class="btn-outline" style="padding:4px 10px; font-size:0.75rem; color:#38bdf8; border-color:rgba(56,189,248,0.3); display:inline-flex; align-items:center; gap:4px;" title="Print Customer Sales Receipt">
-                                    🖨️ Print
+                                <a href="{{ route('admin.orders.invoice', $order->id) }}" target="_blank" class="btn-outline" style="padding:4px 10px; font-size:0.78rem; color:#0f172a; border-color:#cbd5e1; display:inline-flex; align-items:center; gap:4px;" title="Print Customer Sales Receipt">
+                                    Print
                                 </a>
                                 <a href="{{ route('admin.orders.show', $order->id) }}" class="btn-outline" style="padding:4px 10px; font-size:0.8rem;">
                                     View
