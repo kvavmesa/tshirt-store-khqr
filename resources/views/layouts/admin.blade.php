@@ -1090,21 +1090,21 @@
             border-bottom: none;
         }
 
-        /* Cool Modal in Light Mode */
+        /* Clean SaaS Confirmation Modal */
         .cool-modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 99999;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.24s;
-            padding: 24px;
+            transition: opacity 0.18s ease, visibility 0.18s ease;
+            padding: 20px;
         }
 
         .cool-modal-backdrop.is-open {
@@ -1114,17 +1114,17 @@
 
         .cool-modal-card {
             background: #ffffff;
-            border: 1px solid var(--border-subtle);
-            border-radius: 24px;
-            padding: 36px 32px 32px;
-            max-width: 480px;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px 24px 20px;
+            max-width: 420px;
             width: 100%;
             position: relative;
             overflow: hidden;
             text-align: center;
-            transform: scale(0.88) translateY(24px);
-            transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: scale(0.96) translateY(8px);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.18);
         }
 
         .cool-modal-backdrop.is-open .cool-modal-card {
@@ -1133,181 +1133,162 @@
 
         .cool-modal-close {
             position: absolute;
-            top: 18px;
-            right: 18px;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: #f1f5f9;
-            border: 1px solid #e2e8f0;
-            color: var(--text-muted);
-            font-size: 0.9rem;
+            top: 14px;
+            right: 14px;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: #64748b;
+            font-size: 0.85rem;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background 0.15s, color 0.15s;
         }
 
         .cool-modal-close:hover {
-            background: #e2e8f0;
-            color: var(--text-main);
-            transform: rotate(90deg);
+            background: #f1f5f9;
+            color: #0f172a;
         }
 
         .cool-modal-glow {
-            position: absolute;
-            top: -60px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(239, 68, 68, 0.15) 0%, rgba(239, 68, 68, 0) 70%);
-            pointer-events: none;
-        }
-
-        .cool-modal-card.type-warning .cool-modal-glow {
-            background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0) 70%);
-        }
-
-        .cool-modal-card.type-info .cool-modal-glow {
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(99, 102, 241, 0) 70%);
+            display: none;
         }
 
         .cool-modal-icon-wrap {
-            width: 76px;
-            height: 76px;
-            border-radius: 24px;
-            margin: 0 auto 20px;
-            background: #fee2e2;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            margin: 0 auto 14px;
+            background: #fef2f2;
             border: 1px solid #fecaca;
+            color: #dc2626;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.2rem;
             position: relative;
-            animation: coolIconFloat 3s ease-in-out infinite;
         }
 
         .cool-modal-card.type-warning .cool-modal-icon-wrap {
-            background: #fef3c7;
+            background: #fffbeb;
             border-color: #fde68a;
+            color: #d97706;
         }
 
         .cool-modal-card.type-info .cool-modal-icon-wrap {
-            background: #e0e7ff;
-            border-color: #c7d2fe;
+            background: #f1f5f9;
+            border-color: #e2e8f0;
+            color: #0f172a;
         }
 
         .cool-modal-badge {
-            display: inline-block;
-            padding: 4px 14px;
-            border-radius: 9999px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            background: #fee2e2;
-            color: #dc2626;
-            border: 1px solid #fecaca;
-            margin-bottom: 12px;
-        }
-
-        .cool-modal-card.type-warning .cool-modal-badge {
-            background: #fef3c7;
-            color: #d97706;
-            border-color: #fde68a;
-        }
-
-        .cool-modal-card.type-info .cool-modal-badge {
-            background: #e0e7ff;
-            color: #4f46e5;
-            border-color: #c7d2fe;
+            display: none;
         }
 
         .cool-modal-title {
-            font-size: 1.45rem;
-            font-weight: 800;
-            color: var(--text-main) !important;
-            letter-spacing: -0.4px;
-            margin-bottom: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f172a !important;
+            letter-spacing: -0.2px;
+            margin: 0 0 8px 0;
         }
 
         .cool-modal-target {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             max-width: 90%;
             background: #f8fafc;
             border: 1px solid #e2e8f0;
-            padding: 7px 16px;
+            padding: 5px 12px;
             border-radius: 9999px;
-            font-weight: 700;
-            font-size: 0.85rem;
-            color: var(--text-main) !important;
-            margin: 4px auto 14px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #0f172a !important;
+            margin: 0 auto 10px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
 
         .cool-modal-desc {
-            font-size: 0.92rem;
-            color: var(--text-muted) !important;
-            line-height: 1.55;
-            margin-bottom: 26px;
-            padding: 0 8px;
+            font-size: 0.85rem;
+            color: #64748b !important;
+            line-height: 1.5;
+            margin: 0 0 22px 0;
+            padding: 0 4px;
         }
 
         .cool-modal-actions {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             justify-content: center;
         }
 
         .cool-modal-btn-cancel {
             flex: 1;
-            padding: 13px 20px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            color: var(--text-sub);
-            font-size: 0.92rem;
-            font-weight: 700;
+            height: 40px;
+            padding: 0 16px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            color: #334155;
+            font-size: 0.84rem;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
         }
 
         .cool-modal-btn-cancel:hover {
-            background: #f1f5f9;
-            color: var(--text-main);
-            border-color: #cbd5e1;
-            transform: translateY(-1px);
+            background: #f8fafc;
+            color: #0f172a;
+            border-color: #94a3b8;
         }
 
         .cool-modal-btn-confirm {
-            flex: 1.25;
-            padding: 13px 22px;
-            background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #b91c1c 100%);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 14px;
+            flex: 1;
+            height: 40px;
+            padding: 0 18px;
+            background: #dc2626;
+            border: 1px solid #dc2626;
+            border-radius: 8px;
             color: #ffffff !important;
-            font-size: 0.92rem;
-            font-weight: 800;
+            font-size: 0.84rem;
+            font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
-            transition: all 0.2s ease;
+            transition: background 0.15s ease;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 7px;
         }
 
         .cool-modal-btn-confirm:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
-            filter: brightness(1.05);
+            background: #b91c1c;
+            border-color: #b91c1c;
+        }
+
+        .cool-modal-card.type-warning .cool-modal-btn-confirm {
+            background: #0f172a;
+            border-color: #0f172a;
+        }
+
+        .cool-modal-card.type-warning .cool-modal-btn-confirm:hover {
+            background: #1e293b;
+            border-color: #1e293b;
+        }
+
+        .cool-modal-card.type-info .cool-modal-btn-confirm {
+            background: #0f172a;
+            border-color: #0f172a;
+        }
+
+        .cool-modal-card.type-info .cool-modal-btn-confirm:hover {
+            background: #1e293b;
+            border-color: #1e293b;
         }
 
         /* Global Headings & Typography */
@@ -1820,10 +1801,10 @@
             <!-- Ambient Glow Effect -->
             <div class="cool-modal-glow" id="coolModalGlow"></div>
 
-            <!-- Pulsing Icon Container -->
+            <!-- Icon Container -->
             <div class="cool-modal-icon-wrap" id="coolModalIconWrap">
                 <span id="coolModalIcon">
-                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 6h18"></path>
                         <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
                         <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
@@ -1848,11 +1829,11 @@
             <!-- Action Buttons -->
             <div class="cool-modal-actions">
                 <button type="button" class="cool-modal-btn-cancel" id="coolModalCancelBtn" onclick="closeCoolConfirm()">
-                    Keep / Cancel
+                    Cancel
                 </button>
                 <button type="button" class="cool-modal-btn-confirm" id="coolModalConfirmBtn">
-                    <span id="coolModalConfirmIcon">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <span id="coolModalConfirmIcon" style="display:inline-flex; align-items:center;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="20 6 9 17 4 12"></polyline>
                         </svg>
                     </span>
@@ -1889,10 +1870,12 @@
             badgeEl.textContent = options.badge || (type === 'danger' ? 'DESTRUCTIVE ACTION' : 'ACTION REQUIRED');
 
             // Crisp SVG Modal Icons
-            const trashSvg = `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>`;
-            const warnSvg = `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`;
-            const logoutSvg = `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>`;
-            const infoSvg = `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
+            const trashSvg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>`;
+            const warnSvg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`;
+            const logoutSvg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>`;
+            const infoSvg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
+            const btnTrashSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>`;
+            const btnCheckSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
 
             if (options.icon === 'log-out' || options.icon === '🚪') {
                 iconEl.innerHTML = logoutSvg;
@@ -1913,11 +1896,15 @@
                 targetEl.style.display = 'none';
             }
 
-            confirmTextEl.textContent = options.confirmText || 'Yes, Proceed';
-            confirmIconEl.textContent = options.confirmIcon || (type === 'danger' ? '🗑️' : '✓');
+            confirmTextEl.textContent = options.confirmText || 'Confirm';
+            if (options.confirmIcon && options.confirmIcon !== '🗑️' && !options.confirmIcon.includes('🗑')) {
+                confirmIconEl.textContent = options.confirmIcon;
+            } else {
+                confirmIconEl.innerHTML = type === 'danger' ? btnTrashSvg : btnCheckSvg;
+            }
             const cancelBtn = document.getElementById('coolModalCancelBtn');
             if (cancelBtn) {
-                cancelBtn.textContent = options.cancelText || 'Keep / Cancel';
+                cancelBtn.textContent = options.cancelText || 'Cancel';
             }
 
             // Reset button appearance
@@ -2046,33 +2033,33 @@
 
                         let title = 'Confirm Action';
                         let type = 'danger';
-                        let icon = '🗑️';
-                        let badge = 'IRREVERSIBLE ACTION';
-                        let confirmText = 'Yes, Confirm';
-                        let cancelText = 'Keep / Cancel';
+                        let icon = 'trash';
+                        let badge = '';
+                        let confirmText = 'Confirm';
+                        let cancelText = 'Cancel';
                         let defaultMessage = 'Are you sure you want to perform this action?';
 
                         if (isLogout) {
-                            title = 'Log Out of Admin Panel?';
+                            title = 'Log Out?';
                             type = 'warning';
-                            icon = '🚪';
-                            badge = 'ADMIN SESSION';
-                            confirmText = 'Yes, Log Out';
-                            cancelText = 'Stay Logged In';
-                            defaultMessage = 'Are you sure you want to end your administrator session? Unsaved store modifications will not be saved.';
+                            icon = 'log-out';
+                            badge = '';
+                            confirmText = 'Log Out';
+                            cancelText = 'Cancel';
+                            defaultMessage = 'Are you sure you want to end your administrator session?';
                         } else if (isDelete) {
-                            title = 'Delete Permanently?';
+                            title = 'Delete Record?';
                             type = 'danger';
-                            icon = '🗑️';
-                            badge = 'CATALOG DELETION';
-                            confirmText = 'Yes, Delete Now';
-                            cancelText = 'Keep / Cancel';
+                            icon = 'trash';
+                            badge = '';
+                            confirmText = 'Delete';
+                            cancelText = 'Cancel';
                             defaultMessage = 'This action cannot be undone and will permanently remove this record.';
                         } else if (isRefund) {
-                            title = 'Issue Customer Refund?';
+                            title = 'Issue Refund?';
                             type = 'warning';
-                            icon = '💸';
-                            badge = 'FINANCIAL LEDGER';
+                            icon = 'warning';
+                            badge = '';
                             confirmText = 'Process Refund';
                             cancelText = 'Cancel';
                             defaultMessage = 'This will refund the customer order amount.';
