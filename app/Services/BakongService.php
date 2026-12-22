@@ -258,11 +258,28 @@ class BakongService
                 ->post($endpoint, ['md5' => $md5]);
 
             if ($response->status() === 401 || $response->status() === 403) {
+                $bodyJson = $response->json();
+                $isJsonAuth = is_array($bodyJson) && isset($bodyJson['responseMessage']);
+
                 return [
                     'paid' => false,
                     'status' => 'error',
-                    'auth_error' => true,
-                    'message' => 'Unauthorized: Bakong Token is invalid or expired (HTTP ' . $response->status() . ').',
+                    'auth_error' => $isJsonAuth,
+                    'rate_limited' => false,
+                    'message' => $isJsonAuth
+                        ? ('Unauthorized: ' . $bodyJson['responseMessage'] . ' (HTTP ' . $response->status() . ')')
+                        : ('Bakong API blocked/rejected the server request (HTTP ' . $response->status() . '). If hosted outside Cambodia, NBC WAF may be blocking this server IP.'),
+                    'data' => $bodyJson,
+                ];
+            }
+
+            if ($response->status() === 429) {
+                return [
+                    'paid' => false,
+                    'status' => 'error',
+                    'auth_error' => false,
+                    'rate_limited' => true,
+                    'message' => 'Daily/rate request limit exceeded on Bakong API (HTTP 429). Please wait before checking again.',
                     'data' => $response->json(),
                 ];
             }
@@ -272,6 +289,7 @@ class BakongService
                     'paid' => false,
                     'status' => 'error',
                     'auth_error' => false,
+                    'rate_limited' => false,
                     'message' => 'Bakong API returned HTTP ' . $response->status(),
                     'data' => $response->json(),
                 ];
@@ -288,6 +306,7 @@ class BakongService
                     'paid' => true,
                     'status' => 'paid',
                     'auth_error' => false,
+                    'rate_limited' => false,
                     'message' => $json['responseMessage'] ?? 'Transaction completed.',
                     'data' => $data,
                 ];
@@ -299,6 +318,7 @@ class BakongService
                     'paid' => false,
                     'status' => 'error',
                     'auth_error' => true,
+                    'rate_limited' => false,
                     'message' => $json['responseMessage'] ?? 'Bakong Token unauthorized or expired.',
                     'data' => $json,
                 ];
@@ -310,7 +330,21 @@ class BakongService
                     'paid' => false,
                     'status' => 'failed',
                     'auth_error' => false,
+                    'rate_limited' => false,
                     'message' => $json['responseMessage'] ?? 'Transaction failed.',
+                    'data' => $json,
+                ];
+            }
+
+            // Rate limit / other non-pending Bakong API errors (e.g. errorCode 17: Daily request limit of 100 exceeded)
+            if ($responseCode === 1 && $errorCode !== null && (int) $errorCode !== 1) {
+                return [
+                    'paid' => false,
+                    'status' => 'error',
+                    'auth_error' => false,
+                    'rate_limited' => ((int) $errorCode === 17),
+                    'error_code' => (int) $errorCode,
+                    'message' => $json['responseMessage'] ?? ('Bakong API error (code ' . $errorCode . ').'),
                     'data' => $json,
                 ];
             }
@@ -320,6 +354,7 @@ class BakongService
                 'paid' => false,
                 'status' => 'pending',
                 'auth_error' => false,
+                'rate_limited' => false,
                 'message' => $json['responseMessage'] ?? 'Waiting for customer payment...',
                 'data' => $json,
             ];

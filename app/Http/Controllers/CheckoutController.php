@@ -316,6 +316,16 @@ class CheckoutController extends Controller
             || ($cleanMerchantName !== '' && !str_contains($order->khqr_string, $cleanMerchantName));
 
         if ($needsRegenerate && $bakongService->isConfigured()) {
+            // Check once if the previous KHQR MD5 was already paid before regenerating a fresh QR
+            if (!empty($order->khqr_md5)) {
+                $preCheck = $bakongService->checkTransactionByMd5($order->khqr_md5);
+                if (!empty($preCheck['paid'])) {
+                    $this->markOrderPaidFromBakong($order, $preCheck['data'] ?? []);
+                    return redirect()->route('order.confirmation', $order->order_number)
+                        ->with('success', 'Your Bakong KHQR payment has been verified!');
+                }
+            }
+
             $khqrData = $bakongService->generateDynamicKhqr((float) $order->total, $order->order_number);
             $order->khqr_md5 = $khqrData['md5'];
             $order->khqr_string = $khqrData['qr_string'];
@@ -371,40 +381,7 @@ class CheckoutController extends Controller
         $result = $bakongService->checkTransactionByMd5($order->khqr_md5);
 
         if (!empty($result['paid'])) {
-            $justPaid = false;
-            $txData = $result['data'] ?? [];
-
-            DB::transaction(function () use ($order, $txData, &$justPaid) {
-                $lockedOrder = Order::where('id', $order->id)->lockForUpdate()->first();
-                if (!$lockedOrder || $lockedOrder->paid_at !== null) {
-                    return;
-                }
-
-                $bakongHash = $txData['hash'] ?? null;
-                $lockedOrder->paid_at = now();
-                $lockedOrder->status = 'Processing';
-                $lockedOrder->payment_reference = $bakongHash ?: ($txData['externalRef'] ?? $lockedOrder->khqr_md5);
-                $lockedOrder->save();
-
-                $payment = Payment::where('order_id', $lockedOrder->id)->first();
-                if ($payment) {
-                    $payment->status = 'Successful';
-                    $payment->bakong_hash = $bakongHash;
-                    if ($bakongHash) {
-                        $payment->transaction_id = 'BK-' . strtoupper(substr((string) $bakongHash, 0, 14));
-                    }
-                    $payment->payment_reference = $txData['fromAccountId'] ?? $payment->payment_reference;
-                    $payment->paid_at = now();
-                    $payment->save();
-                }
-
-                $justPaid = true;
-            });
-
-            if ($justPaid) {
-                $order->refresh();
-                $this->sendBakongPaidTelegramNotification($order, $txData);
-            }
+            $this->markOrderPaidFromBakong($order, $result['data'] ?? []);
 
             return response()->json([
                 'paid' => true,
@@ -418,8 +395,49 @@ class CheckoutController extends Controller
             'paid' => false,
             'status' => $result['status'] ?? 'pending',
             'auth_error' => $result['auth_error'] ?? false,
+            'rate_limited' => $result['rate_limited'] ?? false,
             'message' => $result['message'] ?? 'Waiting for customer payment...',
         ]);
+    }
+
+    /**
+     * Atomically mark an order and its payment record as paid from Bakong verification data.
+     */
+    protected function markOrderPaidFromBakong(Order $order, array $txData): void
+    {
+        $justPaid = false;
+
+        DB::transaction(function () use ($order, $txData, &$justPaid) {
+            $lockedOrder = Order::where('id', $order->id)->lockForUpdate()->first();
+            if (!$lockedOrder || $lockedOrder->paid_at !== null) {
+                return;
+            }
+
+            $bakongHash = $txData['hash'] ?? null;
+            $lockedOrder->paid_at = now();
+            $lockedOrder->status = 'Processing';
+            $lockedOrder->payment_reference = $bakongHash ?: ($txData['externalRef'] ?? $lockedOrder->khqr_md5);
+            $lockedOrder->save();
+
+            $payment = Payment::where('order_id', $lockedOrder->id)->first();
+            if ($payment) {
+                $payment->status = 'Successful';
+                $payment->bakong_hash = $bakongHash;
+                if ($bakongHash) {
+                    $payment->transaction_id = 'BK-' . strtoupper(substr((string) $bakongHash, 0, 14));
+                }
+                $payment->payment_reference = $txData['fromAccountId'] ?? $payment->payment_reference;
+                $payment->paid_at = now();
+                $payment->save();
+            }
+
+            $justPaid = true;
+        });
+
+        if ($justPaid) {
+            $order->refresh();
+            $this->sendBakongPaidTelegramNotification($order, $txData);
+        }
     }
 
     /**

@@ -298,8 +298,18 @@
     let isPaid = false;
     let isChecking = false;
     let secondsRemaining = 5 * 60;
+    let autoPollTimer = null;
+    let autoPollCount = 0;
+    const MAX_AUTO_POLLS = 24;
 
     const verifyBtnDefaultHtml = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg><span>Verify Payment Now</span>`;
+
+    function stopAutoPolling() {
+        if (autoPollTimer) {
+            clearInterval(autoPollTimer);
+            autoPollTimer = null;
+        }
+    }
 
     function updateCountdown() {
         const el = document.getElementById('khqrCountdown');
@@ -341,10 +351,28 @@
                 body: JSON.stringify({})
             });
 
+            if (!resp.ok) {
+                let errMsg = `Verification request failed (HTTP ${resp.status}).`;
+                try {
+                    const errJson = await resp.json();
+                    if (errJson && errJson.message) errMsg = errJson.message;
+                } catch (_) {}
+                if (resp.status === 419) {
+                    errMsg = 'Session expired (HTTP 419). Please refresh this page and click Verify Payment Now.';
+                    stopAutoPolling();
+                }
+                if (errorBox) {
+                    errorBox.style.display = 'block';
+                    errorBox.textContent = errMsg;
+                }
+                return;
+            }
+
             const data = await resp.json();
 
             if (data.paid) {
                 isPaid = true;
+                stopAutoPolling();
                 if (errorBox) errorBox.style.display = 'none';
                 if (statusPill) {
                     statusPill.style.background = '#ecfdf5';
@@ -365,8 +393,14 @@
             }
 
             if (data.status === 'error' && errorBox) {
+                stopAutoPolling();
                 errorBox.style.display = 'block';
-                errorBox.textContent = data.message || 'Bakong API error. Please check Admin Payment Settings.';
+                errorBox.textContent = data.rate_limited
+                    ? `${data.message} (អស់កូតាសួរ Bakong 100 ដង/ថ្ងៃ — សូមរង់ចាំថ្ងៃស្អែក ឬប្រើ Token ថ្មី/គណនី Bakong Merchant)`
+                    : (data.message || 'Bakong API error. Please check Admin Payment Settings.');
+                if (statusText) {
+                    statusText.textContent = 'Auto-verify paused due to Bakong API error';
+                }
             } else if (isManual && errorBox && data.status === 'pending') {
                 errorBox.style.display = 'none';
                 if (statusText) {
@@ -375,6 +409,10 @@
             }
         } catch (err) {
             console.warn('KHQR poll error:', err);
+            if (isManual && errorBox) {
+                errorBox.style.display = 'block';
+                errorBox.textContent = 'Network error checking payment status. Please check your connection and try again.';
+            }
         } finally {
             isChecking = false;
             if (isManual && btn && !isPaid) {
@@ -386,8 +424,15 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         setInterval(updateCountdown, 1000);
-        setInterval(() => checkBakongNow(false), 3500);
-        setTimeout(() => checkBakongNow(false), 2000);
+        // Poll every 10s (after 8s initial delay) to conserve Bakong API's 100 req/day quota
+        autoPollTimer = setInterval(() => {
+            if (++autoPollCount >= MAX_AUTO_POLLS) {
+                stopAutoPolling();
+                return;
+            }
+            checkBakongNow(false);
+        }, 10000);
+        setTimeout(() => checkBakongNow(false), 8000);
     });
 </script>
 @endsection

@@ -288,4 +288,28 @@ class BakongKhqrFlowTest extends TestCase
                 ],
             ]);
     }
+
+    public function test_bakong_daily_rate_limit_error_is_surfaced_not_masked_as_pending(): void
+    {
+        SiteSetting::set('bakong_enabled', '1', 'payment');
+        SiteSetting::set('bakong_token', 'test_token_123', 'payment');
+        SiteSetting::set('bakong_account_id', 'mesa_kvav1@bkrt', 'payment');
+
+        Http::fake([
+            'https://api-bakong.nbc.gov.kh/v1/check_transaction_by_md5' => Http::response([
+                'responseCode' => 1,
+                'responseMessage' => 'Daily request limit of 100 exceeded. Please try again tomorrow.',
+                'errorCode' => 17,
+                'data' => null,
+            ], 200),
+        ]);
+
+        $result = app(BakongService::class)->checkTransactionByMd5(md5('sample-qr'));
+
+        $this->assertFalse($result['paid']);
+        $this->assertSame('error', $result['status']);
+        $this->assertTrue($result['rate_limited']);
+        $this->assertSame(17, $result['error_code']);
+        $this->assertStringContainsString('Daily request limit of 100 exceeded', $result['message']);
+    }
 }
