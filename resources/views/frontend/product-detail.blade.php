@@ -46,11 +46,10 @@
         width: 100%;
         aspect-ratio: 1 / 1;
         background: #f8fafc;
-        border-radius: var(--radius-lg);
+        border-radius: 16px;
         overflow: hidden;
-        border: 1px solid var(--border-subtle);
+        border: 1px solid #e2e8f0;
         position: relative;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     }
 
     .main-image {
@@ -139,34 +138,37 @@
         position: absolute;
         top: calc(50% - 10px);
         transform: translateY(-50%);
-        width: 30px;
-        height: 30px;
+        width: 28px;
+        height: 28px;
         border-radius: 50%;
         background: #ffffff;
         border: 1px solid #cbd5e1;
         color: #0f172a;
-        display: flex;
+        display: none;
         align-items: center;
         justify-content: center;
         cursor: pointer;
         z-index: 10;
-        transition: all 0.2s ease;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition: background 0.15s ease, color 0.15s ease;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .slider-scroll-btn.is-visible {
+        display: flex;
     }
 
     .slider-scroll-btn:hover {
         background: #0f172a;
         color: #ffffff;
         border-color: #0f172a;
-        transform: translateY(-50%) scale(1.1);
     }
 
     .slider-scroll-btn.prev {
-        left: -6px;
+        left: 4px;
     }
 
     .slider-scroll-btn.next {
-        right: -6px;
+        right: 4px;
     }
 
     .thumbnails-track {
@@ -269,28 +271,30 @@
     }
 
     .product-category-tag {
-        color: #2563eb;
+        color: #64748b;
         font-weight: 700;
-        font-size: 0.82rem;
+        font-size: 0.74rem;
         text-transform: uppercase;
-        letter-spacing: 0.6px;
-        margin-bottom: 8px;
+        letter-spacing: 0.08em;
+        margin-bottom: 6px;
     }
 
     .product-name-title {
-        font-size: clamp(2rem, 3.5vw, 2.6rem);
-        font-weight: 800;
-        line-height: 1.2;
-        margin-bottom: 14px;
+        font-size: clamp(1.75rem, 3vw, 2.3rem);
+        font-weight: 850;
+        line-height: 1.18;
+        letter-spacing: -0.025em;
+        margin: 0 0 12px 0;
         color: #0f172a;
     }
 
     .rating-review-row {
         display: flex;
         align-items: center;
-        gap: 12px;
-        margin-bottom: 20px;
-        font-size: 0.92rem;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+        font-size: 0.86rem;
     }
 
     .star-badge {
@@ -301,114 +305,104 @@
         gap: 4px;
     }
 
+    .star-badge span {
+        color: #0f172a;
+    }
+
     .review-count-text {
-        color: var(--text-muted);
+        color: #64748b;
     }
 
     .price-box {
         display: flex;
         align-items: baseline;
-        gap: 14px;
-        margin-bottom: 24px;
-        padding-bottom: 20px;
-        border-bottom: 1px solid var(--border-subtle);
+        gap: 10px;
+        margin-bottom: 18px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #f1f5f9;
+        flex-wrap: wrap;
     }
 
     .main-price {
-        font-size: 2.2rem;
-        font-weight: 800;
+        font-size: 1.95rem;
+        font-weight: 850;
         color: #0f172a;
+        letter-spacing: -0.02em;
+    }
+
+    .khr-sub-caption {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: #64748b;
     }
 
     .original-price {
-        font-size: 1.2rem;
-        color: var(--text-muted);
+        font-size: 1.05rem;
+        color: #94a3b8;
         text-decoration: line-through;
     }
 
     .save-pill {
         background: #ecfdf5;
-        border: 1px solid #a7f3d0;
-        color: #059669;
-        padding: 4px 10px;
-        border-radius: var(--radius-full);
-        font-size: 0.82rem;
+        border: 1px solid #bbf7d0;
+        color: #15803d;
+        padding: 2px 9px;
+        border-radius: 6px;
+        font-size: 0.74rem;
         font-weight: 700;
     }
 
     .product-description-text {
-        color: var(--text-sub);
-        font-size: 0.98rem;
-        line-height: 1.7;
-        margin-bottom: 30px;
+        color: #475569;
+        font-size: 0.94rem;
+        line-height: 1.65;
+        margin: 0 0 22px 0;
     }
 
     /* Form Selectors */
     .selection-group {
-        margin-bottom: 24px;
+        margin-bottom: 18px;
     }
 
     .selection-label {
-        font-size: 0.88rem;
+        font-size: 0.76rem;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
-        color: var(--text-muted);
-        margin-bottom: 10px;
+        letter-spacing: 0.05em;
+        color: #64748b;
+        margin-bottom: 8px;
         display: flex;
         justify-content: space-between;
-    }
-
-    .size-chips {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
         align-items: center;
-    }
-
-    .size-chip-label {
-        position: relative;
-        cursor: pointer;
-        display: inline-flex;
-    }
-
-    .size-chip-label input {
-        position: absolute;
-        opacity: 0;
-        pointer-events: none;
     }
 
     .size-chip-box {
-        min-width: 52px;
-        height: 44px;
-        padding: 0 20px;
-        border-radius: 12px;
-        border: 1px solid var(--border-subtle);
-        background: var(--bg-card);
+        min-width: 48px;
+        height: 40px;
+        padding: 0 16px;
+        border-radius: 9px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-weight: 700;
-        font-size: 0.92rem;
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        color: var(--text-main);
+        font-weight: 650;
+        font-size: 0.86rem;
+        transition: border-color 0.15s ease, background 0.15s ease;
+        color: #0f172a;
         white-space: nowrap;
         user-select: none;
-        letter-spacing: 0.3px;
     }
 
     .size-chip-label:hover .size-chip-box {
         border-color: #0f172a;
         background: #f8fafc;
-        transform: translateY(-2px);
     }
 
     .size-chip-label input:checked + .size-chip-box {
         background: #0f172a;
         border-color: #0f172a;
         color: #ffffff;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
-        transform: translateY(-1px);
     }
 
     /* Size Guide Modal */
@@ -482,46 +476,50 @@
     .color-swatch-box {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
-        background: var(--bg-card);
-        padding: 8px 16px;
-        border-radius: var(--radius-full);
-        border: 1px solid var(--border-subtle);
-        font-size: 0.9rem;
+        gap: 9px;
+        background: #f8fafc;
+        height: 38px;
+        padding: 0 14px;
+        border-radius: 9px;
+        border: 1px solid #e2e8f0;
+        font-size: 0.85rem;
         font-weight: 600;
+        color: #0f172a;
     }
 
     .color-dot {
-        width: 16px;
-        height: 16px;
-        border-radius: var(--radius-full);
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
         background: #475569;
         display: inline-block;
+        border: 1px solid rgba(15, 23, 42, 0.15);
     }
 
     .qty-stepper {
         display: flex;
         align-items: center;
-        border: 1px solid var(--border-subtle);
+        border: 1px solid #cbd5e1;
         background: #ffffff;
-        border-radius: var(--radius-full);
-        width: 130px;
+        border-radius: 10px;
+        height: 44px;
+        width: 120px;
         overflow: hidden;
     }
 
     .stepper-btn {
-        width: 40px;
+        width: 36px;
         height: 42px;
         background: transparent;
         border: none;
         color: #0f172a;
-        font-size: 1.1rem;
-        font-weight: 700;
+        font-size: 1rem;
+        font-weight: 600;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: background 0.2s ease;
+        transition: background 0.15s ease;
     }
 
     .stepper-btn:hover {
@@ -529,119 +527,101 @@
     }
 
     .stepper-input {
-        width: 50px;
+        width: 48px;
         border: none;
         background: transparent;
         color: #0f172a;
         text-align: center;
         font-weight: 700;
-        font-size: 1rem;
+        font-size: 0.92rem;
         outline: none;
     }
 
     .action-row {
         display: flex;
         align-items: center;
-        gap: 12px;
-        margin-top: 10px;
+        gap: 10px;
+        margin-top: 6px;
         flex-wrap: wrap;
     }
 
     .add-to-cart-large {
         flex: 1;
-        min-width: 150px;
-        background: #0f172a;
-        color: #ffffff;
-        border: 1.5px solid #1e293b;
-        padding: 14px 22px;
-        border-radius: var(--radius-full);
-        font-size: 1rem;
-        font-weight: 750;
+        min-width: 145px;
+        height: 44px;
+        background: #f8fafc;
+        color: #0f172a;
+        border: 1px solid #cbd5e1;
+        padding: 0 18px;
+        border-radius: 10px;
+        font-size: 0.88rem;
+        font-weight: 650;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
-        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.15);
-        transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        gap: 7px;
+        transition: background 0.15s ease, border-color 0.15s ease;
         white-space: nowrap;
     }
 
     .add-to-cart-large:hover {
-        background: #1e293b;
-        border-color: #334155;
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(15, 23, 42, 0.25);
-    }
-
-    .add-to-cart-large:active {
-        transform: translateY(0);
+        background: #f1f5f9;
+        border-color: #94a3b8;
     }
 
     .buy-now-large {
-        flex: 1.1;
-        min-width: 160px;
-        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        flex: 1.15;
+        min-width: 155px;
+        height: 44px;
+        background: #0f172a;
         color: #ffffff;
-        border: none;
-        padding: 14px 24px;
-        border-radius: var(--radius-full);
-        font-size: 1rem;
-        font-weight: 800;
+        border: 1px solid #0f172a;
+        padding: 0 20px;
+        border-radius: 10px;
+        font-size: 0.88rem;
+        font-weight: 650;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
-        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.35);
-        transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        gap: 7px;
+        transition: background 0.15s ease, transform 0.15s ease;
         white-space: nowrap;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .buy-now-large::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 60%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
-        transform: skewX(-20deg);
-        transition: left 0.6s ease;
     }
 
     .buy-now-large:hover {
-        background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 28px rgba(37, 99, 235, 0.45);
-    }
-
-    .buy-now-large:hover::after {
-        left: 140%;
-    }
-
-    .buy-now-large:active {
-        transform: translateY(0);
+        background: #1e293b;
+        border-color: #1e293b;
+        transform: translateY(-1px);
     }
 
     /* Product Highlights */
     .product-highlights {
-        margin-top: 36px;
-        padding-top: 24px;
-        border-top: 1px solid var(--border-subtle);
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid #f1f5f9;
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 14px;
+        gap: 10px;
     }
 
     .highlight-item {
         display: flex;
         align-items: center;
-        gap: 10px;
-        font-size: 0.88rem;
-        color: var(--text-sub);
+        gap: 9px;
+        font-size: 0.8rem;
+        font-weight: 550;
+        color: #334155;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 9px;
+        padding: 10px 12px;
+    }
+
+    .highlight-item svg {
+        color: #0f172a;
+        flex-shrink: 0;
     }
 
     /* Reviews Section */
@@ -836,18 +816,18 @@
                 </div>
                 <span class="review-count-text">({{ $product->review_count ?? 48 }} verified reviews)</span>
                 @if ($product->isOutOfStock())
-                    <span style="color: #f87171; font-weight: 700; background: rgba(239,68,68,0.12); padding: 3px 10px; border-radius: var(--radius-full); border: 1px solid rgba(239,68,68,0.3);">✕ Stockout (Out of Stock)</span>
+                    <span style="color: #dc2626; font-weight: 650; font-size:0.78rem; background: #fef2f2; padding: 3px 10px; border-radius: 9999px; border: 1px solid #fecaca;">Out of Stock</span>
                 @elseif ($product->isLowStock())
-                    <span style="color: #fbbf24; font-weight: 700; background: rgba(251,191,36,0.12); padding: 3px 10px; border-radius: var(--radius-full); border: 1px solid rgba(251,191,36,0.3);">⚠️ Low Stock (Only {{ $product->stock }} units left!)</span>
+                    <span style="color: #b45309; font-weight: 650; font-size:0.78rem; background: #fffbeb; padding: 3px 10px; border-radius: 9999px; border: 1px solid #fde68a;">Low Stock ({{ $product->stock }} left)</span>
                 @else
-                    <span style="color: #4ade80; font-weight: 600; background: rgba(74,222,128,0.12); padding: 3px 10px; border-radius: var(--radius-full); border: 1px solid rgba(74,222,128,0.3);">✓ In Stock ({{ $product->stock }} units available)</span>
+                    <span style="color: #15803d; font-weight: 650; font-size:0.78rem; background: #ecfdf5; padding: 3px 10px; border-radius: 9999px; border: 1px solid #bbf7d0;">In Stock ({{ $product->stock }} available)</span>
                 @endif
             </div>
 
             <!-- Price -->
-            <div class="price-box" style="align-items:baseline; gap:12px; flex-wrap:wrap;">
+            <div class="price-box">
                 <span class="main-price">${{ number_format($product->price, 2) }}</span>
-                <span style="font-size:1.05rem; font-weight:850; color:#059669; background:#ecfdf5; border:1.5px solid #a7f3d0; padding:3px 10px; border-radius:8px;">≈ @khr($product->price)</span>
+                <span class="khr-sub-caption">≈ @khr($product->price)</span>
                 @if ($product->original_price)
                     <span class="original-price">${{ number_format($product->original_price, 2) }}</span>
                     @php
@@ -870,7 +850,7 @@
                 <div class="selection-group">
                     <div class="selection-label">
                         <span>Color</span>
-                        <span style="color: #ffffff;">{{ $product->color ?? 'Standard Edition' }}</span>
+                        <span style="color: #0f172a;">{{ $product->color ?? 'Standard Edition' }}</span>
                     </div>
                     @php
                         $colorLower = strtolower($product->color ?? '');
@@ -903,17 +883,17 @@
                 @endphp
                 <div class="selection-group">
                     <div class="selection-label">
-                        <span>Select Size: <strong id="selectedSizeLabel" style="color: #ffffff; text-transform:none;">{{ $defaultSize }}</strong></span>
-                        <a href="javascript:void(0)" onclick="openSizeGuideModal('{{ $product->category }}')" style="color: #a5b4fc; text-decoration: underline; font-weight: 600;">Size Guide</a>
+                        <span>Size: <strong id="selectedSizeLabel" style="color: #0f172a; text-transform:none;">{{ $defaultSize }}</strong></span>
+                        <a href="javascript:void(0)" onclick="openSizeGuideModal('{{ $product->category }}')" style="color: #334155; text-decoration: underline; font-weight: 600; text-transform:none;">Size Guide</a>
                     </div>
-                    <div class="size-chips">
+                    <div class="size-chips" style="display:flex; gap:8px; flex-wrap:wrap;">
                         @foreach ($sizes as $index => $size)
                             @php
                                 $sizeVal = trim($size);
                                 $isSelected = ($sizeVal === $defaultSize);
                             @endphp
-                            <label class="size-chip-label">
-                                <input type="radio" name="size" value="{{ $sizeVal }}" {{ $isSelected ? 'checked' : '' }} onchange="document.getElementById('selectedSizeLabel').textContent = this.value">
+                            <label class="size-chip-label" style="position:relative; cursor:pointer; display:inline-flex;">
+                                <input type="radio" name="size" value="{{ $sizeVal }}" {{ $isSelected ? 'checked' : '' }} onchange="document.getElementById('selectedSizeLabel').textContent = this.value" style="position:absolute; opacity:0; pointer-events:none;">
                                 <div class="size-chip-box">{{ $sizeVal }}</div>
                             </label>
                         @endforeach
@@ -942,13 +922,13 @@
                             </div>
 
                             <button type="submit" name="action" value="add" class="add-to-cart-large" title="Add to Cart">
-                                <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                                 <span>Add to Cart</span>
                             </button>
 
                             <button type="submit" name="action" value="buy_now" class="buy-now-large" title="Buy Now and proceed directly to checkout">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
-                                <span>Buy Now ⚡</span>
+                                <span>Buy Now</span>
+                                <span>→</span>
                             </button>
                         @endif
                     </div>
@@ -958,20 +938,20 @@
             <!-- Value Highlights -->
             <div class="product-highlights">
                 <div class="highlight-item">
-                    <span>🌿</span>
-                    <span>100% Organic Heavy Combed Cotton</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <span>100% Organic Cotton</span>
                 </div>
                 <div class="highlight-item">
-                    <span>⚡</span>
-                    <span>Ships in 24 Hours with Tracking</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <span>Ships in 24 Hours</span>
                 </div>
                 <div class="highlight-item">
-                    <span>🔁</span>
-                    <span>30-Day Hassle-Free Exchanges</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                    <span>30-Day Free Exchanges</span>
                 </div>
                 <div class="highlight-item">
-                    <span>🛡️</span>
-                    <span>Guaranteed Color Wash Fastness</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Color Wash Fastness</span>
                 </div>
             </div>
         </div>
@@ -984,8 +964,8 @@
                 <h2 style="font-size: 1.8rem; font-weight: 850; color:#0f172a;">Customer Reviews</h2>
                 <p style="color: #64748b; font-size: 0.95rem;">Real feedback from verified purchasers of this item.</p>
             </div>
-            <button type="button" class="btn-outline" onclick="openReviewModal()" style="padding:10px 22px; font-weight:750; border-radius:10px; cursor:pointer;">
-                ✍️ Write a Review
+            <button type="button" class="btn-outline" onclick="openReviewModal()" style="padding:9px 18px; font-weight:650; font-size:0.84rem; border-radius:9px; cursor:pointer;">
+                Write a Review
             </button>
         </div>
 
@@ -1010,11 +990,10 @@
                     </div>
                 </div>
             @empty
-                <div style="grid-column: 1 / -1; text-align:center; padding:40px 20px; background:#f8fafc; border:1.5px dashed #cbd5e1; border-radius:14px;">
-                    <div style="font-size:2rem; margin-bottom:10px;">💬</div>
-                    <h3 style="font-size:1.1rem; font-weight:800; color:#0f172a; margin-bottom:6px;">No Reviews Yet</h3>
-                    <p style="font-size:0.88rem; color:#64748b; margin-bottom:16px;">Be the first customer to share your thoughts on this product!</p>
-                    <button type="button" class="btn-primary" onclick="openReviewModal()" style="padding:9px 20px; font-size:0.85rem; font-weight:750;">Leave a Review</button>
+                <div style="grid-column: 1 / -1; text-align:center; padding:36px 20px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:14px;">
+                    <h3 style="font-size:1.05rem; font-weight:750; color:#0f172a; margin-bottom:5px;">No Reviews Yet</h3>
+                    <p style="font-size:0.86rem; color:#64748b; margin-bottom:14px;">Be the first customer to share your thoughts on this product.</p>
+                    <button type="button" class="btn-primary" onclick="openReviewModal()" style="padding:8px 18px; font-size:0.84rem; font-weight:650; border-radius:8px;">Leave a Review</button>
                 </div>
             @endforelse
         </div>
@@ -1072,19 +1051,19 @@
         <div class="size-modal-card">
             <div class="size-modal-header">
                 <div>
-                    <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:#818cf8; font-weight:700;">FIT & MEASUREMENTS</div>
-                    <div class="size-modal-title" id="sizeGuideTitle">Sizing Chart & Fit Guide</div>
+                    <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.6px; color:#64748b; font-weight:700;">Fit &amp; Measurements</div>
+                    <div class="size-modal-title" id="sizeGuideTitle">Sizing Chart &amp; Fit Guide</div>
                 </div>
-                <button type="button" onclick="closeSizeGuideModal()" style="background:none; border:none; color:#94a3b8; font-size:1.3rem; cursor:pointer; padding:4px 8px;">✕</button>
+                <button type="button" onclick="closeSizeGuideModal()" style="background:none; border:none; color:#64748b; font-size:1.2rem; cursor:pointer; padding:4px 8px;">✕</button>
             </div>
 
             <div id="sizeGuideContent">
                 <!-- Dynamically populated based on category -->
             </div>
 
-            <div style="margin-top:20px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:0.8rem; color:#94a3b8;">Need personal fit advice? Contact our support team anytime.</span>
-                <button type="button" class="btn-primary" onclick="closeSizeGuideModal()" style="padding:7px 18px; font-size:0.84rem;">Got it</button>
+            <div style="margin-top:18px; padding-top:14px; border-top:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.8rem; color:#64748b;">Need personal fit advice? Contact our support team anytime.</span>
+                <button type="button" class="btn-primary" onclick="closeSizeGuideModal()" style="padding:7px 18px; font-size:0.84rem; border-radius:8px;">Got it</button>
             </div>
         </div>
     </div>
@@ -1113,18 +1092,18 @@
 
         if (category === 'Hats') {
             content.innerHTML = `
-                <p style="color:#cbd5e1; font-size:0.92rem; margin-bottom:14px;">Our caps are engineered with an adjustable antique brass sliding strap for a customized, all-day comfortable fit.</p>
+                <p style="color:#475569; font-size:0.9rem; margin-bottom:14px;">Our caps feature an adjustable antique brass sliding strap for a comfortable all-day fit.</p>
                 <table class="size-table">
                     <thead><tr><th>Size Option</th><th>Head Circumference (cm)</th><th>Head Circumference (in)</th><th>Closure Type</th></tr></thead>
                     <tbody>
                         <tr><td><strong>Adjustable (OSFA)</strong></td><td>54 – 62 cm</td><td>21.2 – 24.4 in</td><td>Sliding buckle strap with tuck-in arch</td></tr>
                     </tbody>
                 </table>
-                <div style="font-size:0.82rem; color:#94a3b8; margin-top:8px;">💡 Fits standard adult head sizes XS through XXL comfortably.</div>
+                <div style="font-size:0.82rem; color:#64748b; margin-top:8px;">Fits standard adult head sizes XS through XXL comfortably.</div>
             `;
         } else if (category === 'Shoes') {
             content.innerHTML = `
-                <p style="color:#cbd5e1; font-size:0.92rem; margin-bottom:14px;">Runs true to standard European sizing. If you have wider feet or prefer extra room, we recommend sizing up one EU size.</p>
+                <p style="color:#475569; font-size:0.9rem; margin-bottom:14px;">Runs true to standard European sizing. If you have wider feet or prefer extra room, we recommend sizing up one EU size.</p>
                 <table class="size-table">
                     <thead><tr><th>EU Size</th><th>Foot Length (cm)</th><th>US Men</th><th>UK</th></tr></thead>
                     <tbody>
@@ -1139,7 +1118,7 @@
             `;
         } else if (category === 'Trousers') {
             content.innerHTML = `
-                <p style="color:#cbd5e1; font-size:0.92rem; margin-bottom:14px;">Tailored relaxed streetwear cut. Features built-in waist adjusters and hem drawstrings for customized styling.</p>
+                <p style="color:#475569; font-size:0.9rem; margin-bottom:14px;">Tailored relaxed streetwear cut. Features built-in waist adjusters and hem drawstrings.</p>
                 <table class="size-table">
                     <thead><tr><th>Waist (in)</th><th>Waist (cm)</th><th>Hip (cm)</th><th>Inseam (cm)</th></tr></thead>
                     <tbody>
@@ -1154,11 +1133,11 @@
             `;
         } else if (category === 'Bags') {
             content.innerHTML = `
-                <p style="color:#cbd5e1; font-size:0.92rem; margin-bottom:14px;">Ergonomic crossbody pack engineered for daily tech essentials, EDC tools, and mobile devices.</p>
+                <p style="color:#475569; font-size:0.9rem; margin-bottom:14px;">Ergonomic crossbody pack engineered for daily tech essentials and mobile devices.</p>
                 <table class="size-table">
                     <thead><tr><th>Dimension</th><th>Measurement</th><th>Details</th></tr></thead>
                     <tbody>
-                        <tr><td><strong>Main Compartment</strong></td><td>30 x 18 x 8 cm</td><td>Fits 11-inch iPad / tablets, wallets & phones</td></tr>
+                        <tr><td><strong>Main Compartment</strong></td><td>30 x 18 x 8 cm</td><td>Fits 11-inch iPad / tablets, wallets &amp; phones</td></tr>
                         <tr><td><strong>Strap Length</strong></td><td>70 – 135 cm</td><td>Adjustable ballistic nylon with quick-release buckle</td></tr>
                         <tr><td><strong>Capacity</strong></td><td>4.5 Liters</td><td>Dual zippered compartments + key leash</td></tr>
                     </tbody>
@@ -1166,7 +1145,7 @@
             `;
         } else if (category === 'Watches') {
             content.innerHTML = `
-                <p style="color:#cbd5e1; font-size:0.92rem; margin-bottom:14px;">Crafted with high-strength sandblasted titanium and scratch-resistant sapphire crystal.</p>
+                <p style="color:#475569; font-size:0.9rem; margin-bottom:14px;">Crafted with sandblasted titanium and scratch-resistant sapphire crystal.</p>
                 <table class="size-table">
                     <thead><tr><th>Specification</th><th>Measurement</th></tr></thead>
                     <tbody>
@@ -1180,7 +1159,7 @@
             `;
         } else if (category === 'Headphones') {
             content.innerHTML = `
-                <p style="color:#cbd5e1; font-size:0.92rem; margin-bottom:14px;">Ergonomically contoured over-ear architecture engineered for audiophile-grade acoustic isolation.</p>
+                <p style="color:#475569; font-size:0.9rem; margin-bottom:14px;">Ergonomically contoured over-ear architecture engineered for acoustic isolation.</p>
                 <table class="size-table">
                     <thead><tr><th>Specification</th><th>Details</th></tr></thead>
                     <tbody>
@@ -1193,7 +1172,7 @@
             `;
         } else {
             content.innerHTML = `
-                <p style="color:#cbd5e1; font-size:0.92rem; margin-bottom:14px;">Our signature 240 GSM combed cotton tees feature a relaxed boxy drape. Fits true to size for a streetwear look; size down for a slimmer fit.</p>
+                <p style="color:#475569; font-size:0.9rem; margin-bottom:14px;">Our 240 GSM combed cotton tees feature a relaxed boxy drape. Fits true to size; size down for a slimmer fit.</p>
                 <table class="size-table">
                     <thead><tr><th>Size</th><th>Chest (in)</th><th>Length (in)</th><th>Shoulder (in)</th></tr></thead>
                     <tbody>
@@ -1269,6 +1248,16 @@
         const scrollAmount = 180 * direction;
         thumbnailsTrack.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     }
+
+    function updateThumbScrollButtons() {
+        if (!thumbnailsTrack) return;
+        const btns = document.querySelectorAll('.slider-scroll-btn');
+        const hasOverflow = thumbnailsTrack.scrollWidth > thumbnailsTrack.clientWidth + 4;
+        btns.forEach(btn => btn.classList.toggle('is-visible', hasOverflow));
+    }
+
+    window.addEventListener('resize', updateThumbScrollButtons);
+    document.addEventListener('DOMContentLoaded', updateThumbScrollButtons);
 
     // Draggable Mouse & Touch Handlers (អូសបាន)
     if (thumbnailsTrack) {
