@@ -83,7 +83,7 @@
     .btn-hero-primary {
         height: 44px;
         background: #0f172a;
-        color: #ffffff !important;
+        color: #ffffff;
         font-weight: 650;
         font-size: 0.88rem;
         padding: 0 22px;
@@ -100,7 +100,7 @@
     .btn-hero-primary:hover {
         transform: translateY(-1px);
         background: #1e293b;
-        color: #ffffff !important;
+        color: #ffffff;
     }
 
     .btn-hero-secondary {
@@ -1782,17 +1782,18 @@
 
     @if ($homePromo)
         <section class="section-wrap-premium" style="padding-top:0;">
-            <div class="promo-banner" style="background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.25), transparent 70%), linear-gradient(135deg, #090d16 0%, #111827 50%, #0f172a 100%); border: 1px solid #1e293b; border-radius: 28px; padding: 60px 36px; text-align: center; position: relative; overflow: hidden; box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.28);">
-                <h2 style="font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 900; color: #ffffff; margin-bottom: 14px; line-height: 1.18; letter-spacing: -0.03em;">
+            <div class="promo-banner" style="background: #0f172a; border: 1px solid #1e293b; border-radius: 18px; padding: 48px 32px; text-align: center; position: relative; overflow: hidden;">
+                <h2 style="font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 850; color: #ffffff; margin: 0 0 12px 0; line-height: 1.18; letter-spacing: -0.025em;">
                     Upgrade Your Daily Rotation.<br>
-                    <span style="background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 60%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Enjoy {{ $homePromo->discount_percent }}% Off Your Order.</span>
+                    <span style="color: #cbd5e1;">Enjoy {{ $homePromo->discount_percent }}% Off Your Order.</span>
                 </h2>
-                <p style="color: #94a3b8; font-size: 1.05rem; max-width: 620px; margin: 0 auto 28px; line-height: 1.6;">
-                    Use coupon code <strong style="color: #38bdf8; background: rgba(56, 189, 248, 0.12); padding: 5px 14px; border-radius: 8px; border: 1px dashed rgba(56, 189, 248, 0.45); font-family: 'JetBrains Mono', monospace; font-size: 1.15rem; letter-spacing: 0.05em; margin: 0 4px; display: inline-block;">{{ $homePromo->code }}</strong> at checkout to unlock instant savings on our heavyweight organic apparel.
+                <p style="color: #94a3b8; font-size: 0.96rem; max-width: 560px; margin: 0 auto 24px; line-height: 1.6;">
+                    Use coupon code <strong style="color: #ffffff; background: rgba(255, 255, 255, 0.1); padding: 4px 12px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.22); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.98rem; letter-spacing: 0.04em; margin: 0 4px; display: inline-block;">{{ $homePromo->code }}</strong> at checkout to unlock instant savings.
                 </p>
-                <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
-                    <a href="{{ route('shop.index') }}" class="btn-hero-primary" style="background: #ffffff; color: #090d16; font-weight: 850; padding: 14px 36px; font-size: 0.95rem; border-radius: 9999px; box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15); transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);">
-                        Shop Sale Items Now →
+                <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                    <a href="{{ route('shop.index') }}" class="btn-showcase-shop" style="height: 44px; padding: 0 24px; background: #ffffff; border: 1px solid #ffffff; color: #0f172a !important; font-weight: 700; font-size: 0.88rem; border-radius: 10px;">
+                        <span>Shop Sale Items Now</span>
+                        <span>→</span>
                     </a>
                 </div>
             </div>
