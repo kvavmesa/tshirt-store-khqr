@@ -14,16 +14,16 @@
 
             <!-- 1. Home Banner / Announcement -->
             <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:28px; margin-bottom:24px;">
-                <h3 style="font-size:1.2rem; font-weight:800; color:#ffffff; margin-bottom:16px;">1. Announcement Bar & Hero Headline</h3>
+                <h3 style="font-size:1.1rem; font-weight:750; color:#0f172a; margin-bottom:16px;">1. Announcement Bar & Hero Headline</h3>
 
                 <div style="margin-bottom:16px;">
-                    <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Top Announcement Bar Text</label>
-                    <input type="text" name="announcement_text" class="form-control" style="width:100%; background:var(--bg-input); border:1px solid var(--border-subtle); color:#fff; padding:12px; border-radius:var(--radius-md);" value="{{ $settings['announcement_text'] }}">
+                    <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Top Announcement Bar Text</label>
+                    <input type="text" name="announcement_text" class="form-control" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px 12px; border-radius:8px;" value="{{ $settings['announcement_text'] }}">
                 </div>
 
                 <div>
-                    <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Hero Headline / Tagline</label>
-                    <input type="text" name="hero_tagline" class="form-control" style="width:100%; background:var(--bg-input); border:1px solid var(--border-subtle); color:#fff; padding:12px; border-radius:var(--radius-md);" value="{{ $settings['hero_tagline'] }}">
+                    <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Hero Headline / Tagline</label>
+                    <input type="text" name="hero_tagline" class="form-control" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px 12px; border-radius:8px;" value="{{ $settings['hero_tagline'] }}">
                 </div>
             </div>
 
@@ -89,33 +89,33 @@
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
                     <div>
                         <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">Badge Text</label>
-                        <input type="text" name="lookbook_badge" value="{{ $settings['lookbook_badge'] }}" class="form-control" style="width:100%; background:var(--bg-input); border:1px solid var(--border-subtle); color:#fff; padding:10px; border-radius:var(--radius-md); font-size:0.85rem;" oninput="document.getElementById('previewBadge').textContent = this.value">
+                        <input type="text" name="lookbook_badge" value="{{ $settings['lookbook_badge'] }}" class="form-control" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px; border-radius:8px; font-size:0.85rem;" oninput="document.getElementById('previewBadge').textContent = this.value">
                     </div>
                     <div>
                         <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">Button Action Text</label>
-                        <input type="text" name="lookbook_btn_text" value="{{ $settings['lookbook_btn_text'] }}" class="form-control" style="width:100%; background:var(--bg-input); border:1px solid var(--border-subtle); color:#fff; padding:10px; border-radius:var(--radius-md); font-size:0.85rem;">
+                        <input type="text" name="lookbook_btn_text" value="{{ $settings['lookbook_btn_text'] }}" class="form-control" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px; border-radius:8px; font-size:0.85rem;">
                     </div>
                 </div>
 
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
                     <div>
                         <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">Main Headline (Line 1)</label>
-                        <input type="text" name="lookbook_title" value="{{ $settings['lookbook_title'] }}" class="form-control" style="width:100%; background:var(--bg-input); border:1px solid var(--border-subtle); color:#fff; padding:10px; border-radius:var(--radius-md); font-size:0.85rem;">
+                        <input type="text" name="lookbook_title" value="{{ $settings['lookbook_title'] }}" class="form-control" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px; border-radius:8px; font-size:0.85rem;">
                     </div>
                     <div>
-                        <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">Accent Subtitle (Gradient Line 2)</label>
-                        <input type="text" name="lookbook_subtitle" value="{{ $settings['lookbook_subtitle'] }}" class="form-control" style="width:100%; background:var(--bg-input); border:1px solid var(--border-subtle); color:#fff; padding:10px; border-radius:var(--radius-md); font-size:0.85rem;" oninput="document.getElementById('previewSubtitle').textContent = this.value">
+                        <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">Accent Subtitle (Line 2)</label>
+                        <input type="text" name="lookbook_subtitle" value="{{ $settings['lookbook_subtitle'] }}" class="form-control" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px; border-radius:8px; font-size:0.85rem;" oninput="document.getElementById('previewSubtitle').textContent = this.value">
                     </div>
                 </div>
 
                 <div style="margin-bottom:14px;">
-                    <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">Banner Description Paragraph</label>
-                    <textarea name="lookbook_desc" rows="2" class="form-control" style="width:100%; background:var(--bg-input); border:1px solid var(--border-subtle); color:#fff; padding:10px; border-radius:var(--radius-md); font-size:0.85rem; resize:none;" oninput="document.getElementById('previewDesc').textContent = this.value">{{ $settings['lookbook_desc'] }}</textarea>
+                    <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">Banner Description</label>
+                    <textarea name="lookbook_desc" rows="2" class="form-control" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px; border-radius:8px; font-size:0.85rem; resize:none;" oninput="document.getElementById('previewDesc').textContent = this.value">{{ $settings['lookbook_desc'] }}</textarea>
                 </div>
 
                 <div style="margin-bottom:16px;">
-                    <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">Button Target URL Link</label>
-                    <input type="text" name="lookbook_btn_url" value="{{ $settings['lookbook_btn_url'] }}" class="form-control" style="width:100%; background:var(--bg-input); border:1px solid var(--border-subtle); color:#fff; padding:10px; border-radius:var(--radius-md); font-size:0.85rem;" placeholder="/shop">
+                    <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">Button Target URL</label>
+                    <input type="text" name="lookbook_btn_url" value="{{ $settings['lookbook_btn_url'] }}" class="form-control" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px; border-radius:8px; font-size:0.85rem;" placeholder="/shop">
                 </div>
 
                 <div style="display:flex; justify-content:flex-end; padding-top:14px; border-top:1px solid var(--border-subtle);">
@@ -128,15 +128,15 @@
 
             <!-- 3. Featured Products Selector -->
             <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:28px; margin-bottom:24px;">
-                <h3 style="font-size:1.2rem; font-weight:800; color:#ffffff; margin-bottom:10px;">3. Featured Products on Homepage</h3>
-                <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:18px;">Check the t-shirts to pin directly into the homepage 'Featured Drops' grid.</p>
+                <h3 style="font-size:1.1rem; font-weight:750; color:#0f172a; margin-bottom:10px;">3. Featured Products on Homepage</h3>
+                <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:18px;">Select products to display in the homepage 'Featured Drops' grid.</p>
 
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
                     @foreach ($allProducts as $product)
-                        <label style="display:flex; align-items:center; gap:10px; background:var(--bg-input); border:1px solid var(--border-subtle); padding:10px 14px; border-radius:var(--radius-md); cursor:pointer;">
+                        <label style="display:flex; align-items:center; gap:10px; background:#f8fafc; border:1px solid var(--border-subtle); padding:10px 14px; border-radius:8px; cursor:pointer;">
                             <input type="checkbox" name="featured_ids[]" value="{{ $product->id }}" {{ $product->is_featured ? 'checked' : '' }}>
                             <img src="{{ asset($product->image) }}" alt="" style="width:32px; height:32px; border-radius:4px; object-fit:cover;">
-                            <span style="font-size:0.88rem; font-weight:600; color:#fff;">{{ $product->name }}</span>
+                            <span style="font-size:0.86rem; font-weight:600; color:#0f172a;">{{ $product->name }}</span>
                         </label>
                     @endforeach
                 </div>
@@ -144,28 +144,28 @@
 
             <!-- 4. About Us & Contact Information -->
             <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:28px; margin-bottom:28px;">
-                <h3 style="font-size:1.2rem; font-weight:800; color:#ffffff; margin-bottom:16px;">4. About Us & Contact Information</h3>
+                <h3 style="font-size:1.1rem; font-weight:750; color:#0f172a; margin-bottom:16px;">4. About Us & Contact Information</h3>
 
                 <div style="margin-bottom:16px;">
-                    <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Our Brand Story</label>
-                    <textarea name="about_story" rows="3" style="width:100%; background:var(--bg-input); border:1px solid var(--border-subtle); color:#fff; padding:12px; border-radius:var(--radius-md);">{{ $settings['about_story'] }}</textarea>
+                    <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Our Brand Story</label>
+                    <textarea name="about_story" rows="3" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px 12px; border-radius:8px;">{{ $settings['about_story'] }}</textarea>
                 </div>
 
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
                     <div>
-                        <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Support Email</label>
-                        <input type="email" name="support_email" style="width:100%; background:var(--bg-input); border:1px solid var(--border-subtle); color:#fff; padding:12px; border-radius:var(--radius-md);" value="{{ $settings['support_email'] }}">
+                        <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Support Email</label>
+                        <input type="email" name="support_email" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px 12px; border-radius:8px;" value="{{ $settings['support_email'] }}">
                     </div>
 
                     <div>
-                        <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Customer Service Phone</label>
-                        <input type="text" name="phone" style="width:100%; background:var(--bg-input); border:1px solid var(--border-subtle); color:#fff; padding:12px; border-radius:var(--radius-md);" value="{{ $settings['phone'] }}">
+                        <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Customer Service Phone</label>
+                        <input type="text" name="phone" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px 12px; border-radius:8px;" value="{{ $settings['phone'] }}">
                     </div>
                 </div>
 
                 <div>
-                    <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Studio Location & Address</label>
-                    <input type="text" name="address" style="width:100%; background:var(--bg-input); border:1px solid var(--border-subtle); color:#fff; padding:12px; border-radius:var(--radius-md);" value="{{ $settings['address'] }}">
+                    <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Studio Location & Address</label>
+                    <input type="text" name="address" style="width:100%; background:#ffffff; border:1px solid var(--border-subtle); color:#0f172a; padding:10px 12px; border-radius:8px;" value="{{ $settings['address'] }}">
                 </div>
             </div>
 

@@ -6,13 +6,12 @@
 @section('content')
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:16px;">
         <div>
-            <h2 style="font-size:1.6rem; font-weight:800; color:#ffffff;">{{ $customer->name }}</h2>
-            <p style="color:var(--text-muted); font-size:0.9rem;">Member since {{ $customer->created_at->format('F d, Y') }}</p>
+            <h2 style="font-size:1.35rem; font-weight:800; color:#0f172a;">{{ $customer->name }}</h2>
+            <p style="color:var(--text-muted); font-size:0.86rem;">Member since {{ $customer->created_at->format('F d, Y') }}</p>
         </div>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            <a href="{{ route('admin.customers.statement', $customer->id) }}" target="_blank" class="btn-primary" style="padding:8px 16px; font-size:0.85rem; display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg, #4f46e5, #6366f1); border:none;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-                <span>🖨️ Print Customer Sales Report</span>
+            <a href="{{ route('admin.customers.statement', $customer->id) }}" target="_blank" class="btn-primary" style="padding:8px 14px; font-size:0.84rem;">
+                <span>Print Sales Report</span>
             </a>
 
             @if(auth()->id() !== $customer->id)
@@ -72,12 +71,12 @@
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:20px; margin-bottom:28px;">
         <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:20px;">
             <div style="font-size:0.8rem; text-transform:uppercase; color:var(--text-muted);">Total Spend</div>
-            <div style="font-size:1.8rem; font-weight:800; color:#4ade80; margin-top:4px;">${{ number_format($totalSpent, 2) }}</div>
+            <div style="font-size:1.8rem; font-weight:800; color:#166534; margin-top:4px;">${{ number_format($totalSpent, 2) }}</div>
         </div>
 
         <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:20px;">
             <div style="font-size:0.8rem; text-transform:uppercase; color:var(--text-muted);">Orders Count</div>
-            <div style="font-size:1.8rem; font-weight:800; color:#ffffff; margin-top:4px;">{{ $customer->orders->count() }}</div>
+            <div style="font-size:1.8rem; font-weight:800; color:#0f172a; margin-top:4px;">{{ $customer->orders->count() }}</div>
         </div>
 
         <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:20px;">
@@ -105,7 +104,7 @@
     <!-- Customer Orders History -->
     <div class="table-card">
         <div style="padding:20px; border-bottom:1px solid var(--border-subtle);">
-            <h3 style="font-size:1.15rem; font-weight:800; color:#ffffff;">Order History</h3>
+            <h3 style="font-size:1.1rem; font-weight:750; color:#0f172a;">Order History</h3>
         </div>
 
         <table class="custom-table">
@@ -122,10 +121,10 @@
             <tbody>
                 @forelse ($customer->orders as $order)
                     <tr>
-                        <td><strong style="color:#ffffff;">{{ $order->order_number }}</strong></td>
+                        <td><strong style="color:#0f172a;">{{ $order->order_number }}</strong></td>
                         <td>{{ $order->created_at->format('M d, Y') }}</td>
                         <td>{{ $order->items->count() }} tees</td>
-                        <td style="font-weight:800; color:#ffffff;">${{ number_format($order->total, 2) }}</td>
+                        <td style="font-weight:750; color:#0f172a;">${{ number_format($order->total, 2) }}</td>
                         <td><span class="badge-status badge-blue">{{ $order->status }}</span></td>
                         <td style="text-align:right;">
                             <div style="display:flex; justify-content:flex-end; align-items:center; gap:6px;">

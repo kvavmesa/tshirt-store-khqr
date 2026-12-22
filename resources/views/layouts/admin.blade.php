@@ -1188,14 +1188,6 @@
             color: var(--text-main);
         }
 
-        /* Override residual white text on light cards */
-        .admin-content [style*="color:#ffffff"],
-        .admin-content [style*="color: #ffffff"],
-        .admin-content [style*="color:#fff"],
-        .admin-content [style*="color: #fff"] {
-            color: var(--text-main) !important;
-        }
-
         /* Elements that must remain crisp white text */
         .btn-primary,
         .btn-primary *,

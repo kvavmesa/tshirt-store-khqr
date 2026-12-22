@@ -190,9 +190,9 @@
     }
 
     .form-group-label .kh-text {
-        color: #4f46e5;
-        font-weight: 600;
-        font-size: 0.88rem;
+        color: #64748b;
+        font-weight: 500;
+        font-size: 0.82rem;
         margin-left: 4px;
     }
 
@@ -205,7 +205,7 @@
     .field-left-icon {
         position: absolute;
         left: 14px;
-        color: #4f46e5;
+        color: #64748b;
         pointer-events: none;
         display: flex;
         align-items: center;
@@ -279,17 +279,16 @@
     }
 
     .preview-logo-box {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: #0f172a;
         color: #ffffff;
-        font-weight: 900;
-        font-size: 1.15rem;
+        font-weight: 800;
+        font-size: 1.05rem;
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
     }
 
     /* Toggle Option Cards */
@@ -368,25 +367,23 @@
     }
 
     .btn-executive-save-settings {
-        background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+        background: #0f172a;
         color: #ffffff;
-        border: none;
-        padding: 13px 28px;
-        border-radius: var(--radius-md);
-        font-size: 0.95rem;
-        font-weight: 800;
+        border: 1px solid #0f172a;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        font-weight: 600;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 4px 18px rgba(79, 70, 229, 0.45);
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: background 0.15s ease, transform 0.15s ease;
     }
 
     .btn-executive-save-settings:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 28px rgba(79, 70, 229, 0.65);
-        background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+        transform: translateY(-1px);
+        background: #1e293b;
     }
 
     .settings-qr-grid {
@@ -434,29 +431,30 @@
             <div class="settings-metrics-pills">
                 <div class="metric-pill-item">
                     <span class="metric-pill-label">Storefront</span>
-                    <span class="metric-pill-val" style="color:#34d399;">
-                        <span>● Online</span>
-                        <a href="{{ route('home') }}" target="_blank" style="color:#38bdf8; font-size:0.75rem; text-decoration:none;">↗</a>
+                    <span class="metric-pill-val">
+                        <span style="color:#16a34a;">●</span>
+                        <span>Online</span>
+                        <a href="{{ route('home') }}" target="_blank" style="color:#475569; font-size:0.75rem; text-decoration:none;">↗</a>
                     </span>
                 </div>
 
                 <div class="metric-pill-item">
                     <span class="metric-pill-label">Currency</span>
-                    <span class="metric-pill-val" style="color:#fbbf24;">
+                    <span class="metric-pill-val">
                         <span>{{ $settings['currency'] ?? 'USD' }}</span>
                     </span>
                 </div>
 
                 <div class="metric-pill-item">
                     <span class="metric-pill-label">VAT Tax</span>
-                    <span class="metric-pill-val" style="color:#a855f7;">
+                    <span class="metric-pill-val">
                         <span>{{ number_format(floatval($settings['tax_rate'] ?? 10), 1) }}%</span>
                     </span>
                 </div>
 
                 <div class="metric-pill-item">
                     <span class="metric-pill-label">QR Pay</span>
-                    <span class="metric-pill-val" style="color:#38bdf8;">
+                    <span class="metric-pill-val">
                         <span>{{ ($settings['enable_qr'] ?? '1') == '1' ? 'Active' : 'Off' }}</span>
                     </span>
                 </div>
@@ -508,18 +506,9 @@
                  ============================================================ --}}
             @if ($group === 'website')
                 <div class="section-headline">
-                    <div>
-                        <div class="section-title">
-                            <span>🌐</span>
-                            <span>Website & Brand Identity (ម៉ាកសញ្ញាហាង)</span>
-                        </div>
-                        <div class="section-desc">
-                            Configure the public branding, store name, default currency, and legal contact details used across the storefront and invoices.
-                        </div>
-                    </div>
-                    <a href="{{ route('home') }}" target="_blank" class="btn-outline" style="font-size:0.82rem; padding:8px 14px; display:inline-flex; align-items:center; gap:6px; color:#38bdf8; border-color:rgba(56,189,248,0.4);">
-                        <span>Live Storefront</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                    <div class="section-title">Website & Brand Identity</div>
+                    <a href="{{ route('home') }}" target="_blank" class="btn-outline" style="font-size:0.82rem; padding:7px 14px;">
+                        Live Storefront ↗
                     </a>
                 </div>
 
