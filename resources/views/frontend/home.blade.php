@@ -28,29 +28,6 @@
         z-index: 2;
     }
 
-    .hero-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        color: #334155;
-        padding: 5px 12px;
-        border-radius: 9999px;
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        margin-bottom: 16px;
-    }
-
-    .hero-eyebrow-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #16a34a;
-    }
-
     .hero-headline {
         font-size: clamp(2.35rem, 4.6vw, 3.65rem);
         font-weight: 850;
@@ -1274,11 +1251,6 @@
     <!-- 1. CLEAN SPLIT HERO -->
     <section class="hero-split">
         <div class="hero-content">
-            <div class="hero-eyebrow">
-                <span class="hero-eyebrow-dot"></span>
-                <span>240 GSM Heavyweight Cotton</span>
-            </div>
-
             <h1 class="hero-headline">
                 Architectural Streetwear.<br>
                 <span class="hero-headline-muted">Engineered for Life.</span>
