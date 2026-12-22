@@ -472,8 +472,13 @@
                 <span class="toolbar-order-pill">#{{ $order->order_number }}</span>
             </div>
         </div>
+        @php
+            $backFallbackUrl = (auth()->check() && auth()->user()->role === 'admin')
+                ? route('admin.orders.show', $order->id)
+                : (auth()->check() ? route('order.history') : route('order.confirmation', $order->order_number));
+        @endphp
         <div class="toolbar-actions">
-            <a href="javascript:history.back()" class="btn-action">
+            <a href="{{ $backFallbackUrl }}" onclick="return handleInvoiceBack(event, '{{ $backFallbackUrl }}')" class="btn-action">
                 <span>← Back</span>
             </a>
             <button type="button" id="btnDownloadPdf" onclick="downloadInvoicePDF()" class="btn-action">
@@ -643,6 +648,23 @@
     </div>
 
     <script>
+        function handleInvoiceBack(e, fallbackUrl) {
+            if (window.history.length > 1 && document.referrer && document.referrer.startsWith(window.location.origin)) {
+                e.preventDefault();
+                window.history.back();
+                return false;
+            }
+            if (window.opener) {
+                e.preventDefault();
+                window.close();
+                setTimeout(function() {
+                    window.location.href = fallbackUrl;
+                }, 150);
+                return false;
+            }
+            return true;
+        }
+
         function downloadInvoicePDF() {
             const btn = document.getElementById('btnDownloadPdf');
             const origHtml = btn ? btn.innerHTML : '';
