@@ -4,88 +4,98 @@
 
 @section('styles')
 <style>
-    .shop-header {
-        background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 70%);
-        padding: 55px 24px 35px;
-        text-align: center;
-        border-bottom: 1px solid #e2e8f0;
-    }
-
-    .shop-title {
-        font-size: clamp(2.2rem, 4vw, 3.2rem);
-        font-weight: 900;
-        letter-spacing: -0.03em;
-        color: #0f172a;
-        margin-bottom: 12px;
-    }
-
-    .shop-desc {
-        color: #64748b;
-        font-size: 1.08rem;
-        max-width: 640px;
-        margin: 0 auto;
-        line-height: 1.6;
-    }
-
+    /* ==========================================================================
+       CLEAN SHOP COLLECTION UI
+       ========================================================================== */
     .shop-container {
         max-width: 1280px;
-        margin: 40px auto 80px;
+        margin: 24px auto 72px;
         padding: 0 24px;
     }
 
-    /* Filter & Controls Bar */
+    /* Unified Two-Tier Toolbar */
     .controls-bar {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 18px 22px 16px;
+        margin-bottom: 24px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+
+    .controls-top-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 20px;
+        gap: 16px;
         flex-wrap: wrap;
-        margin-bottom: 30px;
-        background: #ffffff;
-        padding: 20px 24px;
-        border-radius: 20px;
+        margin-bottom: 14px;
+    }
+
+    .shop-heading-group {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .shop-title {
+        font-size: 1.45rem;
+        font-weight: 850;
+        letter-spacing: -0.025em;
+        color: #0f172a;
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .shop-count-pill {
+        font-size: 0.75rem;
+        font-weight: 650;
+        color: #64748b;
+        background: #f8fafc;
         border: 1px solid #e2e8f0;
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        padding: 2px 9px;
+        border-radius: 9999px;
     }
 
     .category-pills {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
         flex-wrap: wrap;
+        padding-top: 13px;
+        border-top: 1px solid #f1f5f9;
     }
 
     .cat-pill {
-        padding: 8px 18px;
-        border-radius: var(--radius-full);
-        font-size: 0.86rem;
-        font-weight: 750;
-        border: 1px solid #cbd5e1;
-        color: #334155;
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        background: #ffffff;
+        padding: 6px 13px;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        border: 1px solid #e2e8f0;
+        color: #475569;
+        transition: all 0.15s ease;
+        background: #f8fafc;
         text-decoration: none;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+        white-space: nowrap;
     }
 
     .cat-pill:hover {
         background: #f1f5f9;
-        border-color: #94a3b8;
+        border-color: #cbd5e1;
         color: #0f172a;
-        transform: translateY(-1px);
     }
 
     .cat-pill.active {
         background: #0f172a;
         color: #ffffff;
         border-color: #0f172a;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
     }
 
     .search-sort-group {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
         flex-wrap: wrap;
     }
 
@@ -97,7 +107,7 @@
 
     .search-icon-left {
         position: absolute;
-        left: 14px;
+        left: 12px;
         color: #64748b;
         pointer-events: none;
         display: flex;
@@ -106,20 +116,21 @@
     }
 
     .search-input {
+        height: 38px;
         background: #f8fafc;
         border: 1px solid #cbd5e1;
         color: #0f172a;
-        padding: 10px 38px 10px 38px;
-        border-radius: var(--radius-full);
-        font-size: 0.88rem;
-        font-weight: 600;
+        padding: 0 32px 0 36px;
+        border-radius: 9px;
+        font-size: 0.84rem;
+        font-weight: 500;
         outline: none;
-        width: 240px;
-        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        width: 260px;
+        transition: all 0.15s ease;
     }
 
     .search-input:focus {
-        width: 290px;
+        width: 300px;
         border-color: #0f172a;
         box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
         background: #ffffff;
@@ -127,59 +138,59 @@
 
     .search-clear-btn {
         position: absolute;
-        right: 12px;
-        background: rgba(0, 0, 0, 0.06);
+        right: 10px;
+        background: rgba(15, 23, 42, 0.06);
         border: none;
         color: #64748b;
-        width: 20px;
-        height: 20px;
+        width: 18px;
+        height: 18px;
         border-radius: 50%;
         display: none;
         align-items: center;
         justify-content: center;
-        font-size: 0.72rem;
+        font-size: 0.68rem;
         cursor: pointer;
-        transition: all 0.2s;
+        transition: background 0.15s, color 0.15s;
     }
 
     .search-clear-btn:hover {
-        background: rgba(239, 68, 68, 0.15);
-        color: #ef4444;
+        background: #fee2e2;
+        color: #dc2626;
     }
 
     .search-submit-btn {
         background: #0f172a;
-        border: none;
+        border: 1px solid #0f172a;
         color: #ffffff;
-        width: 38px;
         height: 38px;
-        border-radius: 50%;
-        display: flex;
+        padding: 0 14px;
+        border-radius: 9px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        display: inline-flex;
         align-items: center;
-        justify-content: center;
+        gap: 6px;
         cursor: pointer;
-        transition: all 0.2s;
-        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+        transition: background 0.15s ease;
         flex-shrink: 0;
     }
 
     .search-submit-btn:hover {
-        transform: scale(1.08);
-        background: #000000;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+        background: #1e293b;
     }
 
     .sort-select {
-        background: #f8fafc;
+        height: 38px;
+        background: #ffffff;
         border: 1px solid #cbd5e1;
         color: #0f172a;
-        padding: 10px 18px;
-        border-radius: var(--radius-full);
-        font-size: 0.88rem;
-        font-weight: 700;
+        padding: 0 12px;
+        border-radius: 9px;
+        font-size: 0.83rem;
+        font-weight: 600;
         outline: none;
         cursor: pointer;
-        transition: border-color 0.2s;
+        transition: border-color 0.15s;
     }
 
     .sort-select:focus {
@@ -190,37 +201,35 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        background: #eff6ff;
-        border: 1px solid #bfdbfe;
-        border-radius: 16px;
-        padding: 14px 22px;
-        margin-bottom: 26px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px 18px;
+        margin-bottom: 20px;
     }
 
     /* Product Grid */
     .products-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 28px;
+        grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+        gap: 20px;
     }
 
     .product-card {
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-radius: 20px;
+        border-radius: 14px;
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
         position: relative;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
 
     .product-card:hover {
-        transform: translateY(-5px);
+        transform: translateY(-3px);
         border-color: #cbd5e1;
-        box-shadow: 0 16px 36px rgba(15, 23, 42, 0.09);
-        background: #ffffff;
+        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.06);
     }
 
     .product-img-wrapper {
@@ -229,118 +238,95 @@
         aspect-ratio: 1 / 1;
         overflow: hidden;
         background: #f8fafc;
+        border-bottom: 1px solid #f1f5f9;
     }
 
     .product-img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.4s ease;
+        transition: transform 0.35s ease;
     }
 
     .product-card:hover .product-img {
-        transform: scale(1.05);
-    }
-
-    .badge-tag {
-        position: absolute;
-        top: 12px;
-        left: 12px;
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(8px);
-        border: 1px solid #e2e8f0;
-        color: #0f172a;
-        font-size: 0.72rem;
-        font-weight: 800;
-        padding: 4px 10px;
-        border-radius: var(--radius-full);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-        z-index: 2;
+        transform: scale(1.04);
     }
 
     .badge-stockout {
         position: absolute;
-        bottom: 12px;
-        left: 12px;
-        background: #ef4444;
+        bottom: 10px;
+        left: 10px;
+        background: rgba(15, 23, 42, 0.88);
         color: #ffffff;
-        font-size: 0.7rem;
-        font-weight: 800;
-        padding: 4px 10px;
-        border-radius: var(--radius-full);
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 4px 9px;
+        border-radius: 6px;
         text-transform: uppercase;
-        letter-spacing: 0.8px;
-        box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+        letter-spacing: 0.4px;
         z-index: 2;
     }
 
     .badge-lowstock {
         position: absolute;
-        bottom: 12px;
-        left: 12px;
-        background: #ef4444;
-        color: #ffffff;
+        bottom: 10px;
+        left: 10px;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #dc2626;
         font-size: 0.68rem;
-        font-weight: 800;
-        padding: 4px 9px;
-        border-radius: var(--radius-full);
-        letter-spacing: 0.4px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 6px;
         z-index: 2;
-        box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
     }
 
     .wishlist-float-form {
         position: absolute;
-        top: 12px;
-        right: 12px;
+        top: 10px;
+        right: 10px;
         z-index: 3;
         margin: 0;
     }
 
     .wishlist-float-btn {
-        width: 38px;
-        height: 38px;
+        width: 34px;
+        height: 34px;
         border-radius: 50%;
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(8px);
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(6px);
         border: 1px solid #e2e8f0;
         display: flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        transition: transform 0.15s ease, border-color 0.15s ease;
         padding: 0;
     }
 
     .wishlist-float-btn:hover {
-        transform: scale(1.1);
-        background: #ffffff;
+        transform: scale(1.08);
         border-color: #fca5a5;
-        box-shadow: 0 6px 16px rgba(239, 68, 68, 0.2);
     }
 
     .wishlist-float-btn:hover svg {
         stroke: #ef4444;
-        fill: rgba(239, 68, 68, 0.15);
     }
 
     .product-body {
-        padding: 20px 22px 22px;
+        padding: 16px 18px 18px;
         display: flex;
         flex-direction: column;
         flex: 1;
     }
 
     .product-cat-label {
-        font-size: 0.72rem;
+        font-size: 0.68rem;
         font-weight: 700;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
         color: #64748b;
-        margin-bottom: 6px;
+        margin-bottom: 4px;
         display: block;
     }
 
@@ -350,36 +336,36 @@
     }
 
     .product-title {
-        font-size: 1.05rem;
+        font-size: 0.96rem;
         font-weight: 700;
         color: #0f172a;
-        line-height: 1.38;
-        height: 2.76em;
-        margin-bottom: 8px;
+        line-height: 1.35;
+        height: 2.7em;
+        margin: 0 0 6px 0;
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
-        transition: color 0.2s ease;
+        transition: color 0.15s ease;
         text-transform: capitalize;
-        letter-spacing: -0.015em;
+        letter-spacing: -0.01em;
     }
 
     .product-card:hover .product-title {
-        color: #2563eb;
+        color: #334155;
     }
 
     .product-rating-row {
         display: flex;
         align-items: center;
         gap: 5px;
-        font-size: 0.8rem;
-        margin-bottom: 12px;
+        font-size: 0.76rem;
+        margin-bottom: 10px;
     }
 
     .star-rating-icon {
         color: #f59e0b;
-        font-size: 0.95rem;
+        font-size: 0.88rem;
     }
 
     .star-rating-val {
@@ -389,12 +375,10 @@
 
     .rating-dot {
         color: #cbd5e1;
-        font-size: 0.7rem;
     }
 
     .rating-reviews-count {
         color: #94a3b8;
-        font-size: 0.76rem;
         font-weight: 500;
     }
 
@@ -443,53 +427,49 @@
 
     .btn-shop-cart-dual {
         width: 100%;
-        height: 42px;
-        background: #0f172a;
-        color: #ffffff;
-        border: 1px solid rgba(15, 23, 42, 0.2);
-        border-radius: var(--radius-full);
-        font-size: 0.86rem;
-        font-weight: 700;
+        height: 38px;
+        background: #f8fafc;
+        color: #0f172a;
+        border: 1px solid #cbd5e1;
+        border-radius: 9px;
+        font-size: 0.82rem;
+        font-weight: 600;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 6px;
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+        transition: background 0.15s ease, border-color 0.15s ease;
         white-space: nowrap;
     }
 
     .btn-shop-cart-dual:hover {
-        background: #1e293b;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
-        color: #ffffff;
+        background: #f1f5f9;
+        border-color: #94a3b8;
+        color: #0f172a;
     }
 
     .btn-shop-buynow-dual {
         width: 100%;
-        height: 42px;
-        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        height: 38px;
+        background: #0f172a;
         color: #ffffff;
-        border: none;
-        border-radius: var(--radius-full);
-        font-size: 0.86rem;
-        font-weight: 800;
+        border: 1px solid #0f172a;
+        border-radius: 9px;
+        font-size: 0.82rem;
+        font-weight: 650;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 6px;
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+        transition: background 0.15s ease;
         white-space: nowrap;
     }
 
     .btn-shop-buynow-dual:hover {
-        background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        background: #1e293b;
+        border-color: #1e293b;
         color: #ffffff;
     }
 
@@ -577,45 +557,38 @@
        RESPONSIVE MOBILE STYLES (Shop)
     ------------------------------------------------------------- */
     @media (max-width: 900px) {
-        .shop-header {
-            padding: 38px 20px 24px;
-        }
         .shop-container {
-            margin: 24px auto 60px;
+            margin: 18px auto 60px;
             padding: 0 16px;
         }
         .controls-bar {
-            padding: 16px 18px;
-            gap: 16px;
+            padding: 14px 16px;
         }
     }
 
     @media (max-width: 768px) {
         .controls-bar {
+            padding: 14px;
+            border-radius: 14px;
+        }
+        .controls-top-row {
             flex-direction: column;
             align-items: stretch;
-            padding: 14px;
-            border-radius: 16px;
-            gap: 12px;
+            gap: 10px;
+            margin-bottom: 12px;
         }
         .category-pills {
             overflow-x: auto;
             flex-wrap: nowrap;
             -webkit-overflow-scrolling: touch;
-            padding-bottom: 6px;
+            padding-bottom: 4px;
             scrollbar-width: none;
-            margin: 0 -4px;
-            padding-left: 4px;
-            padding-right: 4px;
         }
         .category-pills::-webkit-scrollbar {
             display: none;
         }
         .cat-pill {
             flex-shrink: 0;
-            white-space: nowrap;
-            font-size: 0.82rem;
-            padding: 7px 14px;
         }
         .search-sort-group {
             width: 100%;
@@ -630,14 +603,13 @@
             width: 100% !important;
             min-width: 0;
             font-size: 0.84rem;
-            padding: 9px 34px 9px 34px;
         }
         .search-input:focus {
             width: 100% !important;
         }
         .sort-select {
             font-size: 0.82rem;
-            padding: 9px 12px;
+            padding: 0 10px;
             flex-shrink: 0;
         }
         .active-search-bar {
@@ -808,16 +780,46 @@
 
 @section('content')
 
-    <div class="shop-header">
-        <h1 class="shop-title">Shop Our Collection</h1>
-        <p class="shop-desc">
-            Explore curated heavyweight combed tees, retro graphics, designer streetwear shoes, and luxury minimalist essentials.
-        </p>
-    </div>
-
     <div class="shop-container">
-        <!-- Filter Bar -->
+        <!-- Unified Two-Tier Filter Bar -->
         <div class="controls-bar">
+            <div class="controls-top-row">
+                <div class="shop-heading-group">
+                    <h1 class="shop-title">{{ $category ?: 'Shop Collection' }}</h1>
+                    <span class="shop-count-pill">{{ $products->total() }} {{ Str::plural('item', $products->total()) }}</span>
+                </div>
+
+                <form action="{{ route('shop.index') }}" method="GET" class="search-sort-group" id="shopSearchForm">
+                    @if (request('category'))
+                        <input type="hidden" name="category" value="{{ request('category') }}">
+                    @endif
+
+                    <div class="search-box-wrap">
+                        <span class="search-icon-left">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </span>
+                        <input type="text" name="search" id="shopSearchInput" class="search-input" 
+                               placeholder="Search products..." 
+                               value="{{ request('search') }}"
+                               autocomplete="off">
+                        <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearShopSearch()" title="Clear search">✕</button>
+                    </div>
+
+                    <button type="submit" class="search-submit-btn" title="Search products">Search</button>
+                    
+                    <select name="sort" class="sort-select" onchange="this.form.submit()">
+                        <option value="featured" {{ request('sort') == 'featured' ? 'selected' : '' }}>Sort: Featured</option>
+                        <option value="latest" {{ request('sort') == 'latest' ? 'selected' : '' }}>Sort: Latest</option>
+                        <option value="rating" {{ request('sort') == 'rating' ? 'selected' : '' }}>Sort: Top Rated</option>
+                        <option value="price_low" {{ request('sort') == 'price_low' ? 'selected' : '' }}>Price: Low to High</option>
+                        <option value="price_high" {{ request('sort') == 'price_high' ? 'selected' : '' }}>Price: High to Low</option>
+                    </select>
+                </form>
+            </div>
+
             <div class="category-pills">
                 @foreach ($categories as $cat)
                     @php
@@ -830,42 +832,6 @@
                     </a>
                 @endforeach
             </div>
-
-            <form action="{{ route('shop.index') }}" method="GET" class="search-sort-group" id="shopSearchForm">
-                @if (request('category'))
-                    <input type="hidden" name="category" value="{{ request('category') }}">
-                @endif
-                
-                <!-- Search Box with Icon & Instant Search -->
-                <div class="search-box-wrap">
-                    <span class="search-icon-left">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg>
-                    </span>
-                    <input type="text" name="search" id="shopSearchInput" class="search-input" 
-                           placeholder="Search tees, trousers, shoes, bags, hats, watches..." 
-                           value="{{ request('search') }}"
-                           autocomplete="off">
-                    <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearShopSearch()" title="Clear search">✕</button>
-                </div>
-
-                <button type="submit" class="search-submit-btn" title="Search products">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-                </button>
-                
-                <select name="sort" class="sort-select" onchange="this.form.submit()">
-                    <option value="featured" {{ request('sort') == 'featured' ? 'selected' : '' }}>Featured</option>
-                    <option value="latest" {{ request('sort') == 'latest' ? 'selected' : '' }}>Latest</option>
-                    <option value="rating" {{ request('sort') == 'rating' ? 'selected' : '' }}>Top Rated</option>
-                    <option value="price_low" {{ request('sort') == 'price_low' ? 'selected' : '' }}>Price: Low to High</option>
-                    <option value="price_high" {{ request('sort') == 'price_high' ? 'selected' : '' }}>Price: High to Low</option>
-                </select>
-            </form>
         </div>
 
         <!-- Active Search Banner -->
@@ -992,23 +958,21 @@
 
             <!-- Client-side No Results (hidden by default) -->
             <div id="noMatchCard" class="empty-state" style="display:none; margin-top:10px;">
-                <div style="font-size: 3rem; margin-bottom: 12px;">🔍</div>
-                <h3 style="font-size: 1.5rem; margin-bottom: 8px;">No matching products on this page</h3>
-                <p style="color: var(--text-muted); margin-bottom: 20px;" id="noMatchText">Try searching with a different term.</p>
-                <button type="button" onclick="clearShopSearch()" class="btn-primary" style="padding: 10px 24px;">Clear Search</button>
+                <h3 style="font-size: 1.25rem; font-weight:750; color:#0f172a; margin-bottom: 6px;">No matching products on this page</h3>
+                <p style="color: #64748b; font-size:0.9rem; margin-bottom: 18px;" id="noMatchText">Try searching with a different term.</p>
+                <button type="button" onclick="clearShopSearch()" class="btn-primary" style="padding: 9px 22px; border-radius:8px;">Clear Search</button>
             </div>
 
-            <div style="margin-top: 40px; display: flex; justify-content: center;" id="paginationWrap">
+            <div style="margin-top: 36px; display: flex; justify-content: center;" id="paginationWrap">
                 {{ $products->links('vendor.pagination.custom') }}
             </div>
         @else
             <div class="empty-state">
-                <div style="font-size: 3rem; margin-bottom: 12px;">🔍</div>
-                <h3 style="font-size: 1.5rem; margin-bottom: 8px;">No products match your search</h3>
-                <p style="color: var(--text-muted); margin-bottom: 24px;">
+                <h3 style="font-size: 1.25rem; font-weight:750; color:#0f172a; margin-bottom: 6px;">No products match your search</h3>
+                <p style="color: #64748b; font-size:0.9rem; margin-bottom: 20px;">
                     We couldn't find anything matching <strong>"{{ request('search') }}"</strong>.
                 </p>
-                <a href="{{ route('shop.index') }}" class="btn-primary" style="padding: 10px 24px;">View All Products</a>
+                <a href="{{ route('shop.index') }}" class="btn-primary" style="padding: 9px 22px; border-radius:8px;">View All Products</a>
             </div>
         @endif
     </div>
@@ -1076,7 +1040,7 @@
                     if (noMatchCard) noMatchCard.style.display = 'none';
                     if (liveSearchInfo) {
                         liveSearchInfo.style.display = 'block';
-                        liveSearchInfo.innerHTML = `⚡ Live filter: <strong>${visibleCount}</strong> t-shirt(s) found matching "<em>${escapeHtml(query)}</em>" &nbsp;•&nbsp; <small style="color:var(--text-muted);">Press Enter for full database search</small>`;
+                        liveSearchInfo.innerHTML = `Live filter: <strong>${visibleCount}</strong> item(s) found matching "<em>${escapeHtml(query)}</em>" &nbsp;•&nbsp; <small style="color:#64748b;">Press Enter for full search</small>`;
                     }
                 }
             } else {
