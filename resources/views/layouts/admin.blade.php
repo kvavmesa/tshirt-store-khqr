@@ -203,20 +203,18 @@
 
         /* Collapsible Sidebar Dropdown Groups */
         .nav-group {
-            margin-top: 4px;
+            margin-top: 2px;
         }
 
         .nav-group-toggle {
             width: 100%;
             background: transparent;
             border: none;
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 0.85px;
-            color: #64748b;
-            padding: 9px 12px;
+            font-size: 0.86rem;
+            color: #475569;
+            padding: 8.5px 12px;
             border-radius: 8px;
-            font-weight: 750;
+            font-weight: 500;
             cursor: pointer;
             user-select: none;
             display: flex;
@@ -226,25 +224,32 @@
         }
 
         .nav-group-toggle:hover {
-            background: #f8fafc;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .nav-group-toggle:hover .nav-icon,
+        .nav-group.is-open > .nav-group-toggle .nav-icon {
             color: #0f172a;
         }
 
         .nav-group.is-open > .nav-group-toggle {
             color: #0f172a;
+            font-weight: 600;
+            background: #f8fafc;
         }
 
         .nav-group-title-wrap {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
         .nav-group-chevron {
-            width: 14px;
-            height: 14px;
+            width: 15px;
+            height: 15px;
             color: #94a3b8;
-            transition: transform 0.2s ease, color 0.15s ease;
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease;
             transform: rotate(-90deg);
             flex-shrink: 0;
         }
@@ -257,7 +262,7 @@
         .nav-group-items {
             display: grid;
             grid-template-rows: 0fr;
-            transition: grid-template-rows 0.22s ease;
+            transition: grid-template-rows 0.22s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .nav-group.is-open > .nav-group-items {
@@ -268,19 +273,22 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            gap: 1px;
-            padding-top: 2px;
+            gap: 2px;
+            margin: 3px 0 4px 20px;
+            padding-left: 8px;
+            border-left: 1.5px solid #e2e8f0;
         }
 
         .nav-group-inner .sidebar-link {
-            padding-left: 16px;
+            padding: 7px 10px;
+            font-size: 0.83rem;
         }
 
         .sidebar-link {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 8px 12px;
+            padding: 8.5px 12px;
             border-radius: 8px;
             font-size: 0.86rem;
             font-weight: 500;
@@ -291,25 +299,24 @@
         }
 
         .sidebar-link:hover {
-            background: #f8fafc;
+            background: #f1f5f9;
             color: #0f172a;
         }
 
         .sidebar-link.active {
-            background: #f1f5f9;
-            color: #0f172a;
-            font-weight: 650;
+            background: #0f172a;
+            color: #ffffff;
+            font-weight: 600;
         }
 
-        .sidebar-link.active::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 8px;
-            bottom: 8px;
-            width: 3px;
-            border-radius: 0 3px 3px 0;
-            background: #0f172a;
+        .sidebar-link.active .nav-icon {
+            color: #ffffff;
+        }
+
+        .sidebar-link.active .nav-pill {
+            background: rgba(255, 255, 255, 0.18) !important;
+            color: #ffffff !important;
+            border-color: transparent !important;
         }
 
         .link-left {
@@ -325,7 +332,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #94a3b8;
+            color: #64748b;
             transition: color 0.15s ease;
             flex-shrink: 0;
         }
@@ -1361,7 +1368,16 @@
                 <!-- 2. CATALOG & INVENTORY -->
                 <li class="nav-group {{ $catalogOpen ? 'is-open' : '' }}">
                     <button type="button" class="nav-group-toggle" onclick="toggleNavGroup(this)" aria-expanded="{{ $catalogOpen ? 'true' : 'false' }}">
-                        <span class="nav-group-title-wrap">Catalog &amp; Inventory</span>
+                        <span class="nav-group-title-wrap">
+                            <span class="nav-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                                </svg>
+                            </span>
+                            <span>Catalog &amp; Inventory</span>
+                        </span>
                         <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     <div class="nav-group-items">
@@ -1408,9 +1424,16 @@
                 <li class="nav-group {{ $fulfillmentOpen ? 'is-open' : '' }}">
                     <button type="button" class="nav-group-toggle" onclick="toggleNavGroup(this)" aria-expanded="{{ $fulfillmentOpen ? 'true' : 'false' }}">
                         <span class="nav-group-title-wrap">
+                            <span class="nav-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                                </svg>
+                            </span>
                             <span>Fulfillment</span>
                             @if ($unreadInquiriesNavCount > 0)
-                                <span class="nav-pill" style="background:#f1f5f9; color:#0f172a; border:1px solid #e2e8f0; font-weight:700; font-size:0.65rem; padding:1px 6px;">{{ $unreadInquiriesNavCount }}</span>
+                                <span class="nav-pill" style="background:#0f172a; color:#ffffff; font-weight:700; font-size:0.65rem; padding:1px 6px;">{{ $unreadInquiriesNavCount }}</span>
                             @endif
                         </span>
                         <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -1475,7 +1498,15 @@
                 <!-- 4. MARKETING -->
                 <li class="nav-group {{ $marketingOpen ? 'is-open' : '' }}">
                     <button type="button" class="nav-group-toggle" onclick="toggleNavGroup(this)" aria-expanded="{{ $marketingOpen ? 'true' : 'false' }}">
-                        <span class="nav-group-title-wrap">Marketing</span>
+                        <span class="nav-group-title-wrap">
+                            <span class="nav-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                                    <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                                </svg>
+                            </span>
+                            <span>Marketing</span>
+                        </span>
                         <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     <div class="nav-group-items">
@@ -1520,7 +1551,17 @@
                 <!-- 5. ANALYTICS -->
                 <li class="nav-group {{ $analyticsOpen ? 'is-open' : '' }}">
                     <button type="button" class="nav-group-toggle" onclick="toggleNavGroup(this)" aria-expanded="{{ $analyticsOpen ? 'true' : 'false' }}">
-                        <span class="nav-group-title-wrap">Analytics</span>
+                        <span class="nav-group-title-wrap">
+                            <span class="nav-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                                    <line x1="2" y1="20" x2="22" y2="20"></line>
+                                </svg>
+                            </span>
+                            <span>Analytics</span>
+                        </span>
                         <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     <div class="nav-group-items">
@@ -1545,7 +1586,15 @@
                 <!-- 6. SYSTEM -->
                 <li class="nav-group {{ $systemOpen ? 'is-open' : '' }}">
                     <button type="button" class="nav-group-toggle" onclick="toggleNavGroup(this)" aria-expanded="{{ $systemOpen ? 'true' : 'false' }}">
-                        <span class="nav-group-title-wrap">System</span>
+                        <span class="nav-group-title-wrap">
+                            <span class="nav-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                </svg>
+                            </span>
+                            <span>System</span>
+                        </span>
                         <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     <div class="nav-group-items">
